@@ -11,3 +11,4 @@ scripts/render-3d/node_modules/
 scripts/render-3d/*.log
 preview/
 *.preview.png
+.omp/memory/
