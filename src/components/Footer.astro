@@ -1,0 +1,21 @@
+---
+import { portfolioData } from '../data/portfolio';
+const { profile } = portfolioData;
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p>{profile.name}</p>
+      <p class="footer-meta">{profile.location}</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href={'mailto:' + profile.email}>{profile.email}</a></li>
+      <li><a href={profile.githubUrl} rel="noopener noreferrer">GitHub</a></li>
+      <li><a href={profile.cvs.fullstack} download>Full-stack CV</a></li>
+      <li><a href={profile.cvs.ai} download>AI CV</a></li>
+      <li><a href={profile.cvs.mobile} download>Mobile CV</a></li>
+    </ul>
+    <p class="footer-meta">&copy; {year}</p>
+  </div>
+</footer>

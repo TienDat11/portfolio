@@ -1,0 +1,146 @@
+/* FlowFigure island styles, carried over from the Vite build (index.css). The dark panel keeps its own fixed palette. */
+:root {
+  --night: #121b52;
+  --vanilla: #fff4d6;
+  --tint: #c9d0f2;
+}
+
+/* Dark panels and the CTA block */
+.dark-panel {
+  margin-top: 40px;
+  padding: 18px;
+  border: 1px solid rgba(255, 244, 214, 0.12);
+  border-radius: 18px;
+  background: var(--night);
+  color: var(--vanilla);
+}
+
+.dark-panel .lbl {
+  color: var(--tint);
+}
+
+/* Architecture figures (FlowFigure) */
+.flow-fig {
+  margin: 0;
+}
+
+.flow-cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.9rem;
+  margin-bottom: 12px;
+}
+
+.flow-title {
+  font: 600 0.95rem var(--sans);
+  color: var(--vanilla);
+}
+
+.flow-stage {
+  position: relative;
+  margin: 0 auto;
+}
+
+.flow-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.flow-fallback {
+  min-height: 260px;
+}
+
+.flow-box {
+  fill: #1b2770;
+  stroke: rgba(255, 244, 214, 0.22);
+  stroke-width: 1.25;
+  transition: stroke 0.3s, fill 0.3s;
+}
+
+.flow-node {
+  cursor: pointer;
+}
+
+.flow-node:focus {
+  outline: none;
+}
+
+.flow-node:focus-visible .flow-box {
+  stroke: var(--vanilla);
+  stroke-width: 2.5;
+}
+
+.flow-node[data-active='true'] .flow-box {
+  fill: #22339a;
+  stroke: #00e5ff;
+}
+
+.flow-label {
+  font: 500 12px var(--mono);
+  fill: var(--vanilla);
+  text-anchor: middle;
+}
+
+.flow-sub {
+  font: 9.5px var(--mono);
+  fill: var(--tint);
+  text-anchor: middle;
+}
+
+.flow-step {
+  font: 9px var(--mono);
+  fill: #00e5ff;
+  letter-spacing: 0.08em;
+}
+
+.flow-edge {
+  fill: none;
+  stroke: rgba(201, 208, 242, 0.38);
+  stroke-width: 1.5;
+  transition: stroke 0.3s;
+}
+
+.flow-edge[data-live='true'] {
+  stroke: #00e5ff;
+  stroke-width: 2.25;
+}
+
+.flow-arrow {
+  fill: rgba(201, 208, 242, 0.7);
+}
+
+.flow-packet {
+  opacity: 0;
+  filter: drop-shadow(0 0 4px rgba(0, 229, 255, 0.8));
+}
+
+.flow-tip {
+  position: absolute;
+  z-index: 2;
+  width: 15rem;
+  max-width: 75%;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  background: var(--vanilla);
+  color: var(--ink);
+  font: 0.78rem/1.5 var(--sans);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.flow-tip p {
+  margin: 0;
+}
+
+.flow-tip-title {
+  font-weight: 700;
+}
+
+.flow-note {
+  margin: 12px 0 0;
+  font: 0.72rem/1.5 var(--mono);
+  color: var(--tint);
+}
