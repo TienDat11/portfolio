@@ -1,28 +1,23 @@
 import Navbar from './components/Navbar'
-import HeroScrollStage from './components/HeroScrollStage'
+import Hero from './components/Hero'
 import About from './components/About'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
 import Experience from './components/Experience'
-import Education from './components/Education'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 
 function App() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="app">
+      <a className="skip" href="#about">Skip to content</a>
       <Navbar />
       <main>
-        <HeroScrollStage />
+        <Hero />
         <About />
-        <div className="section-alt">
-          <Skills />
-        </div>
+        <Skills />
         <Projects />
-        <div className="section-alt">
-          <Experience />
-          <Education />
-        </div>
+        <Experience />
         <Contact />
       </main>
       <Footer />

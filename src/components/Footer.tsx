@@ -1,14 +1,13 @@
 import { portfolioData } from '../data/portfolio'
 
 export default function Footer() {
+  const { profile } = portfolioData
   return (
-    <footer className="border-t border-slate-200 py-8 text-center">
-      <p className="text-slate-400 text-xs font-mono">
-        Designed & Built by {portfolioData.profile.name}
-      </p>
-      <p className="text-slate-300 text-xs font-mono mt-1">
-        Built with React + TypeScript + Tailwind CSS
-      </p>
+    <footer className="foot">
+      <div className="wrap foot-in">
+        <p>© {new Date().getFullYear()} {profile.name}</p>
+        <p>Fonts: Space Grotesk and JetBrains Mono, self-hosted (SIL Open Font License).</p>
+      </div>
     </footer>
   )
 }

@@ -9,6 +9,7 @@ export interface Profile {
   title: string
   tagline: string
   location: string
+  openTo: string
   bio: string
   email: string
   phone: string
@@ -82,4 +83,21 @@ export interface PortfolioData {
   moreProjects: MoreProject[]
   experience: Experience[]
   education: Education[]
+}
+export interface FlowStage {
+  id: string
+  label: string
+  sub?: string
+  detail: string
+  col: number
+  row: number
+}
+
+export interface FlowSpec {
+  projectId: string
+  title: string
+  note?: string
+  stages: FlowStage[]
+  paths: string[][]
+  sources: string[]
 }

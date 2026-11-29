@@ -9,26 +9,27 @@ export const portfolioData: PortfolioData = {
     title: 'Applied AI, Full-Stack & Mobile Engineer',
     tagline:
       '2.5+ years building production Multi-Agent RAG systems, FastAPI & Next.js enterprise platforms, and 4 live Flutter apps on Google Play & App Store.',
-    location: 'Đà Nẵng / Huế, Vietnam (Open to HCMC & Remote)',
+    location: 'Đà Nẵng, Vietnam',
+    openTo: 'Open to HCMC, Hà Nội, Huế and Đà Nẵng',
     bio: 'Full-stack, Applied AI, and Mobile Engineer with 2.5 years of practical experience since starting at Rikkeisoft at the beginning of my 2nd year of university (Sep 2023). I take features from React, Next.js, TypeScript, and Flutter frontends through Python FastAPI / Django REST backends to PostgreSQL, pgvector, Redis, Docker, and Linux VPS deployments — with four live apps on Google Play and the App Store and production Multi-Agent RAG systems.',
     email: 'ngothiendat258@gmail.com',
     phone: '0768908472',
     github: 'TienDat11',
     githubUrl: 'https://github.com/TienDat11',
     cvs: {
-      fullstack: '/portfolio/CV_Ngo_Duc_Phan_Tien_Dat_Fullstack_Developer.pdf',
-      ai: '/portfolio/CV_Ngo_Duc_Phan_Tien_Dat_AI_Engineer.pdf',
-      mobile: '/portfolio/CV_Ngo_Duc_Phan_Tien_Dat_Mobile_Developer.pdf',
+      fullstack: `${import.meta.env.BASE_URL}CV_Ngo_Duc_Phan_Tien_Dat_Fullstack_Developer.pdf`,
+      ai: `${import.meta.env.BASE_URL}CV_Ngo_Duc_Phan_Tien_Dat_AI_Engineer.pdf`,
+      mobile: `${import.meta.env.BASE_URL}CV_Ngo_Duc_Phan_Tien_Dat_Mobile_Developer.pdf`,
     },
   },
 
   showcase: [
     {
       id: '01',
-      label: 'Applied AI & Multi-Agent RAG',
-      headline: 'Multi-agent RAG that cut hallucinations by 38%.',
-      body: 'UniGuide AI v2 routes each question across LangGraph agents, retrieves through pgvector, and gates every release with an automated evaluation harness.',
-      stats: ['-38% hallucination', 'LangGraph · pgvector', 'Claude · Gemini'],
+      label: 'Applied AI & RAG',
+      headline: 'RAG that cut hallucinations by 38%.',
+      body: 'UniGuide AI v2 is a university admissions chatbot built on a custom RAG framework (LlamaIndex-style, self-built), with retrieval over LanceDB and GraphRAG, and an automated evaluation harness gating releases.',
+      stats: ['-38% hallucination', 'LanceDB · GraphRAG', 'Claude · Gemini'],
     },
     {
       id: '02',
@@ -107,14 +108,14 @@ export const portfolioData: PortfolioData = {
   projects: [
     {
       id: 'uniguide-ai-v2',
-      title: 'UniGuide AI v2 — Multi-Agent RAG Platform',
+      title: 'UniGuide AI v2 — RAG Platform for University Admissions',
       track: 'ai',
       description:
-        'Multi-agent RAG platform for university admissions questions. LangGraph routes each query across specialised agents, pgvector retrieves grounded context, and Redis Streams carry async work. An automated evaluation harness gates releases.',
+        'University admissions chatbot for HUSC, built on a custom RAG framework (LlamaIndex-style, self-built). Retrieval runs over LanceDB with GraphRAG, Redis Streams carry async work, and an automated evaluation harness gates releases.',
       metric: '-38% hallucination vs v1',
-      tech: ['Python', 'FastAPI', 'LangGraph', 'LangChain', 'Claude', 'Gemini', 'pgvector', 'Redis Streams', 'Docker'],
+      tech: ['Python', 'FastAPI', 'Custom RAG framework', 'LanceDB', 'GraphRAG', 'Claude', 'Gemini', 'Redis Streams', 'Docker'],
       highlights: [
-        'Multi-agent routing plus an automated evaluation harness',
+        'Custom RAG framework (LlamaIndex-style, self-built) orchestrates retrieval and generation',
         'Hallucination rate cut by 38% against the v1 baseline',
         'Redis Streams for asynchronous pipeline stages',
       ],
@@ -124,7 +125,7 @@ export const portfolioData: PortfolioData = {
         lines: [
           '$ eval --suite admissions --baseline v1',
           '→ hallucination rate  −38% vs v1',
-          '→ agents: LangGraph · pgvector · Redis Streams',
+          '→ retrieval: LanceDB · GraphRAG · Redis Streams',
           '✔ evaluation gate passed',
         ],
       },
@@ -134,7 +135,7 @@ export const portfolioData: PortfolioData = {
       title: 'Crosstechedu Apartment CRM & Real-Estate RAG',
       track: 'fullstack',
       description:
-        'Apartment-management CRM in Flutter Web and FastAPI with a Kanban pipeline, role-based access control, and automatic two-way Google Sheets API sync. The companion Next.js 15 real-estate chatbot uses source-cited FastAPI RAG.',
+        'Company apartment-management CRM in Flutter Web and FastAPI, with a Kanban pipeline, role-based access control and two-way Google Sheets API sync. I worked on it and mainly pushed code to its repository; Crosstechedu owns the system. I also contributed to its companion Next.js 15 real-estate chatbot, which uses source-cited FastAPI RAG.',
       metric: '2-way Google Sheets sync',
       tech: ['Next.js 15', 'Flutter Web', 'FastAPI', 'PostgreSQL', 'Google Sheets API', 'RBAC', 'Docker'],
       highlights: [
@@ -467,8 +468,8 @@ export const portfolioData: PortfolioData = {
       role: 'Full-Stack & Mobile Developer',
       period: 'Jan 2026 – Present',
       highlights: [
-        'Apartment management CRM (Flutter Web, FastAPI, PostgreSQL) with Kanban pipeline, RBAC and automatic two-way Google Sheets API sync',
-        'Real-estate AI consultation platform (Next.js 15, FastAPI RAG) with cited source retrieval',
+        'Worked on the apartment management CRM (Flutter Web, FastAPI, PostgreSQL) with Kanban pipeline, RBAC and automatic two-way Google Sheets API sync',
+        'Contributed to the real-estate AI consultation platform (Next.js 15, FastAPI RAG) with cited source retrieval',
         'Shipped GPLX 600 (Google Play & App Store) and FamHub: Safe Zone Alerts (App Store)',
         'Self-hosted enterprise mail server (Linagora Twake Mail) behind Docker, Nginx and HTTPS/TLS on a Linux VPS',
       ],

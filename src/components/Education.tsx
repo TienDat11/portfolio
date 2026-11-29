@@ -2,32 +2,30 @@ import { portfolioData } from '../data/portfolio'
 
 export default function Education() {
   const { education } = portfolioData
-
   return (
-    <section id="education" className="px-6 max-w-4xl mx-auto pb-16">
-      <h2 className="section-heading">
-        <span className="section-number">06.</span>
-        Education
-      </h2>
-      <div className="space-y-4">
-        {education.map((edu, i) => (
-          <div
-            key={i}
-            className="relative pl-5 border-l-2 border-primary/30"
-          >
-            <div className="absolute left-[-5px] top-0 w-2 h-2 rounded-full bg-primary" />
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-0.5">
-              <h3 className="text-base font-bold text-slate-800">
-                {edu.degree}
-              </h3>
-              <span className="text-slate-400 font-mono text-xs">
-                {edu.period}
-              </span>
-            </div>
-            <p className="text-primary text-sm">{edu.school}</p>
-          </div>
-        ))}
+    <div id="education" className="edu">
+      <h3 className="lbl">Education</h3>
+      <div className="table-wrap" tabIndex={0} role="region" aria-label="Education table, scrolls horizontally">
+        <table className="civ-table">
+          <caption className="sr-only">Education</caption>
+          <thead>
+            <tr>
+              <th scope="col">School</th>
+              <th scope="col">Degree</th>
+              <th scope="col">Period</th>
+            </tr>
+          </thead>
+          <tbody>
+            {education.map((e) => (
+              <tr key={e.school}>
+                <td>{e.school}</td>
+                <td>{e.degree}</td>
+                <td className="mono">{e.period}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
-    </section>
+    </div>
   )
 }
