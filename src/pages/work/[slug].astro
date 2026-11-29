@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FlowFigure from '../../components/flow/FlowFigure';
+import { projects, TRACK_LABEL } from '../../lib/projects';
+import { flowFor } from '../../data/flows';
+import { portfolioData } from '../../data/portfolio';
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.id }, props: { projectId: p.id } }));
+}
+
+const { projectId } = Astro.props;
+const project = projects.find((p) => p.id === projectId);
+if (!project) throw new Error('work: unknown project ' + projectId);
+const { profile } = portfolioData;
+const base = import.meta.env.BASE_URL;
+const flow = flowFor(project.id);
+---
+<BaseLayout title={project.title + ' | ' + profile.name} description={project.description} path={'work/' + project.id + '/'}>
+  <main id="main" class="wrap section">
+    <header class="work-head">
+      <p class="work-kicker">{TRACK_LABEL[project.track]}</p>
+      <h1>{project.title}</h1>
+      <p class="work-lead">{project.description}</p>
+      <ul class="chips work-chips" aria-label="Technologies">
+        {project.tech.map((t) => <li class="chip">{t}</li>)}
+      </ul>
+    </header>
+    <p class="notice">Case study coming in the next wave.</p>
+    {flow && (
+      <div class="dark-panel">
+        <FlowFigure client:visible spec={flow} />
+      </div>
+    )}
+    <a class="back-link" href={base}>Back to all projects</a>
+  </main>
+</BaseLayout>

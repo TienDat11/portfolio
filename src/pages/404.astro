@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL;
+---
+<BaseLayout title="Page not found | Dat portfolio" description="This page does not exist." path="404.html">
+  <main id="main" class="wrap section">
+    <h1 class="work-head">Page not found</h1>
+    <p class="work-lead">The page you asked for does not exist on this site.</p>
+    <a class="back-link" href={base}>Back to the home page</a>
+  </main>
+</BaseLayout>
