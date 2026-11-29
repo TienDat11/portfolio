@@ -12,3 +12,4 @@ scripts/render-3d/*.log
 preview/
 *.preview.png
 .omp/memory/
+.astro/
