@@ -1,0 +1,27 @@
+---
+// One card for every project. Equal height comes from the parent grid (grid-auto-rows: 1fr) and
+// the card's flex column; the footer is pinned with margin-top: auto. Compact cards (no media, no href)
+// are used for the moreProjects entries.
+interface Props {
+  title: string;
+  description: string;
+  tags: string[];
+  media?: string;
+  href?: string;
+  srName?: string;
+}
+const { title, description, tags, media, href, srName } = Astro.props;
+---
+<article class:list={['project-card', href && 'is-linked', !media && 'is-compact']}>
+  {media && <p class="project-media">{media}</p>}
+  <h3 class="project-title">{title}</h3>
+  <p class="project-excerpt">{description}</p>
+  <div class="project-foot">
+    <ul class="chips" aria-label="Technologies">
+      {tags.map((t) => <li class="chip">{t}</li>)}
+    </ul>
+    {href && (
+      <a class="read-link" href={href}>Read the case study<span class="sr-only">: {srName ?? title}</span></a>
+    )}
+  </div>
+</article>

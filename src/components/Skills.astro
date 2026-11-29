@@ -1,0 +1,19 @@
+---
+import { portfolioData } from '../data/portfolio';
+const { skills } = portfolioData;
+---
+<section id="skills" class="section" aria-labelledby="skills-h">
+  <div class="wrap">
+    <h2 id="skills-h" class="section-h2">Skills</h2>
+    <div class="skill-grid">
+      {skills.map((g) => (
+        <div class="skill-group">
+          <h3>{g.category}</h3>
+          <ul class="chips">
+            {g.items.map((s) => <li class="chip">{s}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

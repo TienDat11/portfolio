@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ImpactStrip from '../components/ImpactStrip.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Experience from '../components/Experience.astro';
+import Skills from '../components/Skills.astro';
+import Contact from '../components/Contact.astro';
+import { portfolioData } from '../data/portfolio';
+import { projects, moreProjects, TRACK_LABEL } from '../lib/projects';
+
+const { profile } = portfolioData;
+const base = import.meta.env.BASE_URL;
+const siteUrl = new URL(base, Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.title,
+  description: profile.tagline,
+  email: profile.email,
+  address: profile.location,
+  url: siteUrl,
+  sameAs: [profile.githubUrl],
+};
+---
+<BaseLayout title={profile.name + ' | ' + profile.title} description={profile.tagline} path="" jsonLd={jsonLd}>
+  <main id="main">
+    <Hero />
+    <ImpactStrip />
+    <section id="projects" class="section" aria-labelledby="projects-h">
+      <div class="wrap">
+        <h2 id="projects-h" class="section-h2">Projects</h2>
+        <ul class="project-grid">
+          {projects.map((p) => (
+            <li>
+              <ProjectCard
+                title={p.title}
+                description={p.description}
+                tags={p.tech}
+                media={TRACK_LABEL[p.track]}
+                href={base + 'work/' + p.id + '/'}
+                srName={p.title}
+              />
+            </li>
+          ))}
+        </ul>
+        <h3 class="more-h">More projects</h3>
+        <ul class="project-grid">
+          {moreProjects.map((m) => (
+            <li>
+              <ProjectCard title={m.name} description={m.description} tags={m.tech} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+    <Experience />
+    <Skills />
+    <Contact />
+  </main>
+</BaseLayout>

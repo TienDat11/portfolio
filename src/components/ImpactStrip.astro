@@ -1,0 +1,16 @@
+---
+import { impact } from '../lib/impact';
+---
+<section class="impact-section" aria-label="Key figures">
+  <div class="wrap">
+    <ul class="impact">
+      {impact.map((i) => (
+        <li class="metric-card">
+          <span class="metric-value">{i.value}</span>
+          <span class="metric-label">{i.label}</span>
+          <span class="metric-source">Source: {i.source}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+---
+import { portfolioData } from '../data/portfolio';
+import { projects } from '../lib/projects';
+const { profile } = portfolioData;
+const featured = projects.find((p) => p.id === 'uniguide-ai-v2');
+if (!featured || featured.preview.kind !== 'terminal') throw new Error('hero: uniguide-ai-v2 terminal preview missing');
+const sample = featured.preview.lines.join('\n');
+---
+<section class="hero" aria-labelledby="hero-name">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 id="hero-name" class="hero-name">{profile.name}</h1>
+      <p class="hero-title">{profile.title}</p>
+      <p class="hero-tagline">{profile.tagline}</p>
+      <ul class="hero-meta">
+        <li>{profile.location}</li>
+        <li>{profile.openTo}</li>
+      </ul>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">View work</a>
+        <a class="btn btn-secondary" href="#contact">Contact</a>
+        <details class="cv-menu">
+          <summary class="btn btn-secondary">Download CV</summary>
+          <ul class="cv-list">
+            <li><a href={profile.cvs.fullstack} download>Full-stack developer CV (PDF)</a></li>
+            <li><a href={profile.cvs.ai} download>AI engineer CV (PDF)</a></li>
+            <li><a href={profile.cvs.mobile} download>Mobile developer CV (PDF)</a></li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    <figure class="hero-slot" aria-hidden="true">
+      <pre class="term">{sample}</pre>
+    </figure>
+  </div>
+</section>
