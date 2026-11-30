@@ -77,7 +77,7 @@ export default tseslint.config(
   },
   {
     // Build and tooling scripts are allowed literal numbers.
-    files: ['scripts/**/*.mjs', 'eslint.config.mjs', 'astro.config.mjs'],
+    files: ['scripts/**/*.mjs', 'eslint.config.mjs', 'astro.config.mjs', 'vitest.config.ts', 'playwright.config.ts', 'tests/**/*.ts', 'e2e/**/*.ts'],
     rules: { '@typescript-eslint/no-magic-numbers': 'off' },
   },
 )
