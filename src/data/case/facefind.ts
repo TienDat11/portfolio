@@ -17,19 +17,20 @@ export const facefindCase: CaseStudy = {
       paragraphs: [
         'Face detection with YuNet across the gallery.',
         'One AuraFace embedding stored for each detected face.',
-        'A selfie is compared with the stored embeddings by cosine similarity. Photos above a threshold are returned.',
+        'A selfie is compared with the stored embeddings by cosine similarity, and photos above a threshold are returned.',
       ],
     },
     {
       heading: 'Evidence',
       paragraphs: [
-        'A product write-up for FaceFind exists. It is not linked from this page yet.',
+        'The project has a product write-up.',
       ],
     },
     {
       heading: 'What I would change',
       paragraphs: [
         'Measure matching quality on a labelled gallery, and report precision at the chosen threshold.',
+        'Decide how the threshold is set for a new event, since a fixed value may suit one gallery and not another.',
       ],
     },
   ],

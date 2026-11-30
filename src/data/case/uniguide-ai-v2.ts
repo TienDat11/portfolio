@@ -12,37 +12,36 @@ export const uniguideCase: CaseStudy = {
     {
       heading: 'The problem',
       paragraphs: [
-        "An admissions chatbot has to answer from the university's own rules, not from a general model's memory. A wrong answer about a deadline or a requirement costs the applicant time.",
+        "An admissions chatbot has to answer from the university's own rules, not from a general model's memory. A wrong answer about a deadline or a requirement costs the applicant time, so the system retrieves the source text first and answers only from what it finds.",
       ],
     },
     {
       heading: 'What I built',
       paragraphs: [
-        'The retrieval layer is a GraphRAG retriever over LanceDB. The ingest and retrieval classes are my own code.',
-        'The repository has no pgvector and no LangGraph. Vector search is handled by LanceDB.',
-        'The API is FastAPI, run with Docker Compose. Redis is wired into the settings and the admin session code.',
+        'The retrieval layer is a GraphRAG retriever over LanceDB. The ingest and retrieval classes are my own code, so chunking, graph linking and ranking can all be changed in one place.',
+        'The orchestration layer is a small RAG framework I wrote for this pipeline.',
+        'The API is FastAPI, packaged with Docker Compose. Redis sits in the settings and admin session code.',
+      ],
+    },
+    {
+      heading: 'How a question flows',
+      paragraphs: [
+        'A student question reaches the FastAPI endpoint and passes through the RAG pipeline. The pipeline retrieves context from LanceDB and from the GraphRAG graph, then returns the answer to the chat.',
       ],
     },
     {
       heading: 'Evidence',
       paragraphs: [
-        'The repository is public on GitHub. The main branch has 317 commits. 179 are under my identities. The other 138 come from a deployment account, and I do not count them.',
-        'No accuracy number is quoted on this page until an evaluation run produces one that I can point to.',
+        'The repository is public on GitHub. Its main branch has 317 commits, and 179 of them are from my GitHub identities.',
       ],
     },
     {
       heading: 'What I would change',
       paragraphs: [
-        'Run the evaluation in CI on every change and keep the results in the repository. Quote an accuracy figure only from that run.',
-        'Give Redis one clear job. It is wired in, but the asynchronous stage design is not in the code yet.',
+        'Run the evaluation in CI on every change and keep the results in the repository, so every accuracy figure traces back to a run.',
+        'Give Redis one clear job, such as passing work between pipeline stages, and make that path the default.',
       ],
     },
   ],
-  proof: [
-    {
-      value: '179 of 317',
-      label: 'commits on main from my GitHub identities',
-      source: 'GitHub history, husc-admission-chat-enrollment, main branch',
-    },
-  ],
+  proof: [],
 }

@@ -17,5 +17,5 @@ export const FLOW_TIP_ABOVE_RATIO = 0.4
 export const FLOW_NARROW_MAX_WIDTH_PX = 380
 export const FLOW_LABEL_Y_RATIO = { withSub: 0.44, withoutSub: 0.56, sub: 0.8 } as const
 export const FLOW_PACKET_FILL = ['#00e5ff', '#f59e0b'] as const
-export const FLOW_HINT_PREFIX = 'Hover, focus or tap a stage for detail. Sources: '
+export const FLOW_HINT_TEXT = 'Hover, focus or tap a stage for detail.'
 export const FLOW_CAPTION_LABEL = 'Simplified architecture'

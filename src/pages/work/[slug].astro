@@ -11,7 +11,7 @@ import { caseStudies } from '@/data/case'
 import { flowFor } from '@/data/flows'
 import { portfolioData } from '@/data/portfolio'
 import { TRACK_LABEL } from '@/constants/labels'
-import { CASE_BREADCRUMB_LABEL, CASE_HIGHLIGHTS_LABEL } from '@/constants/case'
+import { CASE_BREADCRUMB_LABEL, CASE_HIGHLIGHTS_LABEL, CASE_PROOF_MIN_COUNT } from '@/constants/case'
 import { DOM_CLASS } from '@/constants/dom'
 import { MAIN_ID, ROUTE_HOME_PATH, TITLE_SEPARATOR } from '@/constants/site'
 import { SECTION_ID, SECTION_LABEL, TECHNOLOGIES_LABEL } from '@/constants/sections'
@@ -68,7 +68,7 @@ const chips = cs ? cs.stack : project.tech
       </div>
     )}
     {cs && <CaseBody sections={cs.sections} />}
-    {cs && cs.proof.length > 0 && <CaseProof proof={cs.proof} />}
+    {cs && cs.proof.length >= CASE_PROOF_MIN_COUNT && <CaseProof proof={cs.proof} />}
     {!cs && project.highlights.length > 0 && (
       <section class="case-section">
         <h2 class="section-h2">{CASE_HIGHLIGHTS_LABEL}</h2>

@@ -13,14 +13,14 @@ export const tennisCase: CaseStudy = {
     {
       heading: 'The problem',
       paragraphs: [
-        'Match video does not record where the players and the ball are. The first step for any analysis is to get those positions out of the footage.',
+        'Match video records the players and the ball, but not their positions as data. The first step in any analysis is pulling those positions out of the footage.',
       ],
     },
     {
       heading: 'What I built',
       paragraphs: [
         'Player detection with YOLOv8.',
-        'Ball detection with a YOLO model fine-tuned for the ball. The YOLOv5 weights are hosted outside the repository and linked from the README.',
+        'Ball detection with a YOLOv5 model fine-tuned for the ball. Its weights are hosted outside the repository and linked from the README.',
         'Court keypoint detection with a PyTorch CNN. The training notebook is in the repository.',
         'The repository also includes a mini-court module.',
       ],
@@ -29,7 +29,7 @@ export const tennisCase: CaseStudy = {
       heading: 'Evidence',
       paragraphs: [
         'The README lists the three models and where their weights come from.',
-        'The repository has one commit, so it shows the finished state, not the development history.',
+        'The repository has one commit, so it shows the finished state rather than the development history.',
       ],
     },
     {
@@ -40,11 +40,5 @@ export const tennisCase: CaseStudy = {
       ],
     },
   ],
-  proof: [
-    {
-      value: '3',
-      label: 'models in the pipeline: YOLOv8, YOLOv5 and the PyTorch keypoint CNN',
-      source: 'README.md, lines 13, 14 and 22',
-    },
-  ],
+  proof: [],
 }

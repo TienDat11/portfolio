@@ -3,7 +3,7 @@ import type { KeyboardEvent } from 'react'
 import type { FlowSpec } from '@/domain/types'
 import { bezierAt, buildRoutes, layoutStages, segmentD } from '@/utils/flowLayout'
 import { usePrefersReducedMotion } from '@/utils/motion'
-import { FLOW_BOX_RADIUS_PX, FLOW_CAPTION_LABEL, FLOW_HINT_PREFIX, FLOW_LABEL_Y_RATIO, FLOW_NARROW_MAX_WIDTH_PX, FLOW_PACKET_FILL, FLOW_PACKET_RADIUS_PX, FLOW_STEP_LABEL_OFFSET, FLOW_STEP_PAD_LENGTH, FLOW_TIP_ABOVE_RATIO, FLOW_TIP_EDGE_PX, FLOW_TIP_GAP_PX, PERCENT } from '@/constants/flow'
+import { FLOW_BOX_RADIUS_PX, FLOW_CAPTION_LABEL, FLOW_HINT_TEXT, FLOW_LABEL_Y_RATIO, FLOW_NARROW_MAX_WIDTH_PX, FLOW_PACKET_FILL, FLOW_PACKET_RADIUS_PX, FLOW_STEP_LABEL_OFFSET, FLOW_STEP_PAD_LENGTH, FLOW_TIP_ABOVE_RATIO, FLOW_TIP_EDGE_PX, FLOW_TIP_GAP_PX, PERCENT } from '@/constants/flow'
 import { EASE_CUBIC_POWER, EASE_IN_OUT_HALF, EASE_IN_OUT_OFFSET, EASE_IN_OUT_SCALE } from '@/constants/motion'
 import { FLOW_NARROW_PX } from '@/constants/breakpoints'
 import { FLOW_DWELL_MS, FLOW_PACKET_OFFSET_MS, FLOW_STEP_MS, FLOW_VISIBILITY_THRESHOLD } from '@/constants/timing'
@@ -266,7 +266,7 @@ export default function FlowFigure({ spec }: { spec: FlowSpec }) {
         ))}
       </ol>
       <p className="flow-note">
-        {(spec.note ? spec.note + ' ' : '') + FLOW_HINT_PREFIX + spec.sources.join('; ') + '.'}
+        {(spec.note ? spec.note + ' ' : '') + FLOW_HINT_TEXT}
       </p>
     </figure>
   )
