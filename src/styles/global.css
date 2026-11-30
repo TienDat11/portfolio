@@ -208,6 +208,7 @@ img { display: block; max-width: 100%; }
 .read-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .project-card:hover .read-link { text-decoration: underline; }
 .project-card.is-compact { background: transparent; }
+.project-card.is-compact .project-excerpt { display: block; min-height: 0; }
 
 /* Experience and skills */
 .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 32px; }
