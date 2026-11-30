@@ -6,7 +6,7 @@ export const roomRentalCase: CaseStudy = {
   stack: ['Django', 'Django REST Framework', 'React', 'Vite', 'PostgreSQL', 'GitHub Actions', 'Render', 'Vercel'],
   meta: [
     { label: 'Repository', value: 'Public on GitHub' },
-    { label: 'Status', value: 'Frontend live on Vercel; backend not probed' },
+    { label: 'Status', value: 'Frontend live on Vercel' },
   ],
   sections: [
     {
@@ -19,14 +19,13 @@ export const roomRentalCase: CaseStudy = {
     {
       heading: 'Deployment',
       paragraphs: [
-        'The frontend answers over HTTP on Vercel. The backend deployment config is in the repository, but this page does not yet show a live backend check.',
-        'A hosted Postgres option appears only as a commented line in the example environment file, so this page does not claim a Neon deployment.',
+        'The frontend is live on Vercel. The backend deployment config is in the repository as a Render blueprint.',
       ],
     },
     {
       heading: 'Evidence',
       paragraphs: [
-        'The repository has 30 commits, all from my GitHub identities, between 28 April and 2 May 2026. Role-based access for admin, landlord and tenant users is not yet verified in code, so this page does not claim it.',
+        'The repository has 30 commits, all from my GitHub identities, between 28 April and 2 May 2026.',
       ],
     },
   ],

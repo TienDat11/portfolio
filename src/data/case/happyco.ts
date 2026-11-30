@@ -2,7 +2,7 @@ import type { CaseStudy } from '@/domain/types'
 
 export const happycoCase: CaseStudy = {
   projectId: 'happyco',
-  lead: 'HappyCo is a Flutter e-commerce app organised with Clean Architecture. Its README sets out the layers, and the project uses the BLoC pattern with tests.',
+  lead: 'HappyCo is a Flutter e-commerce app organized with Clean Architecture. Its README sets out the layers, and the project uses the BLoC pattern with tests.',
   stack: ['Flutter', 'Dart', 'BLoC', 'Clean Architecture'],
   meta: [
     { label: 'Repository', value: 'Public on GitHub' },

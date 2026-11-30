@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import * as flowsModule from '@/data/flows'
 import { portfolioData } from '@/data/portfolio'
+import { caseStudies } from '@/data/case'
+import { PROJECT_DESCRIPTION_MAX, PROJECT_DESCRIPTION_MIN } from '@/constants/projects'
 import { selectImpact } from '@/application/impact'
 import type { FlowSpec, PortfolioData, Project } from '@/domain/types'
 
@@ -17,6 +19,7 @@ const isUrl = (s: string): boolean => {
     return false
   }
 }
+const AUDIT_VOICE = /does not claim|not yet (?:verified|confirmed|reviewed|linked|found)|have not (?:yet )?(?:linked|found|re-run|verified)|not available to me|unverified|fact sheet|I could not|could not be confirmed|not confirmed/i
 const textOf = (value: unknown): string => JSON.stringify(value)
 
 describe('project data', () => {
@@ -37,6 +40,14 @@ describe('project data', () => {
       expect(p.metric.trim(), p.id).not.toBe('')
       expect(p.tech.length, p.id).toBeGreaterThan(0)
       expect(p.highlights.length, p.id).toBeGreaterThan(0)
+    }
+  })
+  it('keeps every card description one complete sentence within the length bounds', () => {
+    for (const p of projects) {
+      expect(p.description.length, p.id).toBeGreaterThanOrEqual(PROJECT_DESCRIPTION_MIN)
+      expect(p.description.length, p.id).toBeLessThanOrEqual(PROJECT_DESCRIPTION_MAX)
+      expect(p.description.trim().endsWith('.'), p.id).toBe(true)
+      expect(p.description.slice(0, -1), p.id).not.toMatch(/[.] /)
     }
   })
   it('uses a known track for every project', () => {
@@ -78,6 +89,11 @@ describe('flow data', () => {
 })
 
 describe('wording rules', () => {
+  it('keeps audit-voice phrases out of the project and case-study copy', () => {
+    expect(textOf(projects)).not.toMatch(AUDIT_VOICE)
+    expect(textOf(caseStudies)).not.toMatch(AUDIT_VOICE)
+    expect(textOf(portfolioData.showcase)).not.toMatch(AUDIT_VOICE)
+  })
   it('uses "worked on" for company repositories, never built, shipped or owned', () => {
     for (const e of experience) {
       if (!COMPANIES.includes(e.company)) continue

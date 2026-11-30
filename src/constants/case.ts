@@ -13,7 +13,7 @@ export const CASE_CTA_EMAIL_LABEL = 'Email Dat'
 export const CASE_CTA_GITHUB_LABEL = 'View GitHub'
 export const CASE_CV_MENU_LABEL = 'CV (PDF)'
 export const CASE_CV_LABEL = {
-  fullstack: 'Fullstack CV (PDF)',
+  fullstack: 'Full-stack CV (PDF)',
   ai: 'AI engineer CV (PDF)',
   mobile: 'Mobile CV (PDF)',
 } as const

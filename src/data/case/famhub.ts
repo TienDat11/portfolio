@@ -21,12 +21,6 @@ export const famhubCase: CaseStudy = {
         'I worked on the app during my time at Crosstechedu.',
       ],
     },
-    {
-      heading: 'Evidence',
-      paragraphs: [
-        'No repository is linked, and the store listing could not be confirmed, so this page shows no store link.',
-      ],
-    },
   ],
   proof: [],
 }

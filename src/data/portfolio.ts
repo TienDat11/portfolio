@@ -26,14 +26,14 @@ export const portfolioData: PortfolioData = {
       label: 'Applied AI & RAG',
       headline: 'A custom RAG framework with an evaluation harness.',
       body: 'UniGuide AI v2 is a university admissions chatbot built on a self-built RAG framework, with retrieval over LanceDB and GraphRAG, and an evaluation harness.',
-      stats: ['Self-built RAG', 'LanceDB · GraphRAG', 'Claude · Gemini'],
+      stats: ['Self-built RAG', 'LanceDB · GraphRAG', 'FastAPI · Docker'],
     },
     {
       id: '02',
       label: 'Full-Stack CRM & Cloud',
       headline: 'Full-stack systems carried from pipeline to production.',
-      body: 'An apartment CRM with Kanban, RBAC and Google Sheets sync, a Next.js 15 real-estate RAG assistant, and self-hosted mail behind Docker, Nginx and TLS.',
-      stats: ['Google Sheets API sync', 'Next.js 15 · FastAPI', 'Docker · Nginx · TLS'],
+      body: 'An apartment CRM with Kanban, RBAC and Google Sheets sync, a Next.js 15 real-estate RAG assistant, and a self-hosted Twake Mail server I worked on.',
+      stats: ['Google Sheets API sync', 'Next.js 15 · FastAPI', 'Linagora Twake Mail'],
     },
     {
       id: '03',
@@ -51,15 +51,11 @@ export const portfolioData: PortfolioData = {
         'Python',
         'FastAPI',
         'LangGraph',
-        'LangChain',
         'pgvector',
         'Redis Streams',
-        'Claude',
-        'Gemini',
         'YOLOv8',
         'PyTorch',
         'OpenCV',
-        'Pandas',
       ],
     },
     {
@@ -108,9 +104,9 @@ export const portfolioData: PortfolioData = {
       title: 'UniGuide AI v2 — RAG Platform for University Admissions',
       track: 'ai',
       description:
-        'University admissions chatbot for HUSC, built on a self-built RAG framework. Retrieval runs over LanceDB with GraphRAG, and an evaluation harness is part of the project.',
+        'Admissions chatbot for HUSC on a self-built RAG framework, with retrieval over LanceDB and GraphRAG.',
       metric: 'Self-built RAG framework',
-      tech: ['Python', 'FastAPI', 'Custom RAG framework', 'LanceDB', 'GraphRAG', 'Claude', 'Gemini', 'Docker'],
+      tech: ['Python', 'FastAPI', 'Custom RAG framework', 'LanceDB', 'GraphRAG', 'Docker'],
       highlights: [
         'Self-built RAG framework orchestrates retrieval and generation',
         'Retrieval over LanceDB with GraphRAG',
@@ -127,10 +123,10 @@ export const portfolioData: PortfolioData = {
     },
     {
       id: 'crosstechedu-crm',
-      title: 'Crosstechedu Apartment CRM & Real-Estate RAG',
+      title: 'Crosstechedu Apartment CRM',
       track: 'fullstack',
       description:
-        'Apartment-management CRM at Crosstechedu on Flutter Web, FastAPI and PostgreSQL. I worked on it; the company runs the system.',
+        'Apartment-management CRM at Crosstechedu on Flutter Web, FastAPI and PostgreSQL, a system I worked on.',
       metric: 'Company system',
       tech: ['Flutter Web', 'FastAPI', 'PostgreSQL', 'Google Sheets API', 'RBAC', 'Docker'],
       highlights: [
@@ -145,13 +141,13 @@ export const portfolioData: PortfolioData = {
       title: 'Tennis Match Analytics — Computer Vision Pipeline',
       track: 'ai',
       description:
-        'Computer-vision pipeline for tennis footage: YOLOv8 player detection, a custom-trained YOLOv5 ball detector, a PyTorch CNN for court keypoints, and a homography onto a mini-court.',
+        'Tennis video pipeline with YOLOv8 player detection, a YOLOv5 ball detector and PyTorch court keypoints.',
       metric: 'YOLOv8 + YOLOv5 detectors',
-      tech: ['Python', 'YOLOv8', 'YOLOv5', 'PyTorch', 'OpenCV', 'Pandas'],
+      tech: ['Python', 'YOLOv8', 'YOLOv5', 'PyTorch', 'OpenCV'],
       highlights: [
-        'Court keypoint homography maps pixels to court coordinates',
-        'Mini-court module for court-coordinate mapping',
-        'YOLOv8 player detection and a custom-trained YOLOv5 ball detector',
+        'PyTorch CNN for court keypoints, with a training notebook',
+        'Mini-court module in the repository',
+        'YOLOv8 player detection and a YOLOv5 ball detector fine-tuned for the ball',
       ],
       links: [{ label: 'GitHub', url: 'https://github.com/TienDat11/tennis-analysis', kind: 'github' }],
       preview: {
@@ -169,7 +165,7 @@ export const portfolioData: PortfolioData = {
       title: 'FaceFind — Face Recognition & Photo Retrieval',
       track: 'ai',
       description:
-        'Face recognition and photo retrieval product that finds the photos of a guest in an event gallery from a selfie, in Python and FastAPI.',
+        'Face recognition product that finds the photos of a guest in an event gallery from a selfie, in Python and FastAPI.',
       metric: 'Selfie photo search',
       tech: ['Python', 'YuNet', 'AuraFace', 'FastAPI', 'Docker'],
       highlights: [
@@ -184,7 +180,7 @@ export const portfolioData: PortfolioData = {
       title: 'Family Health — Home-Services Marketplace',
       track: 'mobile',
       description:
-        'Home-services marketplace connecting customers with health and beauty technicians: booking and combo flow, sqflite cart, vouchers, QR bank payments and nearby technician search, on Firebase Auth, Realtime Database and FCM.',
+        'Flutter marketplace app that connects customers with home health and beauty technicians, worked on at HiveFive.',
       metric: 'Flutter · BLoC',
       tech: ['Flutter', 'BLoC', 'sqflite', 'Firebase', 'Geolocator'],
       highlights: [
@@ -200,7 +196,7 @@ export const portfolioData: PortfolioData = {
       title: 'Connect Car Booking — Ride-Hailing (Driver & Passenger)',
       track: 'mobile',
       description:
-        'Driver and passenger apps for ride-hailing: live route polylines on MapLibre GL, Socket.IO trip states and driver-passenger chat, and FCM notifications, using Flutter and BLoC.',
+        'Flutter ride-hailing apps for drivers and passengers, with MapLibre GL routes and Socket.IO trip updates.',
       metric: 'Driver & passenger apps',
       tech: ['Flutter', 'BLoC', 'GetIt', 'Firebase', 'Socket.IO', 'MapLibre GL'],
       highlights: [
@@ -213,16 +209,16 @@ export const portfolioData: PortfolioData = {
     },
     {
       id: 'gplx-600',
-      title: 'GPLX 600 Câu Ôn Thi — Driving-Licence Exam Prep',
+      title: 'GPLX 600 Câu Ôn Thi — Driving-License Exam Prep',
       track: 'mobile',
       description:
-        'Driving-licence exam prep with 600 questions, localisation, dev, staging and production build flavors, AdMob monetisation and integration tests.',
-      metric: '600 câu · 3 build flavors',
+        'Flutter driving-license exam prep app with dev, staging and production build flavors and AdMob monetization.',
+      metric: '3 build flavors',
       tech: ['Flutter', 'Dart', 'AdMob'],
       highlights: [
-        '600 questions with localisation',
         'Dev, staging and production build flavors',
-        'Localised in English, Japanese and Vietnamese',
+        'Localized in English, Japanese and Vietnamese',
+        'AdMob monetization and integration tests',
       ],
       links: [],
       preview: { kind: 'store', app: 'GPLX 600' },
@@ -232,7 +228,7 @@ export const portfolioData: PortfolioData = {
       title: 'FamHub: Safe Zone Alerts — Family Geolocation & Safety',
       track: 'mobile',
       description:
-        'Family safety app with background location, geofenced safe zones and push notifications when family members enter or leave them.',
+        'Family safety app with background location and push alerts when members enter or leave geofenced safe zones.',
       metric: 'Geofenced safe zones',
       tech: ['Flutter', 'Background Location', 'Geofencing', 'Push Notifications'],
       highlights: [
@@ -248,29 +244,28 @@ export const portfolioData: PortfolioData = {
       title: 'Enterprise Self-Hosted Mail & Cloud Infrastructure',
       track: 'fullstack',
       description:
-        'Self-hosted enterprise mail on Linagora Twake Mail, containerised with Docker, fronted by Nginx with HTTPS/TLS on a Linux VPS, and deployed through GitHub Actions CI/CD.',
-      metric: 'HTTPS/TLS · CI/CD',
-      tech: ['Linagora Twake Mail', 'Docker', 'Nginx', 'Linux VPS', 'GitHub Actions', 'HTTPS/TLS'],
+        'Worked on a self-hosted Linagora Twake Mail server for Crosstechedu, running on a Linux VPS.',
+      metric: 'Self-hosted Twake Mail',
+      tech: ['Linagora Twake Mail', 'Linux VPS'],
       highlights: [
-        'Production mail and container orchestration',
-        'Nginx reverse proxy with HTTPS/TLS',
-        'GitHub Actions CI/CD to the Linux VPS',
+        'Self-hosted Linagora Twake Mail deployment',
+        'Runs on a Linux VPS',
       ],
       links: [],
-      preview: { kind: 'diagram', nodes: ['Client', 'Nginx · TLS', 'Twake Mail (Docker)', 'GitHub Actions'] },
+      preview: { kind: 'diagram', nodes: ['Client', 'Twake Mail', 'Linux VPS'] },
     },
     {
       id: 'room-rental',
       title: 'Room Rental Management: Landlord, Tenant and Admin Platform',
       track: 'fullstack',
       description:
-        'Rental management system with Admin, Landlord and Tenant roles and access control in the API. Django REST Framework backend, React frontend and PostgreSQL, with GitHub Actions and deployment on Render, Vercel and Neon.',
-      metric: 'Render · Vercel · Neon',
-      tech: ['Django', 'Django REST Framework', 'React', 'PostgreSQL', 'GitHub Actions', 'Render', 'Vercel', 'Neon'],
+        'Rental management platform with a Django REST Framework API, a React frontend and PostgreSQL, live on Vercel.',
+      metric: 'Render · Vercel',
+      tech: ['Django', 'Django REST Framework', 'React', 'PostgreSQL', 'GitHub Actions', 'Render', 'Vercel'],
       highlights: [
-        'Admin, Landlord and Tenant roles with access control in the API',
+        'Django REST Framework API with a React and Vite frontend',
         'GitHub Actions workflow in the repository',
-        'Deployed on Render, Vercel and Neon',
+        'Frontend live on Vercel, Render blueprint for the backend',
       ],
       links: [
         { label: 'GitHub', url: 'https://github.com/TienDat11/room-rental-management-system', kind: 'github' },
@@ -278,7 +273,7 @@ export const portfolioData: PortfolioData = {
       ],
       preview: {
         kind: 'diagram',
-        nodes: ['React (Vercel)', 'Django REST API (Render)', 'PostgreSQL (Neon)', 'GitHub Actions'],
+        nodes: ['React (Vercel)', 'Django REST API (Render)', 'PostgreSQL', 'GitHub Actions'],
       },
     },
     {
@@ -286,18 +281,18 @@ export const portfolioData: PortfolioData = {
       title: 'Kintai: Attendance, Leave and Payroll System',
       track: 'fullstack',
       description:
-        'Full-stack HR system for attendance tracking, leave management and payroll processing, with role-based access control, audit logging and PDF reports. Spring Boot backend and Angular frontend.',
+        'HR system on Spring Boot and Angular with role-based access control, audit logging and a payroll module.',
       metric: 'Spring Boot + Angular',
-      tech: ['Java', 'Spring Boot', 'Angular', 'TypeScript', 'Google Sheets API', 'PDF export'],
+      tech: ['Java', 'Spring Boot', 'Angular', 'TypeScript', 'Flyway', 'Docker Compose'],
       highlights: [
-        'Attendance, leave and payroll workflows',
+        'Payroll module in the Spring Boot backend',
         'Role-based access control with audit logging',
-        'PDF reports and Google Sheets integration',
+        'Flyway migrations and Docker Compose for local services',
       ],
       links: [{ label: 'GitHub', url: 'https://github.com/TienDat11/kintai', kind: 'github' }],
       preview: {
         kind: 'diagram',
-        nodes: ['Angular (TypeScript)', 'Spring Boot API', 'Attendance · Leave · Payroll', 'Google Sheets'],
+        nodes: ['Angular (TypeScript)', 'Spring Boot API', 'Payroll module', 'Audit logging'],
       },
     },
     {
@@ -305,7 +300,7 @@ export const portfolioData: PortfolioData = {
       title: 'BStories: Flutter Mobile App',
       track: 'mobile',
       description:
-        'Flutter mobile app built with BLoC, using Socket.IO and Firebase Cloud Messaging for push notifications. Built from July to September 2025.',
+        'Flutter mobile app using BLoC state management, Socket.IO and Firebase Cloud Messaging push notifications.',
       metric: 'Flutter · BLoC · Socket.IO',
       tech: ['Flutter', 'Dart', 'BLoC', 'Socket.IO', 'FCM'],
       highlights: ['BLoC state management', 'Socket.IO integration', 'Firebase Cloud Messaging notifications'],
@@ -317,12 +312,12 @@ export const portfolioData: PortfolioData = {
       title: 'Atlas HRM: Vue 3 Dashboard Plan',
       track: 'fullstack',
       description:
-        'Planned HR management dashboard in Vue 3 with Pinia and Vue Router. The public repository holds the plan and project notes; the application source is not published yet.',
+        'Planned HR dashboard in Vue 3 with Pinia and Vue Router; the public repository holds the plan and notes.',
       metric: 'Planning repo · no app source',
       tech: ['Vue 3', 'Pinia', 'Vue Router', 'Axios'],
       highlights: [
         'Plan and stack written up in CLAUDE.md and PLAN.md',
-        'Application source not yet published',
+        'The public repository holds planning files only',
         'Intended stack: Vue 3 Composition API, Pinia, Vue Router, Axios',
       ],
       links: [{ label: 'GitHub', url: 'https://github.com/TienDat11/atlas-hrm', kind: 'github' }],
@@ -332,7 +327,7 @@ export const portfolioData: PortfolioData = {
       id: 'conjob-mvp',
       title: 'ConJob MVP Social: Next.js Web App',
       track: 'fullstack',
-      description: 'MVP web app built with the Next.js App Router and TypeScript.',
+      description: 'MVP social web app built with the Next.js App Router and TypeScript, with a login route in the repository.',
       metric: 'Next.js App Router · TypeScript',
       tech: ['Next.js', 'TypeScript'],
       highlights: ['Next.js App Router with TypeScript', 'Repository on GitHub'],
@@ -345,7 +340,7 @@ export const portfolioData: PortfolioData = {
       id: 'happyco',
       title: 'HappyCo: Flutter E-commerce App',
       track: 'mobile',
-      description: 'E-commerce app built with Flutter following Clean Architecture principles.',
+      description: 'E-commerce app in Flutter structured in Clean Architecture layers, with BLoC state management and tests.',
       metric: 'Flutter · Clean Architecture',
       tech: ['Flutter', 'Dart', 'Clean Architecture'],
       highlights: ['Clean Architecture layering', 'Testing and deployment sections in the repository README'],
@@ -357,13 +352,13 @@ export const portfolioData: PortfolioData = {
       title: 'HueCIT Chatbot RAG: Software Support Assistant',
       track: 'ai',
       description:
-        'RAG chatbot for software-operation support. It answers how-to questions from internal documents and analyzes error screenshots to suggest fixes. Built by a team of two over eight weeks.',
-      metric: 'Team of 2 · 8 weeks',
+        'RAG chatbot that answers software how-to questions from internal guides and suggests fixes from error screenshots.',
+      metric: 'Document Q&A + screenshot analysis',
       tech: ['Python', 'RAG', 'Image analysis'],
       highlights: [
         'Document Q&A over internal user guides (RAG pipeline)',
         'Error-screenshot recognition with fix guidance',
-        'Two-person team, eight-week build',
+        'Retrieval with sentence-transformers and rank-bm25',
       ],
       links: [{ label: 'GitHub', url: 'https://github.com/TienDat11/huecit-chatbot-rag', kind: 'github' }],
       preview: { kind: 'diagram', nodes: ['Document RAG', 'Error-screenshot analysis', 'Fix guidance', 'Python'] },
@@ -373,8 +368,8 @@ export const portfolioData: PortfolioData = {
       title: 'Real-Estate Legal Document Search: RAG for Brokers',
       track: 'ai',
       description:
-        'RAG chatbot that helps real-estate brokers look up legal documents, planning records, project files and price policy before answering customers. The repository builds and typechecks; end-to-end runtime is not yet verified.',
-      metric: 'Builds and typechecks · runtime not yet verified',
+        'RAG chatbot that helps real-estate brokers look up legal documents, planning records and price policy.',
+      metric: 'Builds and typechecks',
       tech: ['Python', 'Next.js', 'RAG', 'Eval harness'],
       highlights: [
         'Ingest, API and eval directories in one repository',
@@ -389,7 +384,7 @@ export const portfolioData: PortfolioData = {
       title: 'omp-harness-plugin: Guardrails and Memory for a Coding Agent',
       track: 'ai',
       description:
-        'Versioned, evidence-driven harness plugin for the omp coding agent. It adds deterministic tool policy and guardrails, a read-budget guard, session telemetry and per-project Zero-Mem memory, and adds no agent runtime of its own.',
+        'Harness plugin for the omp coding agent with tool-policy guardrails, a read budget, telemetry and Zero-Mem memory.',
       metric: 'Tested on omp 18.12 to 18.17',
       tech: ['TypeScript', 'Node.js', 'Zero-Mem'],
       highlights: [
@@ -405,7 +400,7 @@ export const portfolioData: PortfolioData = {
       title: 'Maestro: Orchestration Harness for Claude Code',
       track: 'ai',
       description:
-        'Reusable orchestration harness for Claude Code that wraps ECC skills into guides and sensors. An Opus commander stays in the main session and hands execution to Sonnet and Haiku subagents, using a zero-dependency Node CLI for routing, state and memory.',
+        'Orchestration harness for Claude Code where an Opus commander delegates to Sonnet and Haiku subagents.',
       metric: 'Zero-dependency Node CLI',
       tech: ['Claude Code', 'Node.js', 'Subagents'],
       highlights: [
@@ -447,7 +442,7 @@ export const portfolioData: PortfolioData = {
         'Worked on the apartment management CRM (Flutter Web, FastAPI, PostgreSQL) with Kanban pipeline, RBAC and automatic Google Sheets API sync',
         'Contributed to the real-estate AI consultation platform (Next.js 15, FastAPI RAG) with cited source retrieval',
         'Worked on GPLX 600 and FamHub: Safe Zone Alerts',
-        'Worked on a self-hosted enterprise mail server (Linagora Twake Mail) behind Docker, Nginx and HTTPS/TLS on a Linux VPS',
+        'Worked on a self-hosted enterprise mail server (Linagora Twake Mail) on a Linux VPS',
       ],
     },
     {

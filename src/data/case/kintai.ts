@@ -2,7 +2,7 @@ import type { CaseStudy } from '@/domain/types'
 
 export const kintaiCase: CaseStudy = {
   projectId: 'kintai',
-  lead: 'Kintai is a full-stack HR system for attendance, leave and payroll, built with a Spring Boot backend and an Angular frontend.',
+  lead: 'Kintai is a full-stack HR system built with a Spring Boot backend and an Angular frontend, with a payroll module.',
   stack: ['Java', 'Spring Boot', 'Angular', 'TypeScript', 'Flyway', 'Docker Compose'],
   meta: [
     { label: 'Repository', value: 'Public on GitHub' },
@@ -19,12 +19,6 @@ export const kintaiCase: CaseStudy = {
       heading: 'Payroll',
       paragraphs: [
         'The backend includes a payroll package, which the backend README lists as part of the module layout.',
-      ],
-    },
-    {
-      heading: 'What this page does not claim',
-      paragraphs: [
-        'PDF reports and Google Sheets sync appear in the README, but I have not yet found code for them, so this page does not claim either. Attendance and leave workflows are not yet reviewed here.',
       ],
     },
     {

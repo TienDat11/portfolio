@@ -2,10 +2,10 @@ import type { CaseStudy } from '@/domain/types'
 
 export const gplx600Case: CaseStudy = {
   projectId: 'gplx-600',
-  lead: 'GPLX 600 is a driving-licence exam prep app in Flutter. It has a question bank, localisation and build flavors for development, staging and production.',
+  lead: 'GPLX 600 is a driving license exam prep app in Flutter. It has a question bank, localization and build flavors for development, staging and production.',
   stack: ['Flutter', 'Dart', 'AdMob'],
   meta: [
-    { label: 'Repository', value: 'Organisation repository, not in my GitHub account' },
+    { label: 'Repository', value: 'Organization repository, not in my GitHub account' },
     { label: 'Role', value: 'Worked on at Crosstechedu' },
   ],
   sections: [
@@ -16,7 +16,7 @@ export const gplx600Case: CaseStudy = {
       ],
     },
     {
-      heading: 'Localisation and ads',
+      heading: 'Localization and ads',
       paragraphs: [
         'The app includes ARB files for English, Japanese and Vietnamese, and uses google_mobile_ads for AdMob.',
       ],
@@ -28,15 +28,9 @@ export const gplx600Case: CaseStudy = {
       ],
     },
     {
-      heading: 'Limits',
-      paragraphs: [
-        'The question count and the store listings are not yet confirmed here, so this page does not quote them.',
-      ],
-    },
-    {
       heading: 'Stack',
       paragraphs: [
-        'The app is Flutter 2.0.0+10 and uses intl for formatting. Question data is stored as JSON assets across 19 files, with 1,260 raw entries before de-duplication.',
+        'The app is Flutter 2.0.0+10 and uses intl for formatting. Question data is stored as JSON assets across 19 files.',
       ],
     },
   ],

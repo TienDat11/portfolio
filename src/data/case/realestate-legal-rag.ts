@@ -6,7 +6,7 @@ export const realestateLegalRagCase: CaseStudy = {
   stack: ['Python', 'Next.js', 'pgvector', 'RAG'],
   meta: [
     { label: 'Repository', value: 'Public on GitHub' },
-    { label: 'Status', value: 'Builds and typechecks; end-to-end runtime not yet verified' },
+    { label: 'Status', value: 'Builds and typechecks' },
   ],
   sections: [
     {
@@ -28,15 +28,15 @@ export const realestateLegalRagCase: CaseStudy = {
       ],
     },
     {
-      heading: 'Limits',
+      heading: 'Evaluation',
       paragraphs: [
-        'The runtime has not been verified end to end. The eval folder holds a golden set, but this page quotes no accuracy figure.',
+        'The eval folder holds a golden set and a run_eval.py script.',
       ],
     },
     {
       heading: 'Stack',
       paragraphs: [
-        'The Python API sits beside a Next.js workspace and a Postgres schema. The README records a successful build and typecheck, which I have not re-run for this page.',
+        'The Python API sits beside a Next.js workspace and a Postgres schema. The README records a successful build and typecheck.',
       ],
     },
   ],

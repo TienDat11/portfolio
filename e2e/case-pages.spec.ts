@@ -6,7 +6,7 @@ import { PROJECT_IDS, WORK_BACK_LABEL, settle } from './support'
 // case page by quality.spec.ts ("every content page"), so they are not repeated here.
 const CASE_PAGES = [
   { slug: 'uniguide-ai-v2', h1: 'UniGuide AI v2 — RAG Platform for University Admissions', kind: 'flow' },
-  { slug: 'crosstechedu-crm', h1: 'Crosstechedu Apartment CRM & Real-Estate RAG', kind: 'short' },
+  { slug: 'crosstechedu-crm', h1: 'Crosstechedu Apartment CRM', kind: 'short' },
   { slug: 'tennis-analytics', h1: 'Tennis Match Analytics — Computer Vision Pipeline', kind: 'flow' },
   { slug: 'facefind', h1: 'FaceFind — Face Recognition & Photo Retrieval', kind: 'short' },
   { slug: 'mail-infrastructure', h1: 'Enterprise Self-Hosted Mail & Cloud Infrastructure', kind: 'short' },

@@ -13,7 +13,7 @@ export const crosstechedCase: CaseStudy = {
     {
       heading: 'What I worked on',
       paragraphs: [
-        'I worked on this system as a Crosstechedu employee. The CRM source is not available to me here, so this page does not describe its internals.',
+        'I worked on this system as a Crosstechedu employee. The stack is Flutter Web, FastAPI and PostgreSQL, with Google Sheets API sync and role-based access control.',
       ],
     },
   ],

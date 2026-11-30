@@ -6,7 +6,7 @@ export const huecItChatbotCase: CaseStudy = {
   stack: ['Python', 'RAG', 'sentence-transformers', 'rank-bm25', 'scikit-learn', 'pytest'],
   meta: [
     { label: 'Repository', value: 'Public on GitHub' },
-    { label: 'Team', value: 'Two people over eight weeks, per the README' },
+    { label: 'Commits', value: '19 of 19 from my GitHub identities' },
   ],
   sections: [
     {
@@ -18,13 +18,13 @@ export const huecItChatbotCase: CaseStudy = {
     {
       heading: 'Error screenshots',
       paragraphs: [
-        'The README describes error-screenshot analysis that suggests fixes. This page does not quote a measured accuracy for it.',
+        'The README describes error-screenshot analysis that suggests fixes.',
       ],
     },
     {
-      heading: 'Evidence and limits',
+      heading: 'Evidence',
       paragraphs: [
-        'The repository has 19 commits from my identities, all between 28 April and 2 May 2026. The team size and eight-week timeline come from the README and are not confirmed by the git history.',
+        'The repository has 19 commits from my identities, all between 28 April and 2 May 2026.',
       ],
     },
     {

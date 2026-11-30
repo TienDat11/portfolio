@@ -33,12 +33,6 @@ export const maestroCase: CaseStudy = {
         'The repository has 65 commits from my identities, from 19 June to 5 August 2026.',
       ],
     },
-    {
-      heading: 'Token use',
-      paragraphs: [
-        'The README reports a 60% token reduction against v5.0. The repository has no benchmark for that figure, so this page does not quote it.',
-      ],
-    },
   ],
   proof: [
     {

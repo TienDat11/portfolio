@@ -22,12 +22,6 @@ export const bstoriesCase: CaseStudy = {
       ],
     },
     {
-      heading: 'Timeline',
-      paragraphs: [
-        'The repository history starts on 8 September 2025. The project brief mentions a July 2025 start, but no July commit is in this repository, so this page does not claim one.',
-      ],
-    },
-    {
       heading: 'Evidence',
       paragraphs: [
         'The repository has 8 commits from my identities, all between 8 and 19 September 2025.',

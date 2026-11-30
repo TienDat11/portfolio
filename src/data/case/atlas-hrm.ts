@@ -2,7 +2,7 @@ import type { CaseStudy } from '@/domain/types'
 
 export const atlasHrmCase: CaseStudy = {
   projectId: 'atlas-hrm',
-  lead: 'Atlas HRM is a planned HR dashboard built around Vue 3. The public repository holds the plan and project notes, and the application source is not published yet.',
+  lead: 'Atlas HRM is a planned HR dashboard built around Vue 3. The public repository holds the plan and project notes.',
   stack: ['Vue 3', 'Pinia', 'Vue Router', 'Axios'],
   meta: [
     { label: 'Repository', value: 'Public on GitHub, planning files only' },
@@ -19,12 +19,6 @@ export const atlasHrmCase: CaseStudy = {
       heading: 'What is in the repository',
       paragraphs: [
         'The default branch holds three files: CLAUDE.md, PLAN.md and README.md. There is no src folder and no package.json.',
-      ],
-    },
-    {
-      heading: 'Next step',
-      paragraphs: [
-        'Publish the application source. A case study with build and test evidence can follow once it exists.',
       ],
     },
     {

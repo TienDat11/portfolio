@@ -29,7 +29,7 @@ export const flows: FlowSpec[] = [
     stages: [
       { id: 'frames', label: 'Match video', sub: 'Frame by frame', detail: 'Match footage is processed frame by frame.', col: 0, row: 0 },
       { id: 'players', label: 'YOLOv8 players', sub: 'Player detection', detail: 'YOLOv8 detects the players in each frame.', col: 1, row: 0 },
-      { id: 'ball', label: 'YOLOv5 ball', sub: 'Custom-trained', detail: 'A custom-trained YOLOv5 model detects the tennis ball.', col: 2, row: 0 },
+      { id: 'ball', label: 'YOLOv5 ball', sub: 'Fine-tuned for the ball', detail: 'A YOLOv5 model fine-tuned for the ball detects the tennis ball.', col: 2, row: 0 },
       { id: 'keypoints', label: 'Court keypoints', sub: 'PyTorch CNN', detail: 'A PyTorch CNN extracts the court keypoints.', col: 1, row: 1 },
       { id: 'minicourt', label: 'Mini-court module', sub: 'In the repository', detail: 'The repository includes a mini-court module.', col: 2, row: 1 },
     ],

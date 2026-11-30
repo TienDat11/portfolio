@@ -35,7 +35,7 @@ export const tennisCase: CaseStudy = {
     {
       heading: 'What I would change',
       paragraphs: [
-        'Measure detector accuracy on a set of labelled clips, and keep the numbers in the README.',
+        'Measure detector accuracy on a set of labeled clips, and keep the numbers in the README.',
         'Pin the model weights with checksums, so a run can be reproduced.',
       ],
     },

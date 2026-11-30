@@ -15,18 +15,6 @@ export const mailInfrastructureCase: CaseStudy = {
         'Backup folders for a Twake Mail VPS deployment exist, but no git repository for the deployment is linked.',
       ],
     },
-    {
-      heading: 'Scope',
-      paragraphs: [
-        'The Docker, Nginx, HTTPS and CI/CD parts from the project description are not yet confirmed by files, so this page does not claim them.',
-      ],
-    },
-    {
-      heading: 'Next step',
-      paragraphs: [
-        'A sanitised configuration listing or the infrastructure repository would let this page show the setup.',
-      ],
-    },
   ],
   proof: [],
 }
