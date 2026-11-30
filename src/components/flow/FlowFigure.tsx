@@ -1,17 +1,17 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
-import type { FlowSpec } from '../../types'
-import { bezierAt, buildRoutes, layoutStages, segmentD } from '../../lib/flowLayout'
-import { usePrefersReducedMotion } from '../../lib/motion'
-
-const STEP_MS = 1300
-const DWELL_MS = 1000
-const PACKET_OFFSET_MS = 1100
-const NARROW_PX = 700
-const PACKET_FILL = ['#00e5ff', '#f59e0b']
+import type { FlowSpec } from '@/domain/types'
+import { bezierAt, buildRoutes, layoutStages, segmentD } from '@/utils/flowLayout'
+import { usePrefersReducedMotion } from '@/utils/motion'
+import { FLOW_BOX_RADIUS_PX, FLOW_CAPTION_LABEL, FLOW_HINT_PREFIX, FLOW_LABEL_Y_RATIO, FLOW_NARROW_MAX_WIDTH_PX, FLOW_PACKET_FILL, FLOW_PACKET_RADIUS_PX, FLOW_STEP_LABEL_OFFSET, FLOW_STEP_PAD_LENGTH, FLOW_TIP_ABOVE_RATIO, FLOW_TIP_EDGE_PX, FLOW_TIP_GAP_PX, PERCENT } from '@/constants/flow'
+import { EASE_CUBIC_POWER, EASE_IN_OUT_HALF, EASE_IN_OUT_OFFSET, EASE_IN_OUT_SCALE } from '@/constants/motion'
+import { FLOW_NARROW_PX } from '@/constants/breakpoints'
+import { FLOW_DWELL_MS, FLOW_PACKET_OFFSET_MS, FLOW_STEP_MS, FLOW_VISIBILITY_THRESHOLD } from '@/constants/timing'
 
 function easeInOut(t: number): number {
-  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+  return t < EASE_IN_OUT_HALF
+    ? EASE_IN_OUT_SCALE * t * t * t
+    : 1 - Math.pow(-EASE_IN_OUT_OFFSET * t + EASE_IN_OUT_OFFSET, EASE_CUBIC_POWER) / EASE_IN_OUT_OFFSET
 }
 
 // Animated, read-only architecture figure. Packets travel the spec's paths via requestAnimationFrame.
@@ -42,7 +42,7 @@ export default function FlowFigure({ spec }: { spec: FlowSpec }) {
     const el = wrapRef.current
     if (!el) return
     const ro = new ResizeObserver((entries) => {
-      setNarrow((entries[0]?.contentRect.width ?? 0) < NARROW_PX)
+      setNarrow((entries[0]?.contentRect.width ?? 0) < FLOW_NARROW_PX)
     })
     ro.observe(el)
     return () => ro.disconnect()
@@ -55,7 +55,7 @@ export default function FlowFigure({ spec }: { spec: FlowSpec }) {
     let running = false
     let visible = false
     const origin = performance.now()
-    const periods = routes.map((r) => r.edges.length * STEP_MS + DWELL_MS)
+    const periods = routes.map((r) => r.edges.length * FLOW_STEP_MS + FLOW_DWELL_MS)
     const applied = { edges: '', nodes: '' }
 
     const applyState = (liveEdges: string[], activeNodes: string[]) => {
@@ -82,17 +82,17 @@ export default function FlowFigure({ spec }: { spec: FlowSpec }) {
         const packet = packetRefs.current[i]
         const n = route.edges.length
         if (!packet || n === 0) return
-        const tc = (now - origin + i * PACKET_OFFSET_MS) % periods[i]
-        if (tc < n * STEP_MS) {
-          const e = Math.floor(tc / STEP_MS)
-          const u = easeInOut((tc - e * STEP_MS) / STEP_MS)
+        const tc = (now - origin + i * FLOW_PACKET_OFFSET_MS) % periods[i]
+        if (tc < n * FLOW_STEP_MS) {
+          const e = Math.floor(tc / FLOW_STEP_MS)
+          const u = easeInOut((tc - e * FLOW_STEP_MS) / FLOW_STEP_MS)
           const edge = route.edges[e]
           const p = bezierAt(edge.pts, u)
           packet.setAttribute('cx', String(p.x))
           packet.setAttribute('cy', String(p.y))
           packet.style.opacity = '1'
           liveEdges.push(i + ':' + e)
-          activeNodes.push(u < 0.5 ? edge.from : edge.to)
+          activeNodes.push(u < EASE_IN_OUT_HALF ? edge.from : edge.to)
         } else {
           packet.style.opacity = '0'
           activeNodes.push(route.edges[n - 1].to)
@@ -124,7 +124,7 @@ export default function FlowFigure({ spec }: { spec: FlowSpec }) {
         visible = entries[0]?.isIntersecting ?? false
         sync()
       },
-      { threshold: 0.15 },
+      { threshold: FLOW_VISIBILITY_THRESHOLD },
     )
     const onVisibility = () => sync()
     io.observe(el)
@@ -140,20 +140,20 @@ export default function FlowFigure({ spec }: { spec: FlowSpec }) {
   const focusId = pinned ?? hovered
   const focus = spec.stages.find((s) => s.id === focusId)
   const fbox = focus ? layout.boxes[focus.id] : undefined
-  const tipAbove = fbox ? fbox.y > layout.height * 0.4 : false
-  const tipX = fbox ? Math.min(Math.max(fbox.x + fbox.w / 2, 120), layout.width - 120) : 0
+  const tipAbove = fbox ? fbox.y > layout.height * FLOW_TIP_ABOVE_RATIO : false
+  const tipX = fbox ? Math.min(Math.max(fbox.x + fbox.w / 2, FLOW_TIP_EDGE_PX), layout.width - FLOW_TIP_EDGE_PX) : 0
   const tipY = fbox ? (tipAbove ? fbox.y : fbox.y + fbox.h) : 0
 
   return (
     <figure className="flow-fig">
       <figcaption className="flow-cap">
-        <span className="lbl">Simplified architecture</span>
+        <span className="lbl">{FLOW_CAPTION_LABEL}</span>
         <span className="flow-title">{spec.title}</span>
       </figcaption>
       <div
         ref={wrapRef}
         className="flow-stage"
-        style={{ maxWidth: narrow ? 380 : undefined }}
+        style={{ maxWidth: narrow ? FLOW_NARROW_MAX_WIDTH_PX : undefined }}
         onKeyDown={(e: KeyboardEvent) => {
           if (e.key === 'Escape') setPinned(null)
         }}
@@ -186,7 +186,7 @@ export default function FlowFigure({ spec }: { spec: FlowSpec }) {
           {spec.stages.map((s) => {
             const b = layout.boxes[s.id]
             const cx = b.x + b.w / 2
-            const labelY = s.sub ? b.y + b.h * 0.44 : b.y + b.h * 0.56
+            const labelY = s.sub ? b.y + b.h * FLOW_LABEL_Y_RATIO.withSub : b.y + b.h * FLOW_LABEL_Y_RATIO.withoutSub
             return (
               <g
                 key={s.id}
@@ -214,15 +214,15 @@ export default function FlowFigure({ spec }: { spec: FlowSpec }) {
                   }
                 }}
               >
-                <rect className="flow-box" x={b.x} y={b.y} width={b.w} height={b.h} rx={10} />
-                <text className="flow-step" x={b.x + 12} y={b.y + 16}>
-                  {String(order[s.id]).padStart(2, '0')}
+                <rect className="flow-box" x={b.x} y={b.y} width={b.w} height={b.h} rx={FLOW_BOX_RADIUS_PX} />
+                <text className="flow-step" x={b.x + FLOW_STEP_LABEL_OFFSET.x} y={b.y + FLOW_STEP_LABEL_OFFSET.y}>
+                  {String(order[s.id]).padStart(FLOW_STEP_PAD_LENGTH, '0')}
                 </text>
                 <text className="flow-label" x={cx} y={labelY}>
                   {s.label}
                 </text>
                 {s.sub && (
-                  <text className="flow-sub" x={cx} y={b.y + b.h * 0.8}>
+                  <text className="flow-sub" x={cx} y={b.y + b.h * FLOW_LABEL_Y_RATIO.sub}>
                     {s.sub}
                   </text>
                 )}
@@ -236,8 +236,8 @@ export default function FlowFigure({ spec }: { spec: FlowSpec }) {
                 packetRefs.current[i] = el
               }}
               className="flow-packet"
-              r={6}
-              fill={PACKET_FILL[i % PACKET_FILL.length]}
+              r={FLOW_PACKET_RADIUS_PX}
+              fill={FLOW_PACKET_FILL[i % FLOW_PACKET_FILL.length]}
               cx={route.edges[0].pts[0].x}
               cy={route.edges[0].pts[0].y}
             />
@@ -248,9 +248,9 @@ export default function FlowFigure({ spec }: { spec: FlowSpec }) {
             className="flow-tip"
             aria-hidden="true"
             style={{
-              left: (tipX / layout.width) * 100 + '%',
-              top: (tipY / layout.height) * 100 + '%',
-              transform: tipAbove ? 'translate(-50%, calc(-100% - 10px))' : 'translate(-50%, 10px)',
+              left: (tipX / layout.width) * PERCENT + '%',
+              top: (tipY / layout.height) * PERCENT + '%',
+              transform: tipAbove ? `translate(-50%, calc(-100% - ${FLOW_TIP_GAP_PX}px))` : `translate(-50%, ${FLOW_TIP_GAP_PX}px)`,
             }}
           >
             <p className="flow-tip-title">{focus.label}</p>
@@ -266,7 +266,7 @@ export default function FlowFigure({ spec }: { spec: FlowSpec }) {
         ))}
       </ol>
       <p className="flow-note">
-        {(spec.note ? spec.note + ' ' : '') + 'Hover, focus or tap a stage for detail. Sources: ' + spec.sources.join('; ') + '.'}
+        {(spec.note ? spec.note + ' ' : '') + FLOW_HINT_PREFIX + spec.sources.join('; ') + '.'}
       </p>
     </figure>
   )

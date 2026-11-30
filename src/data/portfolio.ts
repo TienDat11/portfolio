@@ -1,4 +1,4 @@
-import type { PortfolioData } from '../types'
+import type { PortfolioData } from '@/domain/types'
 
 const PLAY = (id: string) => `https://play.google.com/store/apps/details?id=${id}`
 const APP_STORE = (id: string) => `https://apps.apple.com/app/id${id}`

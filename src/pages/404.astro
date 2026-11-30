@@ -1,11 +1,12 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-const base = import.meta.env.BASE_URL;
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { MAIN_ID, NOT_FOUND_DESCRIPTION, NOT_FOUND_HEADING, NOT_FOUND_LEAD, NOT_FOUND_LINK_LABEL, NOT_FOUND_PATH, NOT_FOUND_TITLE } from '@/constants/site'
+const base = import.meta.env.BASE_URL
 ---
-<BaseLayout title="Page not found | Dat portfolio" description="This page does not exist." path="404.html">
-  <main id="main" class="wrap section">
-    <h1 class="work-head">Page not found</h1>
-    <p class="work-lead">The page you asked for does not exist on this site.</p>
-    <a class="back-link" href={base}>Back to the home page</a>
+<BaseLayout title={NOT_FOUND_TITLE} description={NOT_FOUND_DESCRIPTION} path={NOT_FOUND_PATH}>
+  <main id={MAIN_ID} class="wrap section">
+    <h1 class="work-head">{NOT_FOUND_HEADING}</h1>
+    <p class="work-lead">{NOT_FOUND_LEAD}</p>
+    <a class="back-link" href={base}>{NOT_FOUND_LINK_LABEL}</a>
   </main>
 </BaseLayout>

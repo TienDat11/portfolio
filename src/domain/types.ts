@@ -101,3 +101,9 @@ export interface FlowSpec {
   paths: string[][]
   sources: string[]
 }
+
+export interface ImpactItem {
+  value: string
+  label: string
+  source: string
+}

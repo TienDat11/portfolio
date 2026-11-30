@@ -1,20 +1,27 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import ImpactStrip from '../components/ImpactStrip.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import Experience from '../components/Experience.astro';
-import Skills from '../components/Skills.astro';
-import Contact from '../components/Contact.astro';
-import { portfolioData } from '../data/portfolio';
-import { projects, moreProjects, TRACK_LABEL } from '../lib/projects';
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import Hero from '@/components/Hero.astro'
+import ImpactStrip from '@/components/ImpactStrip.astro'
+import ProjectCard from '@/components/ProjectCard.astro'
+import Experience from '@/components/Experience.astro'
+import Skills from '@/components/Skills.astro'
+import Contact from '@/components/Contact.astro'
+import { portfolioData } from '@/data/portfolio'
+import { selectMoreProjects, selectProjects } from '@/application/projects'
+import { TRACK_LABEL } from '@/constants/labels'
+import { SECTION_ID } from '@/constants/sections'
+import { MAIN_ID, SITE_JSON_LD_TYPE, TITLE_SEPARATOR } from '@/constants/site'
+import { SCHEMA_ORG_CONTEXT } from '@/constants/external'
+import { workPath } from '@/utils/routes'
 
-const { profile } = portfolioData;
-const base = import.meta.env.BASE_URL;
-const siteUrl = new URL(base, Astro.site).href;
+const { profile } = portfolioData
+const projects = selectProjects(portfolioData)
+const moreProjects = selectMoreProjects(portfolioData)
+const base = import.meta.env.BASE_URL
+const siteUrl = new URL(base, Astro.site).href
 const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
+  '@context': SCHEMA_ORG_CONTEXT,
+  '@type': SITE_JSON_LD_TYPE,
   name: profile.name,
   jobTitle: profile.title,
   description: profile.tagline,
@@ -22,13 +29,13 @@ const jsonLd = {
   address: profile.location,
   url: siteUrl,
   sameAs: [profile.githubUrl],
-};
+}
 ---
-<BaseLayout title={profile.name + ' | ' + profile.title} description={profile.tagline} path="" jsonLd={jsonLd}>
-  <main id="main">
+<BaseLayout title={profile.name + TITLE_SEPARATOR + profile.title} description={profile.tagline} path="" jsonLd={jsonLd}>
+  <main id={MAIN_ID}>
     <Hero />
     <ImpactStrip />
-    <section id="projects" class="section" aria-labelledby="projects-h">
+    <section id={SECTION_ID.projects} class="section" aria-labelledby="projects-h">
       <div class="wrap">
         <h2 id="projects-h" class="section-h2">Projects</h2>
         <ul class="project-grid">
@@ -39,7 +46,7 @@ const jsonLd = {
                 description={p.description}
                 tags={p.tech}
                 media={TRACK_LABEL[p.track]}
-                href={base + 'work/' + p.id + '/'}
+                href={base + workPath(p.id)}
                 srName={p.title}
               />
             </li>

@@ -1,26 +1,30 @@
 ---
-import ThemeToggle from './ThemeToggle.astro';
-import { portfolioData } from '../data/portfolio';
-const base = import.meta.env.BASE_URL;
-const { profile } = portfolioData;
+import ThemeToggle from '@/components/ThemeToggle.astro'
+import { portfolioData } from '@/data/portfolio'
+import { PRIMARY_NAV_LABEL, SECTION_ID, SECTION_LABEL } from '@/constants/sections'
+const base = import.meta.env.BASE_URL
+const { profile } = portfolioData
 ---
-<header class="site-header" id="top">
+<header class="site-header" id={SECTION_ID.top}>
   <div class="wrap header-inner">
     <a class="brand" href={base}>{profile.name}</a>
-    <nav class="site-nav" aria-label="Primary">
+    <nav class="site-nav" aria-label={PRIMARY_NAV_LABEL}>
       <ul>
-        <li><a href={base + '#projects'}>Work</a></li>
-        <li><a href={base + '#experience'}>Experience</a></li>
-        <li><a href={base + '#skills'}>Skills</a></li>
-        <li><a href={base + '#contact'}>Contact</a></li>
+        <li><a href={base + '#' + SECTION_ID.projects}>{SECTION_LABEL.work}</a></li>
+        <li><a href={base + '#' + SECTION_ID.experience}>{SECTION_LABEL.experience}</a></li>
+        <li><a href={base + '#' + SECTION_ID.skills}>{SECTION_LABEL.skills}</a></li>
+        <li><a href={base + '#' + SECTION_ID.contact}>{SECTION_LABEL.contact}</a></li>
       </ul>
     </nav>
     <ThemeToggle />
   </div>
 </header>
 <script>
-  const header = document.querySelector<HTMLElement>('.site-header');
-  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  import { DOM_CLASS } from '@/constants/dom'
+  import { HEADER_SCROLL_THRESHOLD_PX } from '@/constants/timing'
+
+  const header = document.querySelector<HTMLElement>('.' + DOM_CLASS.siteHeader)
+  const onScroll = () => header?.classList.toggle(DOM_CLASS.headerScrolled, window.scrollY > HEADER_SCROLL_THRESHOLD_PX)
+  window.addEventListener('scroll', onScroll, { passive: true })
+  onScroll()
 </script>

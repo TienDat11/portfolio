@@ -1,10 +1,9 @@
 ---
-import { portfolioData } from '../data/portfolio';
-import { projects } from '../lib/projects';
-const { profile } = portfolioData;
-const featured = projects.find((p) => p.id === 'uniguide-ai-v2');
-if (!featured || featured.preview.kind !== 'terminal') throw new Error('hero: uniguide-ai-v2 terminal preview missing');
-const sample = featured.preview.lines.join('\n');
+import { portfolioData } from '@/data/portfolio'
+import { selectHeroPreviewLines } from '@/application/projects'
+import { SECTION_ID } from '@/constants/sections'
+const { profile } = portfolioData
+const sample = selectHeroPreviewLines(portfolioData).join('\n')
 ---
 <section class="hero" aria-labelledby="hero-name">
   <div class="wrap hero-grid">
@@ -17,8 +16,8 @@ const sample = featured.preview.lines.join('\n');
         <li>{profile.openTo}</li>
       </ul>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#projects">View work</a>
-        <a class="btn btn-secondary" href="#contact">Contact</a>
+        <a class="btn btn-primary" href={'#' + SECTION_ID.projects}>View work</a>
+        <a class="btn btn-secondary" href={'#' + SECTION_ID.contact}>Contact</a>
         <details class="cv-menu">
           <summary class="btn btn-secondary">Download CV</summary>
           <ul class="cv-list">

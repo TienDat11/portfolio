@@ -1,8 +1,9 @@
 ---
-import { portfolioData } from '../data/portfolio';
-const { experience } = portfolioData;
+import { portfolioData } from '@/data/portfolio'
+import { SECTION_ID } from '@/constants/sections'
+const { experience } = portfolioData
 ---
-<section id="experience" class="section" aria-labelledby="experience-h">
+<section id={SECTION_ID.experience} class="section" aria-labelledby="experience-h">
   <div class="wrap">
     <h2 id="experience-h" class="section-h2">Experience</h2>
     <ol class="timeline">

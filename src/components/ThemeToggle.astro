@@ -1,37 +1,53 @@
-<button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme">
+---
+import { THEME_TOGGLE_ID, THEME_TOGGLE_LABEL_TO_DARK } from '@/constants/theme'
+---
+<button id={THEME_TOGGLE_ID} class="theme-toggle" type="button" aria-label={THEME_TOGGLE_LABEL_TO_DARK}>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
     <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
   </svg>
 </button>
 <script>
-  const root = document.documentElement;
-  const btn = document.getElementById('theme-toggle') as HTMLButtonElement | null;
-  const metas = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]');
-  const BG: Record<'light' | 'dark', string> = { light: '#fff4d6', dark: '#121b52' };
+  import {
+    THEME_COLOR_BY_MODE,
+    THEME_COLOR_META,
+    THEME_DARK,
+    THEME_DARK_QUERY,
+    THEME_LIGHT,
+    THEME_ROOT_ATTRIBUTE,
+    THEME_STORAGE_KEY,
+    THEME_TOGGLE_ID,
+    THEME_TOGGLE_LABEL_TO_DARK,
+    THEME_TOGGLE_LABEL_TO_LIGHT,
+    type ThemeMode,
+  } from '@/constants/theme'
+  
+  const root = document.documentElement
+  const btn = document.getElementById(THEME_TOGGLE_ID) as HTMLButtonElement | null
+  const metas = document.querySelectorAll<HTMLMetaElement>(THEME_COLOR_META)
 
-  const current = (): 'light' | 'dark' => {
-    const explicit = root.getAttribute('data-theme');
-    if (explicit === 'light' || explicit === 'dark') return explicit;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  };
+  const current = (): ThemeMode => {
+    const explicit = root.getAttribute(THEME_ROOT_ATTRIBUTE)
+    if (explicit === THEME_LIGHT || explicit === THEME_DARK) return explicit
+    return window.matchMedia(THEME_DARK_QUERY).matches ? THEME_DARK : THEME_LIGHT
+  }
 
   const sync = () => {
-    const now = current();
-    btn?.setAttribute('aria-label', now === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-    if (root.hasAttribute('data-theme')) metas.forEach((m) => (m.content = BG[now]));
-  };
+    const now = current()
+    btn?.setAttribute('aria-label', now === THEME_DARK ? THEME_TOGGLE_LABEL_TO_LIGHT : THEME_TOGGLE_LABEL_TO_DARK)
+    if (root.hasAttribute(THEME_ROOT_ATTRIBUTE)) metas.forEach((m) => (m.content = THEME_COLOR_BY_MODE[now]))
+  }
 
   btn?.addEventListener('click', () => {
-    const next = current() === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
+    const next: ThemeMode = current() === THEME_DARK ? THEME_LIGHT : THEME_DARK
+    root.setAttribute(THEME_ROOT_ATTRIBUTE, next)
     try {
-      localStorage.setItem('theme', next);
+      localStorage.setItem(THEME_STORAGE_KEY, next)
     } catch {
-      /* storage blocked: the choice applies for this page only */
+      /* ${STORAGE_BLOCKED_NOTE} */
     }
-    metas.forEach((m) => (m.content = BG[next]));
-    sync();
-  });
+    metas.forEach((m) => (m.content = THEME_COLOR_BY_MODE[next]))
+    sync()
+  })
 
-  sync();
+  sync()
 </script>

@@ -1,4 +1,4 @@
-import type { FlowSpec } from '../types'
+import type { FlowSpec } from '@/domain/types'
 
 // Simplified architecture for the flow figures. Every stage must trace to a real fact in
 // portfolio.ts, the CV, or the project README. Add a stage only when the source says it.

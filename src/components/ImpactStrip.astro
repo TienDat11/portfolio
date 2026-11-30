@@ -1,7 +1,10 @@
 ---
-import { impact } from '../lib/impact';
+import { portfolioData } from '@/data/portfolio'
+import { selectImpact } from '@/application/impact'
+import { KEY_FIGURES_LABEL } from '@/constants/sections'
+const impact = selectImpact(portfolioData)
 ---
-<section class="impact-section" aria-label="Key figures">
+<section class="impact-section" aria-label={KEY_FIGURES_LABEL}>
   <div class="wrap">
     <ul class="impact">
       {impact.map((i) => (

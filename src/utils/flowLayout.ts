@@ -1,4 +1,6 @@
-import type { FlowStage } from '../types'
+import type { FlowStage } from '@/domain/types'
+import { FLOW_METRICS, FLOW_MIN_CURVE_PX } from '@/constants/flow'
+import { BEZIER_CUBIC_COEFF } from '@/constants/motion'
 
 export type Orientation = 'horizontal' | 'vertical'
 
@@ -33,14 +35,9 @@ export interface Route {
   edges: Edge[]
 }
 
-const METRICS = {
-  horizontal: { w: 168, h: 64, gapX: 56, gapY: 52, pad: 16 },
-  vertical: { w: 150, h: 56, gapX: 36, gapY: 34, pad: 12 },
-} as const
-
 // Grid (col, row) to pixel boxes. Vertical mode swaps the axes so the flow reads top to bottom on phones.
 export function layoutStages(stages: FlowStage[], orientation: Orientation): PositionedFlow {
-  const m = METRICS[orientation]
+  const m = FLOW_METRICS[orientation]
   let maxCol = 0
   let maxRow = 0
   for (const s of stages) {
@@ -74,13 +71,13 @@ export function segmentPoints(a: NodeBox, b: NodeBox): Cubic {
     const s = dx >= 0 ? 1 : -1
     const x1 = s > 0 ? a.x + a.w : a.x
     const x2 = s > 0 ? b.x : b.x + b.w
-    const k = Math.max(24, Math.abs(x2 - x1) / 2)
+    const k = Math.max(FLOW_MIN_CURVE_PX, Math.abs(x2 - x1) / 2)
     return [{ x: x1, y: ay }, { x: x1 + s * k, y: ay }, { x: x2 - s * k, y: by }, { x: x2, y: by }]
   }
   const s = dy >= 0 ? 1 : -1
   const y1 = s > 0 ? a.y + a.h : a.y
   const y2 = s > 0 ? b.y : b.y + b.h
-  const k = Math.max(24, Math.abs(y2 - y1) / 2)
+  const k = Math.max(FLOW_MIN_CURVE_PX, Math.abs(y2 - y1) / 2)
   return [{ x: ax, y: y1 }, { x: ax, y: y1 + s * k }, { x: bx, y: y2 - s * k }, { x: bx, y: y2 }]
 }
 
@@ -98,8 +95,8 @@ export function buildRoutes(paths: string[][], layout: PositionedFlow): Route[] 
 export function bezierAt(p: Cubic, t: number): Pt {
   const u = 1 - t
   const a = u * u * u
-  const b = 3 * u * u * t
-  const c = 3 * u * t * t
+  const b = BEZIER_CUBIC_COEFF * u * u * t
+  const c = BEZIER_CUBIC_COEFF * u * t * t
   const d = t * t * t
   return {
     x: a * p[0].x + b * p[1].x + c * p[2].x + d * p[3].x,

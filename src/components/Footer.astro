@@ -1,7 +1,9 @@
 ---
-import { portfolioData } from '../data/portfolio';
-const { profile } = portfolioData;
-const year = new Date().getFullYear();
+import { portfolioData } from '@/data/portfolio'
+import { CV_LABEL } from '@/constants/cv'
+import { MAILTO_PREFIX } from '@/constants/site'
+const { profile } = portfolioData
+const year = new Date().getFullYear()
 ---
 <footer class="site-footer">
   <div class="wrap footer-inner">
@@ -10,11 +12,11 @@ const year = new Date().getFullYear();
       <p class="footer-meta">{profile.location}</p>
     </div>
     <ul class="footer-links">
-      <li><a href={'mailto:' + profile.email}>{profile.email}</a></li>
+      <li><a href={MAILTO_PREFIX + profile.email}>{profile.email}</a></li>
       <li><a href={profile.githubUrl} rel="noopener noreferrer">GitHub</a></li>
-      <li><a href={profile.cvs.fullstack} download>Full-stack CV</a></li>
-      <li><a href={profile.cvs.ai} download>AI CV</a></li>
-      <li><a href={profile.cvs.mobile} download>Mobile CV</a></li>
+      <li><a href={profile.cvs.fullstack} download>{CV_LABEL.fullstack}</a></li>
+      <li><a href={profile.cvs.ai} download>{CV_LABEL.ai}</a></li>
+      <li><a href={profile.cvs.mobile} download>{CV_LABEL.mobile}</a></li>
     </ul>
     <p class="footer-meta">&copy; {year}</p>
   </div>
