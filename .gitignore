@@ -13,3 +13,6 @@ preview/
 *.preview.png
 .omp/memory/
 .astro/
+coverage/
+test-results/
+playwright-report/

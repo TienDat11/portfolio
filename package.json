@@ -10,7 +10,11 @@
     "check": "astro check",
     "lint": "eslint .",
     "check:rules": "eslint . && node scripts/check-rules.mjs",
-    "verify": "astro check && npm run lint && npm run check:rules && astro build"
+    "verify": "astro check && npm run lint && npm run check:rules && astro build",
+    "test:unit": "vitest run tests/unit --coverage",
+    "test:integration": "npm run build && vitest run tests/integration",
+    "test:e2e": "npm run build && playwright test",
+    "test": "npm run test:unit && npm run test:integration && npm run test:e2e"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
@@ -24,18 +28,24 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "cheerio": "^1.2.0",
     "eslint": "^10.16.0",
     "eslint-import-resolver-typescript": "^4.4.5",
     "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-boundaries": "^5.4.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.14.0",
+    "happy-dom": "^21.0.4",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.74.0"
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
   },
   "browserslist": [
     "last 2 Chrome versions",
