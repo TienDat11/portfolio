@@ -3,6 +3,13 @@ import { PROJECT_IDS, THEMES, VIEWPORT_WIDTHS, WORK_BACK_LABEL, luminance, setSt
 
 const MIN_FOCUS_STOPS = 8
 const KEYBOARD_STEPS = 40
+// WebKit (Safari and Mobile Safari) does not move focus to <a> elements on plain Tab unless
+// "Press Tab to highlight each item" is enabled, so Tab and Alt+Tab reach only about 3 controls
+// in Playwright. WebKit projects therefore check the focusables programmatically (DOM order,
+// no positive tabindex, visible focus ring) instead of pressing Tab. Chromium and Firefox keep
+// the real Tab loop. The >= MIN_FOCUS_STOPS assertion applies to every project.
+const WEBKIT_PROJECTS = ['webkit', 'Mobile Safari']
+const FOCUSABLE_SELECTOR = 'a[href], button, [tabindex]:not([tabindex="-1"])'
 
 test.describe('home journey', () => {
   test('card, Read, case page, then back to all work', async ({ page }) => {
@@ -20,6 +27,29 @@ test.describe('keyboard', () => {
   test('Tab order reaches interactive controls and each one shows a focus ring', async ({ page }) => {
     await page.goto('')
     const labels = new Set<string>()
+    if (WEBKIT_PROJECTS.includes(test.info().project.name)) {
+      const report = await page.evaluate((selector) => {
+        // Content of a closed <details> (the Download CV menu) cannot take focus, so it is not counted.
+        const els = Array.from(document.querySelectorAll<HTMLElement>(selector)).filter((el) => !el.closest('details:not([open])'))
+        const positive = els.filter((el) => Number(el.getAttribute('tabindex')) > 0).length
+        const stops = els.map((el) => {
+          el.focus()
+          const s = getComputedStyle(el)
+          const ring = (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) || (s.boxShadow !== 'none' && s.boxShadow !== '')
+          const label = (el.textContent || el.getAttribute('aria-label') || el.tagName).trim().slice(0, 60)
+          return { label, ring, active: document.activeElement === el }
+        })
+        return { positive, stops }
+      }, FOCUSABLE_SELECTOR)
+      expect(report.positive, 'elements with positive tabindex').toBe(0)
+      for (const stop of report.stops) {
+        expect(stop.active, 'focus did not move to ' + stop.label).toBe(true)
+        expect(stop.ring, 'no focus ring on ' + stop.label).toBe(true)
+        labels.add(stop.label)
+      }
+      expect(labels.size).toBeGreaterThanOrEqual(MIN_FOCUS_STOPS)
+      return
+    }
     for (let i = 0; i < KEYBOARD_STEPS; i++) {
       await page.keyboard.press('Tab')
       const info = await page.evaluate(() => {

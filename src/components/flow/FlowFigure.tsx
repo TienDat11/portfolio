@@ -198,7 +198,7 @@ export default function FlowFigure({ spec }: { spec: FlowSpec }) {
                 data-active="false"
                 tabIndex={0}
                 role="button"
-                aria-label={order[s.id] + '. ' + s.label + '. ' + s.detail}
+                aria-describedby={uid + '-desc-' + s.id}
                 onPointerEnter={(e) => {
                   if (e.pointerType === 'mouse') setHovered(s.id)
                 }}
@@ -215,6 +215,7 @@ export default function FlowFigure({ spec }: { spec: FlowSpec }) {
                   }
                 }}
               >
+                <desc id={uid + '-desc-' + s.id}>{s.detail}</desc>
                 <rect className="flow-box" x={b.x} y={b.y} width={b.w} height={b.h} rx={FLOW_BOX_RADIUS_PX} />
                 <text className="flow-step" x={b.x + FLOW_STEP_LABEL_OFFSET.x} y={b.y + FLOW_STEP_LABEL_OFFSET.y}>
                   {String(order[s.id]).padStart(FLOW_STEP_PAD_LENGTH, '0')}

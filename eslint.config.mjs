@@ -40,7 +40,7 @@ const ELEMENTS = [
 
 export default tseslint.config(
   {
-    ignores: ['dist/**', '.astro/**', 'node_modules/**', 'public/**', '_shots/**', '.omp/**', '.ua/**', 'graphify-out/**', 'scripts/render-3d/**'],
+    ignores: ['dist/**', 'dist-*/**', '.astro/**', 'node_modules/**', 'public/**', '_shots/**', '.omp/**', '.ua/**', 'graphify-out/**', 'scripts/render-3d/**'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
