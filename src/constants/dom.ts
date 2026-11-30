@@ -8,6 +8,7 @@ export const DOM_CLASS = {
   siteHeader: 'site-header',
   headerScrolled: 'is-scrolled',
   js: 'js',
+  caseProgress: 'case-progress',
 } as const
 
 export const COPY_MESSAGE = {

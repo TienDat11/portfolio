@@ -102,6 +102,31 @@ export interface FlowSpec {
   sources: string[]
 }
 
+export interface CaseSection {
+  heading: string
+  paragraphs: string[]
+}
+
+export interface CaseMeta {
+  label: string
+  value: string
+}
+
+export interface CaseProof {
+  value: string
+  label: string
+  source: string
+}
+
+export interface CaseStudy {
+  projectId: string
+  lead: string
+  stack: string[]
+  meta: CaseMeta[]
+  sections: CaseSection[]
+  proof: CaseProof[]
+}
+
 export interface ImpactItem {
   value: string
   label: string
