@@ -164,11 +164,15 @@ describe('build output: pages', () => {
       })
 
       const refs: [string, string][] = []
-      $('a[href]').each((_, el) => refs.push(['a', $(el).attr('href') ?? '']))
+      $('a[href]').each((_, el) => {
+        refs.push(['a', $(el).attr('href') ?? ''])
+      })
       $('link[href]').each((_, el) => {
         if ($(el).attr('rel') !== 'canonical') refs.push(['link', $(el).attr('href') ?? ''])
       })
-      $('script[src], img[src]').each((_, el) => refs.push([el.tagName, $(el).attr('src') ?? '']))
+      $('script[src], img[src]').each((_, el) => {
+        refs.push([el.tagName, $(el).attr('src') ?? ''])
+      })
       for (const [kind, ref] of refs) {
         const r = resolveRef(ref, page.url)
         if (!r.external && !r.exists) note('broken internal ' + kind + ': ' + ref)
