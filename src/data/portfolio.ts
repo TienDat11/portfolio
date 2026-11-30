@@ -135,7 +135,7 @@ export const portfolioData: PortfolioData = {
       title: 'Crosstechedu Apartment CRM & Real-Estate RAG',
       track: 'fullstack',
       description:
-        'Company apartment-management CRM in Flutter Web and FastAPI, with a Kanban pipeline, role-based access control and two-way Google Sheets API sync. I worked on it and mainly pushed code to its repository; Crosstechedu owns the system. I also contributed to its companion Next.js 15 real-estate chatbot, which uses source-cited FastAPI RAG.',
+        'Company apartment-management CRM in Flutter Web and FastAPI, with a Kanban pipeline, role-based access control and two-way Google Sheets API sync. I worked on it and mainly pushed code to its repository; the company runs the system. I also contributed to its companion Next.js 15 real-estate chatbot, which uses source-cited FastAPI RAG.',
       metric: '2-way Google Sheets sync',
       tech: ['Next.js 15', 'Flutter Web', 'FastAPI', 'PostgreSQL', 'Google Sheets API', 'RBAC', 'Docker'],
       highlights: [
@@ -445,13 +445,13 @@ export const portfolioData: PortfolioData = {
     {
       name: 'Jinjer HRM dashboards',
       description:
-        'React dashboards with HR analytics charts, built with react-hook-form, Yup, Redux-Saga and Ant Design during Rikkeisoft client work. No public repository.',
+        'React dashboards with HR analytics charts, using react-hook-form, Yup, Redux-Saga and Ant Design during Rikkeisoft client work. No public repository.',
       tech: ['React', 'Redux-Saga', 'Ant Design'],
     },
     {
       name: 'AKAS Bank client application',
       description:
-        'Web and mobile client features for a Japanese bank client, built in Volt MX Iris during Rikkeisoft client work. No public repository.',
+        'Web and mobile client features for a Japanese bank client, worked on in Volt MX Iris during Rikkeisoft client work. No public repository.',
       tech: ['Volt MX Iris'],
     },
     {
@@ -470,7 +470,7 @@ export const portfolioData: PortfolioData = {
       highlights: [
         'Worked on the apartment management CRM (Flutter Web, FastAPI, PostgreSQL) with Kanban pipeline, RBAC and automatic two-way Google Sheets API sync',
         'Contributed to the real-estate AI consultation platform (Next.js 15, FastAPI RAG) with cited source retrieval',
-        'Shipped GPLX 600 (Google Play & App Store) and FamHub: Safe Zone Alerts (App Store)',
+        'Worked on GPLX 600 (Google Play & App Store) and FamHub: Safe Zone Alerts (App Store)',
         'Self-hosted enterprise mail server (Linagora Twake Mail) behind Docker, Nginx and HTTPS/TLS on a Linux VPS',
       ],
     },
@@ -479,8 +479,8 @@ export const portfolioData: PortfolioData = {
       role: 'Mobile Developer',
       period: 'Sep 2024 – Feb 2026',
       highlights: [
-        'Built and shipped Family Health to Google Play & the App Store',
-        'Built and shipped Connect Car Booking (Driver & Passenger) to Google Play & the App Store',
+        'Worked on Family Health for Google Play & the App Store',
+        'Worked on Connect Car Booking (Driver & Passenger) for Google Play & the App Store',
         'Flutter, Clean Architecture, BLoC, Firebase, Socket.IO, MapLibre GL and REST APIs',
       ],
     },
@@ -490,7 +490,7 @@ export const portfolioData: PortfolioData = {
       period: 'Sep 2023 – Apr 2024',
       highlights: [
         'Joined as a 2nd-year university student (Sep 2023)',
-        'Built a React dashboard with HR analytics charts for Jinjer HRM, and delivered AKAS Bank features for a Japanese bank in Volt MX Iris',
+        'Worked on a React dashboard with HR analytics charts for Jinjer HRM, and on AKAS Bank features for a Japanese bank in Volt MX Iris',
         'Integrated REST APIs and delivered in Agile/Scrum sprints with code review and Git workflows',
       ],
     },

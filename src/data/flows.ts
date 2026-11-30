@@ -26,7 +26,7 @@ export const flows: FlowSpec[] = [
   {
     projectId: 'crosstechedu-crm',
     title: 'Crosstechedu (company system I worked on): CRM sync and real-estate RAG',
-    note: 'Company-owned system. I mainly pushed code to its repository; Crosstechedu owns it.',
+    note: 'Company system. I mainly pushed code to its repository; Crosstechedu runs it.',
     stages: [
       { id: 'crm', label: 'Flutter Web CRM', sub: 'Kanban pipeline', detail: 'Apartment CRM front end in Flutter Web with a Kanban pipeline.', col: 0, row: 0 },
       { id: 'crmapi', label: 'FastAPI + RBAC', sub: 'Role-based access', detail: 'FastAPI enforces role-based access control.', col: 1, row: 0 },
