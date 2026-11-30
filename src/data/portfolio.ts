@@ -1,17 +1,14 @@
 import type { PortfolioData } from '@/domain/types'
 
-const PLAY = (id: string) => `https://play.google.com/store/apps/details?id=${id}`
-const APP_STORE = (id: string) => `https://apps.apple.com/app/id${id}`
-
 export const portfolioData: PortfolioData = {
   profile: {
     name: 'Ngô Đức Phan Tiến Đạt',
     title: 'Applied AI, Full-Stack & Mobile Engineer',
     tagline:
-      '2.5+ years building production Multi-Agent RAG systems, FastAPI & Next.js enterprise platforms, and 4 live Flutter apps on Google Play & App Store.',
+      '2.5+ years building production Multi-Agent RAG systems, FastAPI & Next.js enterprise platforms, and 4 Flutter apps.',
     location: 'Đà Nẵng, Vietnam',
     openTo: 'Open to HCMC, Hà Nội, Huế and Đà Nẵng',
-    bio: 'Full-stack, Applied AI, and Mobile Engineer with 2.5 years of practical experience since starting at Rikkeisoft at the beginning of my 2nd year of university (Sep 2023). I take features from React, Next.js, TypeScript, and Flutter frontends through Python FastAPI / Django REST backends to PostgreSQL, pgvector, Redis, Docker, and Linux VPS deployments — with four live apps on Google Play and the App Store and production Multi-Agent RAG systems.',
+    bio: 'Full-stack, Applied AI, and Mobile Engineer with 2.5 years of practical experience since starting at Rikkeisoft at the beginning of my 2nd year of university (Sep 2023). I take features from React, Next.js, TypeScript, and Flutter frontends through Python FastAPI / Django REST backends to PostgreSQL, pgvector, Redis, Docker, and Linux VPS deployments — with four Flutter apps I worked on and production Multi-Agent RAG systems.',
     email: 'ngothiendat258@gmail.com',
     phone: '0768908472',
     github: 'TienDat11',
@@ -40,10 +37,10 @@ export const portfolioData: PortfolioData = {
     },
     {
       id: '03',
-      label: '4 Live App Store & Play Store Apps',
-      headline: 'Four live mobile apps on Google Play & the App Store.',
-      body: 'Family Health, Connect Car Booking, GPLX 600 and FamHub — built with Flutter, Clean Architecture, BLoC, Firebase and Socket.IO.',
-      stats: ['Google Play', 'App Store', 'Flutter · BLoC'],
+      label: '4 Flutter Mobile Apps',
+      headline: 'Four Flutter mobile apps with BLoC state management.',
+      body: 'Family Health, Connect Car Booking, GPLX 600 and FamHub: Flutter apps I worked on during my roles at HiveFive and Crosstechedu.',
+      stats: ['Flutter', 'BLoC', 'Socket.IO'],
     },
   ],
 
@@ -200,17 +197,14 @@ export const portfolioData: PortfolioData = {
       track: 'mobile',
       description:
         'Home-services marketplace connecting customers with health and beauty technicians: booking and combo flow, sqflite cart, vouchers, QR bank payments and nearby technician search, on Firebase Auth, Realtime Database and FCM.',
-      metric: 'Google Play & App Store live',
+      metric: 'Flutter · BLoC',
       tech: ['Flutter', 'BLoC', 'sqflite', 'Firebase', 'Geolocator'],
       highlights: [
         'Clean Architecture with BLoC across the Flutter app',
         'Booking flow with combos, vouchers and multi-method payment',
         'QR code bank payments and nearby technicians listed by distance',
       ],
-      links: [
-        { label: 'Google Play', url: PLAY('com.familyhealth.app'), kind: 'store-play' },
-        { label: 'App Store', url: APP_STORE('6759483648'), kind: 'store-appstore' },
-      ],
+      links: [],
       preview: { kind: 'store', app: 'Family Health' },
     },
     {
@@ -226,10 +220,7 @@ export const portfolioData: PortfolioData = {
         'Socket.IO trip updates between driver and passenger',
         'BLoC state management with GetIt',
       ],
-      links: [
-        { label: 'Google Play', url: PLAY('com.bookcar.driver'), kind: 'store-play' },
-        { label: 'App Store', url: APP_STORE('6752793259'), kind: 'store-appstore' },
-      ],
+      links: [],
       preview: { kind: 'store', app: 'Connect Car Booking' },
     },
     {
@@ -237,18 +228,15 @@ export const portfolioData: PortfolioData = {
       title: 'GPLX 600 Câu Ôn Thi — Driving-Licence Exam Prep',
       track: 'mobile',
       description:
-        'Driving-licence exam prep with 600 questions, localisation, dev, staging and production build flavors, AdMob monetisation and integration tests, live on Google Play and the App Store.',
-      metric: '600 câu · live on 2 stores',
+        'Driving-licence exam prep with 600 questions, localisation, dev, staging and production build flavors, AdMob monetisation and integration tests.',
+      metric: '600 câu · 3 build flavors',
       tech: ['Flutter', 'Dart', 'AdMob'],
       highlights: [
         '600 questions with localisation',
         'Dev, staging and production build flavors',
-        'Live on Google Play and the App Store',
+        'Localised in English, Japanese and Vietnamese',
       ],
-      links: [
-        { label: 'Google Play', url: PLAY('com.gplx600.app'), kind: 'store-play' },
-        { label: 'App Store', url: APP_STORE('6760825641'), kind: 'store-appstore' },
-      ],
+      links: [],
       preview: { kind: 'store', app: 'GPLX 600' },
     },
     {
@@ -262,9 +250,9 @@ export const portfolioData: PortfolioData = {
       highlights: [
         'Background location tracking',
         'Geofenced safe-zone alerts',
-        'Push notifications on the App Store build',
+        'Push notifications',
       ],
-      links: [{ label: 'App Store', url: APP_STORE('6757653151'), kind: 'store-appstore' }],
+      links: [],
       preview: { kind: 'store', app: 'FamHub' },
     },
     {
@@ -338,19 +326,19 @@ export const portfolioData: PortfolioData = {
     },
     {
       id: 'atlas-hrm',
-      title: 'Atlas HRM Dashboard: Vue 3 Admin',
+      title: 'Atlas HRM: Vue 3 Dashboard Plan',
       track: 'fullstack',
       description:
-        'HR management dashboard built with Vue 3, the Composition API and strict TypeScript. Includes JWT authentication with route guards, a statistics dashboard with ApexCharts and Pinia state management.',
-      metric: 'Vue 3 · strict TypeScript',
-      tech: ['Vue 3', 'TypeScript', 'Vite', 'Pinia', 'Vue Router', 'Axios', 'ApexCharts'],
+        'Planned HR management dashboard in Vue 3 with Pinia and Vue Router. The public repository holds the plan and project notes; the application source is not published yet.',
+      metric: 'Planning repo · no app source',
+      tech: ['Vue 3', 'Pinia', 'Vue Router', 'Axios'],
       highlights: [
-        'JWT login, registration and route guards',
-        'Statistics dashboard with ApexCharts',
-        'Axios client with interceptors',
+        'Plan and stack written up in CLAUDE.md and PLAN.md',
+        'Application source not yet published',
+        'Intended stack: Vue 3 Composition API, Pinia, Vue Router, Axios',
       ],
       links: [{ label: 'GitHub', url: 'https://github.com/TienDat11/atlas-hrm', kind: 'github' }],
-      preview: { kind: 'diagram', nodes: ['Vue 3 + Pinia', 'Axios · JWT', 'Router guards', 'ApexCharts'] },
+      preview: { kind: 'diagram', nodes: ['Vue 3 (planned)', 'Pinia', 'Vue Router', 'Axios'] },
     },
     {
       id: 'conjob-mvp',
@@ -470,8 +458,8 @@ export const portfolioData: PortfolioData = {
       highlights: [
         'Worked on the apartment management CRM (Flutter Web, FastAPI, PostgreSQL) with Kanban pipeline, RBAC and automatic two-way Google Sheets API sync',
         'Contributed to the real-estate AI consultation platform (Next.js 15, FastAPI RAG) with cited source retrieval',
-        'Shipped GPLX 600 (Google Play & App Store) and FamHub: Safe Zone Alerts (App Store)',
-        'Self-hosted enterprise mail server (Linagora Twake Mail) behind Docker, Nginx and HTTPS/TLS on a Linux VPS',
+        'Worked on GPLX 600 and FamHub: Safe Zone Alerts',
+        'Worked on a self-hosted enterprise mail server (Linagora Twake Mail) behind Docker, Nginx and HTTPS/TLS on a Linux VPS',
       ],
     },
     {
@@ -479,8 +467,8 @@ export const portfolioData: PortfolioData = {
       role: 'Mobile Developer',
       period: 'Sep 2024 – Feb 2026',
       highlights: [
-        'Built and shipped Family Health to Google Play & the App Store',
-        'Built and shipped Connect Car Booking (Driver & Passenger) to Google Play & the App Store',
+        'Worked on Family Health (Flutter)',
+        'Worked on Connect Car Booking (Driver & Passenger), Flutter',
         'Flutter, Clean Architecture, BLoC, Firebase, Socket.IO, MapLibre GL and REST APIs',
       ],
     },
