@@ -16,6 +16,13 @@ jobs:
     steps:
       - name: Checkout your repository using git
         uses: actions/checkout@v7
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - name: Verify (astro check, lint, check:rules, build)
+        run: npm ci && npm run verify
       - name: Install, build, and upload your site
         uses: withastro/action@v6
 
