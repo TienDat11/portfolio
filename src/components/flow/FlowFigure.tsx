@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import type { FlowSpec } from '@/domain/types'
-import { bezierAt, buildRoutes, layoutStages, segmentD } from '@/utils/flowLayout'
+import { bezierAt, buildRoutes, layoutStages, loopPhase, segmentD } from '@/utils/flowLayout'
 import { usePrefersReducedMotion } from '@/utils/motion'
 import { FLOW_BOX_RADIUS_PX, FLOW_CAPTION_LABEL, FLOW_HINT_TEXT, FLOW_LABEL_Y_RATIO, FLOW_NARROW_MAX_WIDTH_PX, FLOW_PACKET_FILL, FLOW_PACKET_RADIUS_PX, FLOW_STEP_LABEL_OFFSET, FLOW_STEP_PAD_LENGTH, FLOW_TIP_ABOVE_RATIO, FLOW_TIP_EDGE_PX, FLOW_TIP_GAP_PX, PERCENT } from '@/constants/flow'
 import { EASE_CUBIC_POWER, EASE_IN_OUT_HALF, EASE_IN_OUT_OFFSET, EASE_IN_OUT_SCALE } from '@/constants/motion'
@@ -57,6 +57,7 @@ export default function FlowFigure({ spec }: { spec: FlowSpec }) {
     const origin = performance.now()
     const periods = routes.map((r) => r.edges.length * FLOW_STEP_MS + FLOW_DWELL_MS)
     const applied = { edges: '', nodes: '' }
+    const packets = packetRefs.current
 
     const applyState = (liveEdges: string[], activeNodes: string[]) => {
       const ek = liveEdges.join('|')
@@ -82,7 +83,7 @@ export default function FlowFigure({ spec }: { spec: FlowSpec }) {
         const packet = packetRefs.current[i]
         const n = route.edges.length
         if (!packet || n === 0) return
-        const tc = (now - origin + i * FLOW_PACKET_OFFSET_MS) % periods[i]
+        const tc = loopPhase(now - origin + i * FLOW_PACKET_OFFSET_MS, periods[i])
         if (tc < n * FLOW_STEP_MS) {
           const e = Math.floor(tc / FLOW_STEP_MS)
           const u = easeInOut((tc - e * FLOW_STEP_MS) / FLOW_STEP_MS)
@@ -133,7 +134,7 @@ export default function FlowFigure({ spec }: { spec: FlowSpec }) {
       stop()
       io.disconnect()
       document.removeEventListener('visibilitychange', onVisibility)
-      packetRefs.current.forEach((p) => p && (p.style.opacity = '0'))
+      packets.forEach((p) => p && (p.style.opacity = '0'))
     }
   }, [reduced, routes])
 

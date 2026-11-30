@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { FLOW_METRICS, FLOW_MIN_CURVE_PX } from '@/constants/flow'
 import { BEZIER_CUBIC_COEFF } from '@/constants/motion'
 import type { FlowStage } from '@/domain/types'
-import { bezierAt, buildRoutes, layoutStages, segmentD, segmentPoints, type NodeBox } from '@/utils/flowLayout'
+import { bezierAt, buildRoutes, layoutStages, segmentD, segmentPoints, type NodeBox, loopPhase } from '@/utils/flowLayout'
 
 const stage = (id: string, col: number, row: number): FlowStage => ({ id, label: id, detail: id + ' detail', col, row })
 const H = FLOW_METRICS.horizontal
@@ -82,5 +82,17 @@ describe('bezierAt and segmentD', () => {
   })
   it('serialises a cubic as an SVG path with a move and one curve command', () => {
     expect(segmentD([...p])).toBe('M0 0 C10 0 10 10 20 10')
+  })
+})
+
+describe('loopPhase', () => {
+  it('keeps a negative elapsed time inside [0, period) so no edge index goes negative', () => {
+    expect(loopPhase(-1, 100)).toBe(99)
+    expect(loopPhase(-5000, 2400)).toBeGreaterThanOrEqual(0)
+    expect(loopPhase(-5000, 2400)).toBeLessThan(2400)
+  })
+  it('wraps positive elapsed time and keeps zero at zero', () => {
+    expect(loopPhase(250, 100)).toBe(50)
+    expect(loopPhase(0, 100)).toBe(0)
   })
 })

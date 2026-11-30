@@ -92,6 +92,12 @@ export function buildRoutes(paths: string[][], layout: PositionedFlow): Route[] 
     }))
 }
 
+// Position in [0, periodMs) for any elapsed time. A frame timestamp can precede the effect's origin, and a
+// negative phase would index edges[-1] (undefined), so the modulo must wrap forward.
+export function loopPhase(elapsedMs: number, periodMs: number): number {
+  return ((elapsedMs % periodMs) + periodMs) % periodMs
+}
+
 export function bezierAt(p: Cubic, t: number): Pt {
   const u = 1 - t
   const a = u * u * u
