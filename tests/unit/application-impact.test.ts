@@ -16,7 +16,7 @@ describe('selectImpact', () => {
     }
   })
   it('reads the years figure from the tagline', () => {
-    expect(selectImpact(portfolioData)[0].value).toMatch(/^\d+(\.\d+)?\+? years$/)
+    expect(selectImpact(portfolioData)[0].value).toBe('2.5+ years')
   })
   it('reads the hallucination figure as a negative percentage from the RAG headline', () => {
     expect(selectImpact(portfolioData)[2].value).toBe('-38%')

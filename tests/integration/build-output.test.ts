@@ -70,6 +70,11 @@ describe('build output: pages', () => {
   it('emits home, one page per project and the 404 page', () => {
     expect(pages.map((p) => p.route).sort()).toEqual([...contentRoutes, '404.html'].sort())
   })
+  it('shows the agreed experience figure "2.5+ years" on the home page', () => {
+    const home = pages.find((p) => p.route === '')
+    expect(home?.$.text()).toContain('2.5+ years')
+    expect(home?.$.text()).not.toMatch(/\b3\+ years\b/)
+  })
   it('has a unique title on every page within the length limit', () => {
     const titles = pages.map((p) => p.$('title').text())
     for (const t of titles) expect(t.length, t).toBeGreaterThan(0)
