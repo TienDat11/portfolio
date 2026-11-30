@@ -1,14 +1,14 @@
 import { expect, test } from '@playwright/test'
 import { PROJECT_IDS, WORK_BACK_LABEL, settle } from './support'
 
-// One page per flow type (a FlowFigure case page) plus the two shortest case pages (no figure).
+// Flow-figure case pages (uniguide-ai-v2, tennis-analytics) plus short case pages (no figure).
 // No console errors, no failed requests and axe in light and dark are already asserted for every
 // case page by quality.spec.ts ("every content page"), so they are not repeated here.
 const CASE_PAGES = [
   { slug: 'uniguide-ai-v2', h1: 'UniGuide AI v2 — RAG Platform for University Admissions', kind: 'flow' },
-  { slug: 'crosstechedu-crm', h1: 'Crosstechedu Apartment CRM & Real-Estate RAG', kind: 'flow' },
+  { slug: 'crosstechedu-crm', h1: 'Crosstechedu Apartment CRM & Real-Estate RAG', kind: 'short' },
   { slug: 'tennis-analytics', h1: 'Tennis Match Analytics — Computer Vision Pipeline', kind: 'flow' },
-  { slug: 'facefind', h1: 'FaceFind — Face Recognition & Photo Retrieval', kind: 'flow' },
+  { slug: 'facefind', h1: 'FaceFind — Face Recognition & Photo Retrieval', kind: 'short' },
   { slug: 'mail-infrastructure', h1: 'Enterprise Self-Hosted Mail & Cloud Infrastructure', kind: 'short' },
   { slug: 'family-health', h1: 'Family Health — Home-Services Marketplace', kind: 'short' },
 ]

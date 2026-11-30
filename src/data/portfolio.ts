@@ -130,16 +130,15 @@ export const portfolioData: PortfolioData = {
       title: 'Crosstechedu Apartment CRM & Real-Estate RAG',
       track: 'fullstack',
       description:
-        'Company apartment-management CRM in Flutter Web and FastAPI, with a Kanban pipeline, role-based access control and Google Sheets API sync. I worked on it; the company runs the system. I also contributed to its companion Next.js 15 real-estate chatbot, which uses source-cited FastAPI RAG.',
-      metric: 'Google Sheets API sync',
-      tech: ['Next.js 15', 'Flutter Web', 'FastAPI', 'PostgreSQL', 'Google Sheets API', 'RBAC', 'Docker'],
+        'Apartment-management CRM at Crosstechedu on Flutter Web, FastAPI and PostgreSQL. I worked on it; the company runs the system.',
+      metric: 'Company system',
+      tech: ['Flutter Web', 'FastAPI', 'PostgreSQL', 'Google Sheets API', 'RBAC', 'Docker'],
       highlights: [
-        'Kanban pipeline with role-based access control',
-        'Automatic Google Sheets API sync',
-        'Source-cited RAG chat for real-estate consultations',
+        'Company system I worked on; Crosstechedu runs it',
+        'Flutter Web, FastAPI and PostgreSQL',
       ],
       links: [{ label: 'Company site', url: 'https://www.crosstechedu.com/', kind: 'live' }],
-      preview: { kind: 'diagram', nodes: ['Flutter Web CRM', 'FastAPI + RBAC', 'PostgreSQL', 'Google Sheets API'] },
+      preview: { kind: 'diagram', nodes: ['Flutter Web', 'FastAPI', 'PostgreSQL', 'Google Sheets API'] },
     },
     {
       id: 'tennis-analytics',
@@ -170,24 +169,15 @@ export const portfolioData: PortfolioData = {
       title: 'FaceFind — Face Recognition & Photo Retrieval',
       track: 'ai',
       description:
-        'High-precision face detection with YuNet and AuraFace embeddings, searched by cosine similarity across large event galleries through a FastAPI service.',
-      metric: 'Cosine similarity search',
+        'Face recognition and photo retrieval product that finds the photos of a guest in an event gallery from a selfie, in Python and FastAPI.',
+      metric: 'Selfie photo search',
       tech: ['Python', 'YuNet', 'AuraFace', 'FastAPI', 'Docker'],
       highlights: [
-        'YuNet face detection across event galleries',
-        'AuraFace embeddings',
-        'Cosine-similarity retrieval for matching photos',
+        'Finds the photos of a guest in an event gallery',
+        'Python and FastAPI service',
       ],
       links: [],
-      preview: {
-        kind: 'terminal',
-        lines: [
-          '$ facefind index --gallery event/',
-          '[yunet]   face detection pass ✔',
-          '[auraface] embeddings stored',
-          '→ cosine match above threshold',
-        ],
-      },
+      preview: { kind: 'diagram', nodes: ['Python', 'YuNet', 'AuraFace', 'FastAPI'] },
     },
     {
       id: 'family-health',

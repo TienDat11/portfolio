@@ -24,26 +24,6 @@ export const flows: FlowSpec[] = [
     sources: ['UniGuide README: TienDat11/husc-admission-chat-enrollment', 'portfolio.ts: uniguide-ai-v2'],
   },
   {
-    projectId: 'crosstechedu-crm',
-    title: 'Crosstechedu (company system I worked on): CRM sync and real-estate RAG',
-    note: 'Company system. I worked on it; Crosstechedu runs it.',
-    stages: [
-      { id: 'crm', label: 'Flutter Web CRM', sub: 'Kanban pipeline', detail: 'Apartment CRM front end in Flutter Web with a Kanban pipeline.', col: 0, row: 0 },
-      { id: 'crmapi', label: 'FastAPI + RBAC', sub: 'Role-based access', detail: 'FastAPI enforces role-based access control.', col: 1, row: 0 },
-      { id: 'pg', label: 'PostgreSQL', sub: 'CRM records', detail: 'CRM records are stored in PostgreSQL.', col: 2, row: 0 },
-      { id: 'sheets', label: 'Google Sheets', sub: 'API sync', detail: 'Automatic sync with Google Sheets through its API.', col: 3, row: 0 },
-      { id: 'chat', label: 'Next.js 15 chat', sub: 'Real-estate assistant', detail: 'Real-estate assistant chat front end in Next.js 15.', col: 0, row: 1 },
-      { id: 'guard', label: 'Input guard + routing', sub: 'Query rewrite', detail: 'Input guard, query rewrite and routing in the FastAPI query pipeline.', col: 1, row: 1 },
-      { id: 'legs', label: 'RAG + SQL legs', sub: 'Price questions use SQL', detail: 'Parallel RAG and SQL legs; price and loan questions go through a constrained SQL builder.', col: 2, row: 1 },
-      { id: 'answer', label: 'Cited answer', sub: 'Rerank, output guard', detail: 'Rerank, merge and output guard, then a cited answer is streamed back.', col: 3, row: 1 },
-    ],
-    paths: [
-      ['crm', 'crmapi', 'pg', 'sheets'],
-      ['chat', 'guard', 'legs', 'answer'],
-    ],
-    sources: ['portfolio.ts: crosstechedu-crm', 'CV: RAG assistant for real-estate legal and price search'],
-  },
-  {
     projectId: 'tennis-analytics',
     title: 'Tennis Match Analytics: video to court statistics',
     stages: [
@@ -58,20 +38,6 @@ export const flows: FlowSpec[] = [
       ['frames', 'keypoints', 'minicourt'],
     ],
     sources: ['portfolio.ts: tennis-analytics', 'GitHub README: TienDat11/tennis-analysis', 'CV: Tennis Match Analytics'],
-  },
-  {
-    projectId: 'facefind',
-    title: 'FaceFind: event photos to selfie search',
-    stages: [
-      { id: 'photos', label: 'Event photos', sub: 'Google Drive folder', detail: 'Photos from an event Google Drive folder are indexed.', col: 0, row: 0 },
-      { id: 'detect', label: 'YuNet detection', sub: 'Face detection', detail: 'YuNet detects faces in each photo.', col: 1, row: 0 },
-      { id: 'embed', label: 'AuraFace', sub: 'Face embeddings', detail: 'AuraFace produces one face embedding per detected face.', col: 2, row: 0 },
-      { id: 'index', label: 'Embedding index', sub: 'Stored for search', detail: 'The embeddings are stored so photos can be searched.', col: 3, row: 0 },
-      { id: 'search', label: 'Selfie search', sub: 'Cosine similarity', detail: 'A guest selfie is compared by cosine similarity.', col: 3, row: 1 },
-      { id: 'matches', label: 'Matching photos', sub: 'Above threshold', detail: 'Photos above the similarity threshold are returned.', col: 2, row: 1 },
-    ],
-    paths: [['photos', 'detect', 'embed', 'index', 'search', 'matches']],
-    sources: ['portfolio.ts: facefind', 'CV: FaceFind (Python / FastAPI, Docker and Caddy)'],
   },
 ]
 
