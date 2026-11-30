@@ -24,16 +24,16 @@ export const portfolioData: PortfolioData = {
     {
       id: '01',
       label: 'Applied AI & RAG',
-      headline: 'RAG that cut hallucinations by 38%.',
-      body: 'UniGuide AI v2 is a university admissions chatbot built on a custom RAG framework (LlamaIndex-style, self-built), with retrieval over LanceDB and GraphRAG, and an automated evaluation harness gating releases.',
-      stats: ['-38% hallucination', 'LanceDB · GraphRAG', 'Claude · Gemini'],
+      headline: 'A custom RAG framework with an evaluation harness.',
+      body: 'UniGuide AI v2 is a university admissions chatbot built on a self-built RAG framework, with retrieval over LanceDB and GraphRAG, and an evaluation harness.',
+      stats: ['Self-built RAG', 'LanceDB · GraphRAG', 'Claude · Gemini'],
     },
     {
       id: '02',
       label: 'Full-Stack CRM & Cloud',
       headline: 'Full-stack systems carried from pipeline to production.',
-      body: 'An apartment CRM with Kanban, RBAC and two-way Google Sheets sync, a Next.js 15 real-estate RAG assistant, and self-hosted mail behind Docker, Nginx and TLS.',
-      stats: ['2-way Sheets sync', 'Next.js 15 · FastAPI', 'Docker · Nginx · TLS'],
+      body: 'An apartment CRM with Kanban, RBAC and Google Sheets sync, a Next.js 15 real-estate RAG assistant, and self-hosted mail behind Docker, Nginx and TLS.',
+      stats: ['Google Sheets API sync', 'Next.js 15 · FastAPI', 'Docker · Nginx · TLS'],
     },
     {
       id: '03',
@@ -108,22 +108,20 @@ export const portfolioData: PortfolioData = {
       title: 'UniGuide AI v2 — RAG Platform for University Admissions',
       track: 'ai',
       description:
-        'University admissions chatbot for HUSC, built on a custom RAG framework (LlamaIndex-style, self-built). Retrieval runs over LanceDB with GraphRAG, Redis Streams carry async work, and an automated evaluation harness gates releases.',
-      metric: '-38% hallucination vs v1',
-      tech: ['Python', 'FastAPI', 'Custom RAG framework', 'LanceDB', 'GraphRAG', 'Claude', 'Gemini', 'Redis Streams', 'Docker'],
+        'University admissions chatbot for HUSC, built on a self-built RAG framework. Retrieval runs over LanceDB with GraphRAG, and an evaluation harness is part of the project.',
+      metric: 'Self-built RAG framework',
+      tech: ['Python', 'FastAPI', 'Custom RAG framework', 'LanceDB', 'GraphRAG', 'Claude', 'Gemini', 'Docker'],
       highlights: [
-        'Custom RAG framework (LlamaIndex-style, self-built) orchestrates retrieval and generation',
-        'Hallucination rate cut by 38% against the v1 baseline',
-        'Redis Streams for asynchronous pipeline stages',
+        'Self-built RAG framework orchestrates retrieval and generation',
+        'Retrieval over LanceDB with GraphRAG',
+        'Evaluation harness included in the project',
       ],
       links: [{ label: 'GitHub', url: 'https://github.com/TienDat11/husc-admission-chat-enrollment', kind: 'github' }],
       preview: {
         kind: 'terminal',
         lines: [
-          '$ eval --suite admissions --baseline v1',
-          '→ hallucination rate  −38% vs v1',
-          '→ retrieval: LanceDB · GraphRAG · Redis Streams',
-          '✔ evaluation gate passed',
+          '$ eval --suite admissions',
+          '→ retrieval: LanceDB · GraphRAG',
         ],
       },
     },
@@ -132,12 +130,12 @@ export const portfolioData: PortfolioData = {
       title: 'Crosstechedu Apartment CRM & Real-Estate RAG',
       track: 'fullstack',
       description:
-        'Company apartment-management CRM in Flutter Web and FastAPI, with a Kanban pipeline, role-based access control and two-way Google Sheets API sync. I worked on it and mainly pushed code to its repository; Crosstechedu owns the system. I also contributed to its companion Next.js 15 real-estate chatbot, which uses source-cited FastAPI RAG.',
-      metric: '2-way Google Sheets sync',
+        'Company apartment-management CRM in Flutter Web and FastAPI, with a Kanban pipeline, role-based access control and Google Sheets API sync. I worked on it; the company runs the system. I also contributed to its companion Next.js 15 real-estate chatbot, which uses source-cited FastAPI RAG.',
+      metric: 'Google Sheets API sync',
       tech: ['Next.js 15', 'Flutter Web', 'FastAPI', 'PostgreSQL', 'Google Sheets API', 'RBAC', 'Docker'],
       highlights: [
         'Kanban pipeline with role-based access control',
-        'Automatic two-way Google Sheets API sync',
+        'Automatic Google Sheets API sync',
         'Source-cited RAG chat for real-estate consultations',
       ],
       links: [{ label: 'Company site', url: 'https://www.crosstechedu.com/', kind: 'live' }],
@@ -148,12 +146,12 @@ export const portfolioData: PortfolioData = {
       title: 'Tennis Match Analytics — Computer Vision Pipeline',
       track: 'ai',
       description:
-        'Computer-vision pipeline for tennis footage: YOLOv8 player detection, a custom-trained YOLOv5 ball detector, a PyTorch CNN for court keypoints, and a homography onto a mini-court with live speed statistics.',
+        'Computer-vision pipeline for tennis footage: YOLOv8 player detection, a custom-trained YOLOv5 ball detector, a PyTorch CNN for court keypoints, and a homography onto a mini-court.',
       metric: 'YOLOv8 + YOLOv5 detectors',
       tech: ['Python', 'YOLOv8', 'YOLOv5', 'PyTorch', 'OpenCV', 'Pandas'],
       highlights: [
         'Court keypoint homography maps pixels to court coordinates',
-        'Shot speed and trajectory analytics',
+        'Mini-court module for court-coordinate mapping',
         'YOLOv8 player detection and a custom-trained YOLOv5 ball detector',
       ],
       links: [{ label: 'GitHub', url: 'https://github.com/TienDat11/tennis-analysis', kind: 'github' }],
@@ -163,7 +161,7 @@ export const portfolioData: PortfolioData = {
           '$ python track.py --video match.mp4',
           '[yolov8]     players detected',
           '[yolov5]     ball detected',
-          '→ shot speed & trajectory exported',
+          '→ results exported',
         ],
       },
     },
@@ -172,12 +170,12 @@ export const portfolioData: PortfolioData = {
       title: 'FaceFind — Face Recognition & Photo Retrieval',
       track: 'ai',
       description:
-        'High-precision face detection with YuNet and 512-D AuraFace embeddings, searched by cosine similarity across large event galleries through a FastAPI service.',
-      metric: '512-D cosine search',
+        'High-precision face detection with YuNet and AuraFace embeddings, searched by cosine similarity across large event galleries through a FastAPI service.',
+      metric: 'Cosine similarity search',
       tech: ['Python', 'YuNet', 'AuraFace', 'FastAPI', 'Docker'],
       highlights: [
         'YuNet face detection across event galleries',
-        'AuraFace 512-D embeddings',
+        'AuraFace embeddings',
         'Cosine-similarity retrieval for matching photos',
       ],
       links: [],
@@ -186,7 +184,7 @@ export const portfolioData: PortfolioData = {
         lines: [
           '$ facefind index --gallery event/',
           '[yunet]   face detection pass ✔',
-          '[auraface] 512-d embeddings stored',
+          '[auraface] embeddings stored',
           '→ cosine match above threshold',
         ],
       },
@@ -212,7 +210,7 @@ export const portfolioData: PortfolioData = {
       title: 'Connect Car Booking — Ride-Hailing (Driver & Passenger)',
       track: 'mobile',
       description:
-        'Driver and passenger apps for ride-hailing: live route polylines on MapLibre GL, Socket.IO trip states and driver-passenger chat, and FCM notifications, built with Flutter and BLoC.',
+        'Driver and passenger apps for ride-hailing: live route polylines on MapLibre GL, Socket.IO trip states and driver-passenger chat, and FCM notifications, using Flutter and BLoC.',
       metric: 'Driver & passenger apps',
       tech: ['Flutter', 'BLoC', 'GetIt', 'Firebase', 'Socket.IO', 'MapLibre GL'],
       highlights: [
@@ -433,13 +431,13 @@ export const portfolioData: PortfolioData = {
     {
       name: 'Jinjer HRM dashboards',
       description:
-        'React dashboards with HR analytics charts, built with react-hook-form, Yup, Redux-Saga and Ant Design during Rikkeisoft client work. No public repository.',
+        'Worked on React dashboards with HR analytics charts, using react-hook-form, Yup, Redux-Saga and Ant Design during Rikkeisoft client work. No public repository.',
       tech: ['React', 'Redux-Saga', 'Ant Design'],
     },
     {
       name: 'AKAS Bank client application',
       description:
-        'Web and mobile client features for a Japanese bank client, built in Volt MX Iris during Rikkeisoft client work. No public repository.',
+        'Worked on web and mobile client features for a Japanese bank client in Volt MX Iris during Rikkeisoft client work. No public repository.',
       tech: ['Volt MX Iris'],
     },
     {
@@ -456,7 +454,7 @@ export const portfolioData: PortfolioData = {
       role: 'Full-Stack & Mobile Developer',
       period: 'Jan 2026 – Present',
       highlights: [
-        'Worked on the apartment management CRM (Flutter Web, FastAPI, PostgreSQL) with Kanban pipeline, RBAC and automatic two-way Google Sheets API sync',
+        'Worked on the apartment management CRM (Flutter Web, FastAPI, PostgreSQL) with Kanban pipeline, RBAC and automatic Google Sheets API sync',
         'Contributed to the real-estate AI consultation platform (Next.js 15, FastAPI RAG) with cited source retrieval',
         'Worked on GPLX 600 and FamHub: Safe Zone Alerts',
         'Worked on a self-hosted enterprise mail server (Linagora Twake Mail) behind Docker, Nginx and HTTPS/TLS on a Linux VPS',
@@ -478,8 +476,8 @@ export const portfolioData: PortfolioData = {
       period: 'Sep 2023 – Apr 2024',
       highlights: [
         'Joined as a 2nd-year university student (Sep 2023)',
-        'Built a React dashboard with HR analytics charts for Jinjer HRM, and delivered AKAS Bank features for a Japanese bank in Volt MX Iris',
-        'Integrated REST APIs and delivered in Agile/Scrum sprints with code review and Git workflows',
+        'Worked on a React dashboard with HR analytics charts for Jinjer HRM, and on AKAS Bank features for a Japanese bank in Volt MX Iris',
+        'Integrated REST APIs and worked in Agile/Scrum sprints with code review and Git workflows',
       ],
     },
   ],

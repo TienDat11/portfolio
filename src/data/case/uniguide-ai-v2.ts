@@ -19,7 +19,7 @@ export const uniguideCase: CaseStudy = {
       heading: 'What I built',
       paragraphs: [
         'The retrieval layer is a GraphRAG retriever over LanceDB. The ingest and retrieval classes are my own code, so chunking, graph linking and ranking can all be changed in one place.',
-        'The orchestration layer is a small RAG framework I wrote for this pipeline.',
+        'The orchestration layer is a small RAG framework I wrote for this pipeline. I started on LangGraph and Qdrant, then rebuilt the pipeline myself on LanceDB and GraphRAG to learn how each stage works.',
         'The API is FastAPI, packaged with Docker Compose. Redis sits in the settings and admin session code.',
       ],
     },

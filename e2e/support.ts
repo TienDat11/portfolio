@@ -10,7 +10,7 @@ export const VIEWPORT_WIDTHS = [320, 390, 768, 1024, 1440]
 // Playwright cannot import it. The integration layer checks dist/work against portfolioData.
 export const PROJECT_IDS = readdirSync(path.resolve(process.cwd(), 'dist', 'work')).sort()
 export const CONTENT_ROUTES = ['', ...PROJECT_IDS.map((id) => 'work/' + id + '/')]
-export const WORK_BACK_LABEL = 'Back to all projects'
+export const WORK_BACK_LABEL = 'All work'
 export const NOT_FOUND_HEADING = 'Page not found'
 
 // Sets the stored theme before each navigation of this page.

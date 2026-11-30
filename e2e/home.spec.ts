@@ -11,8 +11,8 @@ test.describe('home journey', () => {
     await grid.locator('.read-link').first().click()
     await expect(page).toHaveURL(/\/portfolio\/work\/[a-z0-9-]+\/$/)
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-    await page.getByRole('link', { name: WORK_BACK_LABEL }).click()
-    await expect(page).toHaveURL(/\/portfolio\/$/)
+    await page.getByRole('link', { name: WORK_BACK_LABEL, exact: true }).click()
+    await expect(page).toHaveURL(/\/portfolio\/(#projects)?$/)
   })
 })
 
@@ -108,7 +108,9 @@ test.describe('no JavaScript', () => {
   test('a case page is readable without JavaScript', async ({ page }) => {
     await page.goto('work/' + PROJECT_IDS[0] + '/')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-    await expect(page.getByRole('link', { name: WORK_BACK_LABEL })).toBeVisible()
+    await expect(page.getByRole('link', { name: WORK_BACK_LABEL, exact: true })).toBeVisible()
+    await expect(page.locator('.case-pager .back-link')).toHaveAttribute('href', /#projects$/)
+    expect((await page.locator('body').innerText()).trim().length).toBeGreaterThan(0)
   })
 })
 

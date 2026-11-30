@@ -26,12 +26,12 @@ export const flows: FlowSpec[] = [
   {
     projectId: 'crosstechedu-crm',
     title: 'Crosstechedu (company system I worked on): CRM sync and real-estate RAG',
-    note: 'Company system. I mainly pushed code to its repository; Crosstechedu runs it.',
+    note: 'Company system. I worked on it; Crosstechedu runs it.',
     stages: [
       { id: 'crm', label: 'Flutter Web CRM', sub: 'Kanban pipeline', detail: 'Apartment CRM front end in Flutter Web with a Kanban pipeline.', col: 0, row: 0 },
       { id: 'crmapi', label: 'FastAPI + RBAC', sub: 'Role-based access', detail: 'FastAPI enforces role-based access control.', col: 1, row: 0 },
       { id: 'pg', label: 'PostgreSQL', sub: 'CRM records', detail: 'CRM records are stored in PostgreSQL.', col: 2, row: 0 },
-      { id: 'sheets', label: 'Google Sheets', sub: 'Two-way API sync', detail: 'Automatic two-way sync with Google Sheets through its API.', col: 3, row: 0 },
+      { id: 'sheets', label: 'Google Sheets', sub: 'API sync', detail: 'Automatic sync with Google Sheets through its API.', col: 3, row: 0 },
       { id: 'chat', label: 'Next.js 15 chat', sub: 'Real-estate assistant', detail: 'Real-estate assistant chat front end in Next.js 15.', col: 0, row: 1 },
       { id: 'guard', label: 'Input guard + routing', sub: 'Query rewrite', detail: 'Input guard, query rewrite and routing in the FastAPI query pipeline.', col: 1, row: 1 },
       { id: 'legs', label: 'RAG + SQL legs', sub: 'Price questions use SQL', detail: 'Parallel RAG and SQL legs; price and loan questions go through a constrained SQL builder.', col: 2, row: 1 },

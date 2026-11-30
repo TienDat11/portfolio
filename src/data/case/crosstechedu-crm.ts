@@ -2,7 +2,7 @@ import type { CaseStudy } from '@/domain/types'
 
 export const crosstechedCase: CaseStudy = {
   projectId: 'crosstechedu-crm',
-  lead: 'A company apartment-management CRM at Crosstechedu. I worked on it. Crosstechedu owns the system, so this page covers my part, not the whole product.',
+  lead: 'A company apartment-management CRM at Crosstechedu. I worked on it. The company runs the system, so this page covers my part, not the whole product.',
   stack: ['Flutter Web', 'FastAPI', 'PostgreSQL', 'Google Sheets API', 'RBAC', 'Docker', 'Next.js 15'],
   meta: [
     { label: 'Employer', value: 'Crosstechedu' },
@@ -13,7 +13,7 @@ export const crosstechedCase: CaseStudy = {
     {
       heading: 'The problem',
       paragraphs: [
-        'The CRM needed a Kanban pipeline, role-based access control (RBAC) and two-way sync with Google Sheets.',
+        'The CRM needed a Kanban pipeline, role-based access control (RBAC) and sync with Google Sheets.',
         'The sync had to keep the spreadsheet and the CRM records consistent, so a change in either place showed up in both.',
       ],
     },
