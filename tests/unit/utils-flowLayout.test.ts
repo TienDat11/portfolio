@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { FLOW_METRICS, FLOW_MIN_CURVE_PX } from '@/constants/flow'
+import { FLOW_LOOP_OUT_PX, FLOW_METRICS, FLOW_MIN_CURVE_PX } from '@/constants/flow'
 import { BEZIER_CUBIC_COEFF } from '@/constants/motion'
 import type { FlowStage } from '@/domain/types'
 import { bezierAt, buildRoutes, layoutStages, segmentD, segmentPoints, type NodeBox, loopPhase } from '@/utils/flowLayout'
@@ -18,11 +18,14 @@ describe('layoutStages', () => {
     expect(flow.width).toBe(H.pad * 2 + 2 * H.w + H.gapX)
     expect(flow.height).toBe(H.pad * 2 + 2 * H.h + H.gapY)
   })
-  it('swaps the axes in vertical mode so the flow reads top to bottom', () => {
-    const flow = layoutStages([stage('a', 0, 0), stage('b', 1, 0)], 'vertical')
+  it('stacks the stages in one column in spec order in vertical mode', () => {
+    const flow = layoutStages([stage('a', 0, 0), stage('b', 1, 0), stage('c', 1, 1)], 'vertical')
+    expect(flow.stacked).toBe(true)
     expect(flow.boxes.b.x).toBe(V.pad)
     expect(flow.boxes.b.y).toBe(V.pad + V.h + V.gapY)
-    expect(flow.width).toBe(V.pad * 2 + V.w)
+    expect(flow.boxes.c.y).toBe(V.pad + 2 * (V.h + V.gapY))
+    expect(flow.width).toBe(V.pad * 2 + V.w + V.gapX)
+    expect(flow.height).toBe(V.pad * 2 + 3 * V.h + 2 * V.gapY)
   })
   it('keeps each box id equal to its stage id', () => {
     const flow = layoutStages([stage('x', 0, 0), stage('y', 2, 1)], 'horizontal')
@@ -55,6 +58,19 @@ describe('segmentPoints', () => {
     const pts = segmentPoints(box('a', 0, 300), box('b', 0, 0))
     expect(pts[0].y).toBe(300)
     expect(pts[3].y).toBe(50)
+  })
+})
+
+describe('segmentPoints loop', () => {
+  it('loops around the right side when a stacked edge skips a box', () => {
+    const pts = segmentPoints(box('a', 0, 0), box('b', 0, 300), FLOW_LOOP_OUT_PX)
+    expect(pts[0]).toEqual({ x: 100, y: 25 })
+    expect(pts[1]).toEqual({ x: 100 + FLOW_LOOP_OUT_PX, y: 25 })
+    expect(pts[3]).toEqual({ x: 100, y: 325 })
+  })
+  it('keeps the straight vertical route for adjacent stacked boxes', () => {
+    const pts = segmentPoints(box('a', 0, 0), box('b', 0, 80), FLOW_LOOP_OUT_PX)
+    expect(pts[0]).toEqual({ x: 50, y: 50 })
   })
 })
 

@@ -1,5 +1,5 @@
 import type { FlowStage } from '@/domain/types'
-import { FLOW_METRICS, FLOW_MIN_CURVE_PX } from '@/constants/flow'
+import { FLOW_LOOP_OUT_PX, FLOW_METRICS, FLOW_MIN_CURVE_PX, FLOW_SKIP_BOX_RATIO } from '@/constants/flow'
 import { BEZIER_CUBIC_COEFF } from '@/constants/motion'
 
 export type Orientation = 'horizontal' | 'vertical'
@@ -23,6 +23,8 @@ export interface PositionedFlow {
   width: number
   height: number
   boxes: Record<string, NodeBox>
+  // Vertical mode stacks the stages in one column; edges that skip a box then loop around its right side.
+  stacked?: boolean
 }
 
 export interface Edge {
@@ -35,38 +37,45 @@ export interface Route {
   edges: Edge[]
 }
 
-// Grid (col, row) to pixel boxes. Vertical mode swaps the axes so the flow reads top to bottom on phones.
+// Grid (col, row) to pixel boxes. Vertical mode (phones) stacks the stages in spec order in a single column,
+// so the boxes stay wide enough for legible text; gapX is the gutter on the right where skipping edges loop.
 export function layoutStages(stages: FlowStage[], orientation: Orientation): PositionedFlow {
   const m = FLOW_METRICS[orientation]
+  const boxes: Record<string, NodeBox> = {}
+  if (orientation === 'vertical') {
+    stages.forEach((s, i) => {
+      boxes[s.id] = { id: s.id, x: m.pad, y: m.pad + i * (m.h + m.gapY), w: m.w, h: m.h }
+    })
+    return { width: m.pad * 2 + m.w + m.gapX, height: m.pad * 2 + stages.length * m.h + (stages.length - 1) * m.gapY, boxes, stacked: true }
+  }
   let maxCol = 0
   let maxRow = 0
   for (const s of stages) {
     maxCol = Math.max(maxCol, s.col)
     maxRow = Math.max(maxRow, s.row)
   }
-  const horizontal = orientation === 'horizontal'
-  const xCount = (horizontal ? maxCol : maxRow) + 1
-  const yCount = (horizontal ? maxRow : maxCol) + 1
-  const boxes: Record<string, NodeBox> = {}
   for (const s of stages) {
-    const lane = horizontal ? s.col : s.row
-    const row = horizontal ? s.row : s.col
-    boxes[s.id] = { id: s.id, x: m.pad + lane * (m.w + m.gapX), y: m.pad + row * (m.h + m.gapY), w: m.w, h: m.h }
+    boxes[s.id] = { id: s.id, x: m.pad + s.col * (m.w + m.gapX), y: m.pad + s.row * (m.h + m.gapY), w: m.w, h: m.h }
   }
   return {
-    width: m.pad * 2 + xCount * m.w + (xCount - 1) * m.gapX,
-    height: m.pad * 2 + yCount * m.h + (yCount - 1) * m.gapY,
+    width: m.pad * 2 + (maxCol + 1) * m.w + maxCol * m.gapX,
+    height: m.pad * 2 + (maxRow + 1) * m.h + maxRow * m.gapY,
     boxes,
   }
 }
 
-export function segmentPoints(a: NodeBox, b: NodeBox): Cubic {
+// loopOutPx > 0 lets an edge between non-adjacent boxes of one column leave and enter on the right side.
+export function segmentPoints(a: NodeBox, b: NodeBox, loopOutPx = 0): Cubic {
   const ax = a.x + a.w / 2
   const ay = a.y + a.h / 2
   const bx = b.x + b.w / 2
   const by = b.y + b.h / 2
   const dx = bx - ax
   const dy = by - ay
+  if (loopOutPx > 0 && Math.abs(dx) < 1 && Math.abs(dy) > FLOW_SKIP_BOX_RATIO * a.h) {
+    const x = a.x + a.w
+    return [{ x, y: ay }, { x: x + loopOutPx, y: ay }, { x: x + loopOutPx, y: by }, { x, y: by }]
+  }
   if (Math.abs(dx) >= Math.abs(dy)) {
     const s = dx >= 0 ? 1 : -1
     const x1 = s > 0 ? a.x + a.w : a.x
@@ -87,7 +96,7 @@ export function buildRoutes(paths: string[][], layout: PositionedFlow): Route[] 
     .map((ids) => ({
       edges: ids.slice(1).map((to, i) => {
         const from = ids[i]
-        return { from, to, pts: segmentPoints(layout.boxes[from], layout.boxes[to]) }
+        return { from, to, pts: segmentPoints(layout.boxes[from], layout.boxes[to], layout.stacked ? FLOW_LOOP_OUT_PX : 0) }
       }),
     }))
 }

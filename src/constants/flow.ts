@@ -2,10 +2,13 @@
 // off-token exception for the animated SVG (docs/CODING_RULES.md, R1 exceptions).
 export const FLOW_METRICS = {
   horizontal: { w: 168, h: 64, gapX: 56, gapY: 52, pad: 16 },
-  vertical: { w: 150, h: 56, gapX: 36, gapY: 34, pad: 12 },
+  vertical: { w: 140, h: 64, gapX: 30, gapY: 30, pad: 12 },
 } as const
 
 export const FLOW_MIN_CURVE_PX = 24
+// Stacked (phone) layout: a box counts as skipped past this many box heights, and the loop bulges this far.
+export const FLOW_SKIP_BOX_RATIO = 2
+export const FLOW_LOOP_OUT_PX = 30
 export const FLOW_PACKET_RADIUS_PX = 6
 export const FLOW_BOX_RADIUS_PX = 10
 export const FLOW_STEP_LABEL_OFFSET = { x: 12, y: 16 } as const
