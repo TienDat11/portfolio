@@ -1,13 +1,19 @@
 ---
 import { portfolioData } from '@/data/portfolio'
-import { selectHeroPreviewLines } from '@/application/projects'
+import ScrollStage from '@/components/hero/ScrollStage'
 import { SECTION_ID } from '@/constants/sections'
+import { HERO_POSTER_HEIGHT_PX, HERO_POSTER_PATH, HERO_POSTER_WIDTH_PX, HERO_SCROLL_VH, HERO_SR_DESCRIPTION } from '@/constants/hero'
 const { profile } = portfolioData
-const sample = selectHeroPreviewLines(portfolioData).join('\n')
+const base = import.meta.env.BASE_URL
+const trackStyle = { '--hero-scroll-desktop': HERO_SCROLL_VH.desktop, '--hero-scroll-mobile': HERO_SCROLL_VH.mobile }
 ---
-<section class="hero" aria-labelledby="hero-name">
-  <div class="wrap hero-grid">
-    <div>
+<section class="hero" aria-labelledby="hero-name" style={trackStyle}>
+  <div class="hero-stage">
+    <img class="hero-poster" src={base + HERO_POSTER_PATH} alt="" width={HERO_POSTER_WIDTH_PX} height={HERO_POSTER_HEIGHT_PX} fetchpriority="high" decoding="async" />
+    <ScrollStage client:only="react" />
+    <p class="sr-only">{HERO_SR_DESCRIPTION}</p>
+    <div class="wrap hero-copy">
+    <div class="hero-panel">
       <h1 id="hero-name" class="hero-name">{profile.name}</h1>
       <p class="hero-title">{profile.title}</p>
       <p class="hero-tagline">{profile.tagline}</p>
@@ -28,8 +34,6 @@ const sample = selectHeroPreviewLines(portfolioData).join('\n')
         </details>
       </div>
     </div>
-    <figure class="hero-slot" aria-hidden="true">
-      <pre class="term">{sample}</pre>
-    </figure>
+    </div>
   </div>
 </section>
