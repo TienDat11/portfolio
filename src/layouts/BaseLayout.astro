@@ -10,6 +10,8 @@ import '@/styles/flow.css'
 import Header from '@/components/Header.astro'
 import Footer from '@/components/Footer.astro'
 import { FAVICON_PATH, FAVICON_TYPE, MAIN_ID, SITE_LANG, SITE_OG_TYPE, SITE_TWITTER_CARD, SKIP_LINK_LABEL } from '@/constants/site'
+import { OG_HOME_ALT, OG_HOME_NAME, OG_IMAGE_HEIGHT_PX, OG_IMAGE_WIDTH_PX, ROBOTS_NOINDEX } from '@/constants/seo'
+import { ogImagePath } from '@/application/seo'
 import { DOM_CLASS } from '@/constants/dom'
 import { THEME_COLOR_BY_MODE, THEME_DARK, THEME_LIGHT, THEME_ROOT_ATTRIBUTE, THEME_STORAGE_KEY, THEME_DARK_QUERY, THEME_LIGHT_QUERY } from '@/constants/theme'
 
@@ -18,11 +20,15 @@ interface Props {
   description: string
   path: string
   jsonLd?: Record<string, unknown>
+  ogImage?: string
+  ogImageAlt?: string
+  noindex?: boolean
 }
 
-const { title, description, path, jsonLd } = Astro.props
+const { title, description, path, jsonLd, ogImage = ogImagePath(OG_HOME_NAME), ogImageAlt = OG_HOME_ALT, noindex = false } = Astro.props
 const base = import.meta.env.BASE_URL
 const canonical = new URL(base + path, Astro.site).href
+const imageUrl = new URL(base + ogImage, Astro.site).href
 // Runs before first paint: sets data-theme from storage (absent = follow system) and marks JS as available.
 const themeScript = `(function(){var t=null;try{t=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)})}catch(e){}if(t!==${JSON.stringify(THEME_LIGHT)}&&t!==${JSON.stringify(THEME_DARK)})t=null;var r=document.documentElement;if(t)r.setAttribute(${JSON.stringify(THEME_ROOT_ATTRIBUTE)},t);r.classList.add(${JSON.stringify(DOM_CLASS.js)});})();`
 ---
@@ -37,12 +43,19 @@ const themeScript = `(function(){var t=null;try{t=localStorage.getItem(${JSON.st
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content={ROBOTS_NOINDEX} />}
     <link rel="icon" href={base + FAVICON_PATH} type={FAVICON_TYPE} />
     <meta property="og:type" content={SITE_OG_TYPE} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:image:width" content={String(OG_IMAGE_WIDTH_PX)} />
+    <meta property="og:image:height" content={String(OG_IMAGE_HEIGHT_PX)} />
     <meta name="twitter:card" content={SITE_TWITTER_CARD} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>}
   </head>
   <body>

@@ -81,6 +81,18 @@ describe('build output: pages', () => {
     for (const t of titles) expect(t.length, t).toBeLessThanOrEqual(TITLE_MAX)
     expect(new Set(titles).size).toBe(titles.length)
   })
+  it('gives every page an og:image and twitter:image that exist in the build', () => {
+    const problems: string[] = []
+    for (const page of pages) {
+      const og = page.$('meta[property="og:image"]').attr('content') ?? ''
+      const tw = page.$('meta[name="twitter:image"]').attr('content') ?? ''
+      const tag = page.route || '/'
+      if (tw !== og) problems.push(tag + ': twitter:image differs from og:image')
+      if (!og.startsWith(ABSOLUTE_BASE)) problems.push(tag + ': og:image not absolute under base: ' + og)
+      else if (!existsSync(path.join(DIST, og.slice(ABSOLUTE_BASE.length)))) problems.push(tag + ': missing file for ' + og)
+    }
+    expect(problems).toEqual([])
+  })
   it('has the per-page checks below pass on every page', () => {
     const problems: string[] = []
     for (const page of pages) {

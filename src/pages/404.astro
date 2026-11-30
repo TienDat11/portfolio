@@ -3,7 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 import { MAIN_ID, NOT_FOUND_DESCRIPTION, NOT_FOUND_HEADING, NOT_FOUND_LEAD, NOT_FOUND_LINK_LABEL, NOT_FOUND_PATH, NOT_FOUND_TITLE } from '@/constants/site'
 const base = import.meta.env.BASE_URL
 ---
-<BaseLayout title={NOT_FOUND_TITLE} description={NOT_FOUND_DESCRIPTION} path={NOT_FOUND_PATH}>
+<BaseLayout title={NOT_FOUND_TITLE} description={NOT_FOUND_DESCRIPTION} path={NOT_FOUND_PATH} noindex>
   <main id={MAIN_ID} class="wrap section">
     <h1 class="work-head">{NOT_FOUND_HEADING}</h1>
     <p class="work-lead">{NOT_FOUND_LEAD}</p>

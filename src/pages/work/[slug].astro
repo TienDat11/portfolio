@@ -13,7 +13,9 @@ import { portfolioData } from '@/data/portfolio'
 import { TRACK_LABEL } from '@/constants/labels'
 import { CASE_BREADCRUMB_LABEL, CASE_HIGHLIGHTS_LABEL, CASE_PROOF_MIN_COUNT } from '@/constants/case'
 import { DOM_CLASS } from '@/constants/dom'
-import { MAIN_ID, ROUTE_HOME_PATH, TITLE_SEPARATOR } from '@/constants/site'
+import { MAIN_ID, ROUTE_HOME_PATH, SITE_SHORT_NAME } from '@/constants/site'
+import { OG_CASE_ALT_SUFFIX, SEO_TITLE_MAX } from '@/constants/seo'
+import { metaDescription, ogImagePath, pageTitle } from '@/application/seo'
 import { SECTION_ID, SECTION_LABEL, TECHNOLOGIES_LABEL } from '@/constants/sections'
 import { workPath } from '@/utils/routes'
 import '@/styles/case.css'
@@ -33,9 +35,10 @@ const cs = selectCaseStudy(caseStudies, project.id)
 const flow = flowFor(project.id)
 const { prev, next } = selectAdjacentProjects(projects, project.id)
 const lead = cs ? cs.lead : project.description
+const description = metaDescription(lead, project.title)
 const chips = cs ? cs.stack : project.tech
 ---
-<BaseLayout title={project.title + TITLE_SEPARATOR + profile.name} description={lead} path={workPath(project.id)}>
+<BaseLayout title={pageTitle(project.title, SITE_SHORT_NAME, SEO_TITLE_MAX)} description={description} path={workPath(project.id)} ogImage={ogImagePath(project.id)} ogImageAlt={project.title + OG_CASE_ALT_SUFFIX}>
   <div class={DOM_CLASS.caseProgress} aria-hidden="true"></div>
   <main id={MAIN_ID} class="wrap section">
     <nav class="case-crumb" aria-label={CASE_BREADCRUMB_LABEL}>
