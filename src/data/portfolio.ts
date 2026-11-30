@@ -10,7 +10,6 @@ export const portfolioData: PortfolioData = {
     openTo: 'Open to HCMC, Hà Nội, Huế and Đà Nẵng',
     bio: 'Full-stack, Applied AI, and Mobile Engineer with 2.5 years of practical experience since starting at Rikkeisoft at the beginning of my 2nd year of university (Sep 2023). I take features from React, Next.js, TypeScript, and Flutter frontends through Python FastAPI / Django REST backends to PostgreSQL, pgvector, Redis, Docker, and Linux VPS deployments — with four Flutter apps I worked on and production Multi-Agent RAG systems.',
     email: 'ngothiendat258@gmail.com',
-    phone: '0768908472',
     github: 'TienDat11',
     githubUrl: 'https://github.com/TienDat11',
     cvs: {

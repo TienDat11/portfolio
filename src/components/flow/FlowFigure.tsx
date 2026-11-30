@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
-import type { FlowSpec } from '@/domain/types'
+import type { FlowFigureSpec } from '@/domain/types'
 import { bezierAt, buildRoutes, layoutStages, loopPhase, segmentD } from '@/utils/flowLayout'
 import { usePrefersReducedMotion } from '@/utils/motion'
 import { FLOW_BOX_RADIUS_PX, FLOW_CAPTION_LABEL, FLOW_HINT_TEXT, FLOW_LABEL_Y_RATIO, FLOW_NARROW_MAX_WIDTH_PX, FLOW_PACKET_FILL, FLOW_PACKET_RADIUS_PX, FLOW_STEP_LABEL_OFFSET, FLOW_STEP_PAD_LENGTH, FLOW_TIP_ABOVE_RATIO, FLOW_TIP_EDGE_PX, FLOW_TIP_GAP_PX, PERCENT } from '@/constants/flow'
@@ -16,7 +16,7 @@ function easeInOut(t: number): number {
 
 // Animated, read-only architecture figure. Packets travel the spec's paths via requestAnimationFrame.
 // Off-screen or hidden tabs stop the loop; reduced motion shows the static diagram only.
-export default function FlowFigure({ spec }: { spec: FlowSpec }) {
+export default function FlowFigure({ spec }: { spec: FlowFigureSpec }) {
   const reduced = usePrefersReducedMotion()
   const uid = useId().replace(/:/g, '')
   const wrapRef = useRef<HTMLDivElement>(null)

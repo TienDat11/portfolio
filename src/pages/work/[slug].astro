@@ -32,7 +32,9 @@ const { profile } = portfolioData
 const base = import.meta.env.BASE_URL
 const gridHref = base + ROUTE_HOME_PATH + '#' + SECTION_ID.projects
 const cs = selectCaseStudy(caseStudies, project.id)
-const flow = flowFor(project.id)
+const flowSpec = flowFor(project.id)
+// Authoring provenance (sources) must not reach the HTML.
+const flow = flowSpec && { projectId: flowSpec.projectId, title: flowSpec.title, note: flowSpec.note, stages: flowSpec.stages, paths: flowSpec.paths }
 const { prev, next } = selectAdjacentProjects(projects, project.id)
 const lead = cs ? cs.lead : project.description
 const description = metaDescription(lead, project.title)

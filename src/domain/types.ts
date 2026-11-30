@@ -12,7 +12,6 @@ export interface Profile {
   openTo: string
   bio: string
   email: string
-  phone: string
   github: string
   githubUrl: string
   cvs: CvLinks
@@ -101,6 +100,9 @@ export interface FlowSpec {
   paths: string[][]
   sources: string[]
 }
+
+// What the flow island receives: authoring provenance (sources) stays out of the HTML.
+export type FlowFigureSpec = Omit<FlowSpec, 'sources'>
 
 export interface CaseSection {
   heading: string

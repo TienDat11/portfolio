@@ -16,3 +16,7 @@ preview/
 coverage/
 test-results/
 playwright-report/
+.omp/
+.ua/
+graphify-out/
+dist-*/

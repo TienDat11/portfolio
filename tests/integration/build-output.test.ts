@@ -114,7 +114,7 @@ describe('build output: pages', () => {
 
       const canonical = $('link[rel="canonical"]').attr('href') ?? ''
       if (page.route !== '404.html' && canonical !== page.url) note('canonical is ' + canonical + ', expected ' + page.url)
-      if (!canonical.startsWith(ABSOLUTE_BASE)) note('canonical outside ' + ABSOLUTE_BASE)
+      if (page.route !== '404.html' && !canonical.startsWith(ABSOLUTE_BASE)) note('canonical outside ' + ABSOLUTE_BASE)
 
       for (const prop of ['og:title', 'og:description', 'og:image']) {
         if (!$('meta[property="' + prop + '"]').attr('content')) note('missing ' + prop)
@@ -200,5 +200,20 @@ describe('build output: site-wide files', () => {
   it('ships a 404.html page with a heading', () => {
     const notFound = pages.find((p) => p.route === '404.html')
     expect(notFound?.$('h1').text().trim()).toBe('Page not found')
+  })
+})
+
+describe('build output: provenance and 404 head', () => {
+  const PROVENANCE_MARKERS = ['portfolio.ts:', 'GitHub README', 'README: TienDat11']
+  it.each(PROVENANCE_MARKERS)('no page serialises the authoring-provenance string %s', (marker) => {
+    expect(pages.filter((p) => p.html.includes(marker)).map((p) => p.route)).toEqual([])
+  })
+  it('the noindex 404 page has no canonical link', () => {
+    const notFound = pages.find((p) => p.route === '404.html')
+    expect(notFound?.$('meta[name="robots"]').length).toBe(1)
+    expect(notFound?.$('link[rel="canonical"]').length).toBe(0)
+  })
+  it('every JSON-LD block has no raw "<" so it cannot close its script element', () => {
+    for (const p of pages) p.$('script[type="application/ld+json"]').each((_i, el) => expect(p.$(el).html()).not.toContain('<'))
   })
 })
