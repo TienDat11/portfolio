@@ -1,0 +1,50 @@
+/* Case study pages. Colours and radii come from the tokens in global.css. */
+
+.case-crumb ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; color: var(--fg-3); font: 500 0.8125rem/1.4 var(--mono); }
+.case-crumb li + li::before { content: '/'; margin-right: 8px; }
+.case-crumb a { color: var(--fg-2); }
+
+.case-meta { display: grid; gap: 16px; margin: 24px 0 0; }
+.case-meta dt { color: var(--fg-3); font: 500 0.8125rem/1.4 var(--mono); }
+.case-meta dd { margin: 4px 0 0; color: var(--fg); }
+@media (min-width: 768px) { .case-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.case-figure { margin-top: 40px; }
+
+.case-section { max-width: 68ch; margin-top: 56px; }
+.case-section p { margin: 0 0 16px; color: var(--fg-2); font-size: 1.0625rem; line-height: 1.65; }
+.case-list { margin: 0; padding-left: 20px; color: var(--fg-2); }
+.case-list li { margin-bottom: 8px; }
+
+.case-proof { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+
+.case-cta { margin-top: 72px; padding: 32px; border-radius: var(--r-lg); background: var(--fg); color: var(--bg); }
+.case-cta h2 { margin: 0 0 12px; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; font-weight: 700; }
+.case-cta p { max-width: 60ch; margin: 0 0 24px; color: var(--bg); }
+.case-cta a { color: var(--bg); }
+.case-cta :focus-visible { outline-color: var(--bg); }
+.case-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.case-cta .btn-primary { background: var(--bg); color: var(--fg); }
+.case-cta .btn-primary:hover { background: var(--surface-2); color: var(--fg); }
+.case-cta .btn-secondary { border-color: var(--bg); color: var(--bg); }
+.case-cta .btn-secondary:hover { background: var(--fg-2); color: var(--bg); }
+.case-cv { margin-top: 24px; }
+.case-cv summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.case-cv ul { display: grid; gap: 4px; margin: 8px 0 0; padding: 0; list-style: none; }
+.case-cv a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (min-width: 1024px) { .case-cta { padding: 48px; } }
+
+.case-pager { margin-top: 56px; }
+.case-pager-list { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.case-pager-item a { display: flex; flex-direction: column; gap: 8px; height: 100%; box-sizing: border-box; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); color: var(--fg); text-decoration: none; }
+.case-pager-item a:hover { border-color: var(--border-ui); }
+.case-pager-dir, .case-pager-track { color: var(--fg-3); font: 500 0.8125rem/1.4 var(--mono); }
+.case-pager-name { font-weight: 600; line-height: 1.3; }
+@media (min-width: 768px) { .case-pager-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.case-progress { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: none; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+@supports (animation-timeline: scroll()) {
+  .case-progress { display: block; animation: case-progress linear both; animation-timeline: scroll(root block); }
+}
+@keyframes case-progress { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .case-progress { display: none; animation: none; } }

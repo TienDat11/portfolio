@@ -1,41 +1,83 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import FlowFigure from '@/components/flow/FlowFigure'
+import CaseBody from '@/components/case/CaseBody.astro'
+import CaseCta from '@/components/case/CaseCta.astro'
+import CasePager from '@/components/case/CasePager.astro'
+import CaseProof from '@/components/case/CaseProof.astro'
+import { selectAdjacentProjects, selectCaseStudy } from '@/application/caseStudy'
 import { selectProjects } from '@/application/projects'
-import { TRACK_LABEL } from '@/constants/labels'
-import { CASE_STUDY_NOTICE, MAIN_ID, ROUTE_HOME_PATH, TITLE_SEPARATOR, WORK_BACK_LABEL } from '@/constants/site'
-import { TECHNOLOGIES_LABEL } from '@/constants/sections'
+import { caseStudies } from '@/data/case'
 import { flowFor } from '@/data/flows'
 import { portfolioData } from '@/data/portfolio'
+import { TRACK_LABEL } from '@/constants/labels'
+import { CASE_BREADCRUMB_LABEL, CASE_HIGHLIGHTS_LABEL } from '@/constants/case'
+import { DOM_CLASS } from '@/constants/dom'
+import { MAIN_ID, ROUTE_HOME_PATH, TITLE_SEPARATOR } from '@/constants/site'
+import { SECTION_ID, SECTION_LABEL, TECHNOLOGIES_LABEL } from '@/constants/sections'
 import { workPath } from '@/utils/routes'
+import '@/styles/case.css'
 
 export function getStaticPaths() {
   return selectProjects(portfolioData).map((p) => ({ params: { slug: p.id }, props: { projectId: p.id } }))
 }
 
 const { projectId } = Astro.props
-const project = selectProjects(portfolioData).find((p) => p.id === projectId)
+const projects = selectProjects(portfolioData)
+const project = projects.find((p) => p.id === projectId)
 if (!project) throw new Error('work: unknown project ' + projectId)
 const { profile } = portfolioData
 const base = import.meta.env.BASE_URL
+const gridHref = base + ROUTE_HOME_PATH + '#' + SECTION_ID.projects
+const cs = selectCaseStudy(caseStudies, project.id)
 const flow = flowFor(project.id)
+const { prev, next } = selectAdjacentProjects(projects, project.id)
+const lead = cs ? cs.lead : project.description
+const chips = cs ? cs.stack : project.tech
 ---
-<BaseLayout title={project.title + TITLE_SEPARATOR + profile.name} description={project.description} path={workPath(project.id)}>
+<BaseLayout title={project.title + TITLE_SEPARATOR + profile.name} description={lead} path={workPath(project.id)}>
+  <div class={DOM_CLASS.caseProgress} aria-hidden="true"></div>
   <main id={MAIN_ID} class="wrap section">
+    <nav class="case-crumb" aria-label={CASE_BREADCRUMB_LABEL}>
+      <ol>
+        <li><a href={gridHref}>{SECTION_LABEL.work}</a></li>
+        <li aria-current="page">{project.title}</li>
+      </ol>
+    </nav>
     <header class="work-head">
       <p class="work-kicker">{TRACK_LABEL[project.track]}</p>
       <h1>{project.title}</h1>
-      <p class="work-lead">{project.description}</p>
+      <p class="work-lead">{lead}</p>
       <ul class="chips work-chips" aria-label={TECHNOLOGIES_LABEL}>
-        {project.tech.map((t) => <li class="chip">{t}</li>)}
+        {chips.map((t) => <li class="chip">{t}</li>)}
       </ul>
+      {cs && cs.meta.length > 0 && (
+        <dl class="case-meta">
+          {cs.meta.map((m) => (
+            <div>
+              <dt>{m.label}</dt>
+              <dd>{m.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </header>
-    <p class="notice">{CASE_STUDY_NOTICE}</p>
     {flow && (
-      <div class="dark-panel">
+      <div class="dark-panel case-figure">
         <FlowFigure client:visible spec={flow} />
       </div>
     )}
-    <a class="back-link" href={base + ROUTE_HOME_PATH}>{WORK_BACK_LABEL}</a>
+    {cs && <CaseBody sections={cs.sections} />}
+    {cs && cs.proof.length > 0 && <CaseProof proof={cs.proof} />}
+    {!cs && project.highlights.length > 0 && (
+      <section class="case-section">
+        <h2 class="section-h2">{CASE_HIGHLIGHTS_LABEL}</h2>
+        <ul class="case-list">
+          {project.highlights.map((h) => <li>{h}</li>)}
+        </ul>
+      </section>
+    )}
+    <CaseCta profile={profile} />
+    <CasePager prev={prev} next={next} />
   </main>
 </BaseLayout>

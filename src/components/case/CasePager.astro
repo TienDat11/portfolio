@@ -1,0 +1,48 @@
+---
+import type { Project } from '@/domain/types'
+import { TRACK_LABEL } from '@/constants/labels'
+import { CASE_ALL_PROJECTS_LABEL, CASE_ALL_WORK_LABEL, CASE_NEXT_LABEL, CASE_PAGER_LABEL, CASE_PREV_LABEL } from '@/constants/case'
+import { ROUTE_HOME_PATH } from '@/constants/site'
+import { SECTION_ID } from '@/constants/sections'
+import { workPath } from '@/utils/routes'
+
+interface Props {
+  prev?: Project
+  next?: Project
+}
+const { prev, next } = Astro.props
+const base = import.meta.env.BASE_URL
+const gridHref = base + ROUTE_HOME_PATH + '#' + SECTION_ID.projects
+---
+<nav class="case-pager" aria-label={CASE_PAGER_LABEL}>
+  <ul class="case-pager-list">
+    {prev ? (
+      <li class="case-pager-item">
+        <a href={base + workPath(prev.id)}>
+          <span class="case-pager-dir">{CASE_PREV_LABEL}</span>
+          <span class="case-pager-name">{prev.title}</span>
+          <span class="case-pager-track">{TRACK_LABEL[prev.track]}</span>
+        </a>
+      </li>
+    ) : (
+      <li aria-hidden="true"></li>
+    )}
+    {next ? (
+      <li class="case-pager-item">
+        <a href={base + workPath(next.id)}>
+          <span class="case-pager-dir">{CASE_NEXT_LABEL}</span>
+          <span class="case-pager-name">{next.title}</span>
+          <span class="case-pager-track">{TRACK_LABEL[next.track]}</span>
+        </a>
+      </li>
+    ) : (
+      <li class="case-pager-item">
+        <a href={gridHref}>
+          <span class="case-pager-dir">{CASE_NEXT_LABEL}</span>
+          <span class="case-pager-name">{CASE_ALL_PROJECTS_LABEL}</span>
+        </a>
+      </li>
+    )}
+  </ul>
+  <a class="back-link" href={gridHref}><span aria-hidden="true">←</span> {CASE_ALL_WORK_LABEL}</a>
+</nav>

@@ -1,0 +1,31 @@
+---
+import type { Profile } from '@/domain/types'
+import { CASE_CTA_EMAIL_LABEL, CASE_CTA_GITHUB_LABEL, CASE_CTA_HEADING, CASE_CTA_TEXT, CASE_CV_LABEL, CASE_CV_MENU_LABEL } from '@/constants/case'
+import { MAILTO_PREFIX } from '@/constants/site'
+
+interface Props {
+  profile: Profile
+}
+const { profile } = Astro.props
+const cvs = [
+  { label: CASE_CV_LABEL.fullstack, href: profile.cvs.fullstack },
+  { label: CASE_CV_LABEL.ai, href: profile.cvs.ai },
+  { label: CASE_CV_LABEL.mobile, href: profile.cvs.mobile },
+]
+---
+<section class="case-cta">
+  <h2>{CASE_CTA_HEADING}</h2>
+  <p>{CASE_CTA_TEXT}</p>
+  <div class="case-cta-actions">
+    <a class="btn btn-primary" href={MAILTO_PREFIX + profile.email}>{CASE_CTA_EMAIL_LABEL}</a>
+    <a class="btn btn-secondary" href={profile.githubUrl}>{CASE_CTA_GITHUB_LABEL}</a>
+  </div>
+  <details class="case-cv">
+    <summary>{CASE_CV_MENU_LABEL}</summary>
+    <ul>
+      {cvs.map((c) => (
+        <li><a href={c.href}>{c.label}</a></li>
+      ))}
+    </ul>
+  </details>
+</section>

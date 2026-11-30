@@ -1,0 +1,14 @@
+---
+import type { CaseSection } from '@/domain/types'
+
+interface Props {
+  sections: CaseSection[]
+}
+const { sections } = Astro.props
+---
+{sections.map((s) => (
+  <section class="case-section">
+    <h2 class="section-h2">{s.heading}</h2>
+    {s.paragraphs.map((p) => <p>{p}</p>)}
+  </section>
+))}

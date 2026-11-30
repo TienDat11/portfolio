@@ -1,0 +1,21 @@
+---
+import type { CaseProof } from '@/domain/types'
+import { KEY_FIGURES_LABEL } from '@/constants/sections'
+
+interface Props {
+  proof: CaseProof[]
+}
+const { proof } = Astro.props
+---
+<section class="case-section">
+  <h2 class="section-h2">{KEY_FIGURES_LABEL}</h2>
+  <ul class="case-proof">
+    {proof.map((p) => (
+      <li class="metric-card">
+        <p class="metric-value">{p.value}</p>
+        <p class="metric-label">{p.label}</p>
+        <p class="metric-source">{p.source}</p>
+      </li>
+    ))}
+  </ul>
+</section>
