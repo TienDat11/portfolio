@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { PROJECT_IDS, WORK_BACK_LABEL } from './support'
+import { PROJECT_IDS, WORK_BACK_LABEL, settle } from './support'
 
 // One page per flow type (a FlowFigure case page) plus the two shortest case pages (no figure).
 // No console errors, no failed requests and axe in light and dark are already asserted for every
@@ -33,10 +33,10 @@ test.describe('case pages', () => {
       test('no horizontal overflow at ' + width + 'px on ' + slug, async ({ page }) => {
         await page.setViewportSize({ width, height: VIEWPORT_HEIGHT })
         await page.goto(route)
-        await page.waitForLoadState('networkidle')
+        await settle(page)
         // The flow figure hydrates when it scrolls into view; reach it so its final layout is measured.
         await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
-        await page.waitForLoadState('networkidle')
+        await settle(page)
         const widths = await page.evaluate(() => ({ doc: document.documentElement.scrollWidth, body: document.body.scrollWidth, inner: window.innerWidth }))
         expect(widths.doc, 'documentElement.scrollWidth vs innerWidth').toBeLessThanOrEqual(widths.inner)
         expect(widths.body, 'body.scrollWidth vs innerWidth').toBeLessThanOrEqual(widths.inner)

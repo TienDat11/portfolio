@@ -13,6 +13,17 @@ export const CONTENT_ROUTES = ['', ...PROJECT_IDS.map((id) => 'work/' + id + '/'
 export const WORK_BACK_LABEL = 'All work'
 export const NOT_FOUND_HEADING = 'Page not found'
 
+const SETTLE_TIMEOUT_MS = 10000
+
+// Waits for the page to go quiet after navigation. Playwright discourages 'networkidle' and, with 8 workers,
+// Firefox very occasionally never reports it (2 of 2130 runs, 0 of 30 in isolation). A quiet wait that does not
+// arrive within the bound is therefore not a failure by itself: the console and request listeners and the
+// assertions around the call decide the verdict.
+export async function settle(page: Page): Promise<void> {
+  await page.waitForLoadState('load')
+  await page.waitForLoadState('networkidle', { timeout: SETTLE_TIMEOUT_MS }).catch(() => undefined)
+}
+
 // Sets the stored theme before each navigation of this page.
 export async function setStoredTheme(page: Page, theme: Theme): Promise<void> {
   await page.addInitScript((t: string) => window.localStorage.setItem('theme', t), theme)

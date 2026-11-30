@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { CONTENT_ROUTES, NOT_FOUND_HEADING, PROJECT_IDS, THEMES, contrastRatio, setStoredTheme, type Theme } from './support'
+import { CONTENT_ROUTES, NOT_FOUND_HEADING, PROJECT_IDS, THEMES, contrastRatio, settle, setStoredTheme, type Theme } from './support'
 
 const CONTRAST_MIN = 4.5
 const CONTRAST_SELECTORS = ['.project-excerpt', '.chip', '.read-link']
@@ -32,7 +32,7 @@ test.describe('every content page', () => {
       for (const theme of THEMES) {
         await setStoredTheme(page, theme)
         await page.goto(route)
-        await page.waitForLoadState('networkidle')
+        await settle(page)
       }
       expect(problems).toEqual([])
     })
