@@ -400,6 +400,8 @@ a.row-title:hover { color: var(--accent); text-decoration: underline; }
 .pipeline[data-live] .pipeline-step { flex: 0 0 var(--pipeline-step-w); }
 .pipeline[data-live] .pipeline-steps::before { content: ""; position: absolute; top: 50%; left: -30%; width: 160%; height: 2px; background: linear-gradient(90deg, transparent, var(--border-ui), transparent); translate: 0 -50%; transform: translateZ(-90px); opacity: 0.5; }
 .pipeline[data-live] .pipeline-step[data-active] { transform: translateZ(52px); }
+/* The rotateY/translateZ camera makes late cards hang ~45px below their layout box; keep the Result line clear of them. */
+.pipeline[data-live] .pipeline-result { margin-top: 88px; }
 /* Wide screens: name on the left, phone on the right, so the title never covers the screen. */
 @media (min-width: 900px) {
   .device-scene { padding: 0 0 0 44%; }
