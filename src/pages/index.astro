@@ -1,22 +1,30 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
+import Intro from '@/components/Intro.astro'
 import Hero from '@/components/Hero.astro'
+import StoreApps from '@/components/StoreApps.astro'
+import PipelineAct from '@/components/PipelineAct.astro'
 import ImpactStrip from '@/components/ImpactStrip.astro'
 import ProjectCard from '@/components/ProjectCard.astro'
 import Experience from '@/components/Experience.astro'
 import Skills from '@/components/Skills.astro'
 import Contact from '@/components/Contact.astro'
 import { portfolioData } from '@/data/portfolio'
-import { selectMoreProjects, selectProjects } from '@/application/projects'
-import { TRACK_LABEL } from '@/constants/labels'
+import StoreLinks from '@/components/StoreLinks.astro'
+import type { ProjectLink } from '@/domain/types'
+import { selectFeaturedProjects, selectMoreProjects, selectOtherProjects, selectStoreLinks } from '@/application/projects'
+import { ROW_TECH_COUNT } from '@/constants/projects'
+import { GITHUB_LINK_LABEL, TRACK_LABEL } from '@/constants/labels'
 import { SECTION_ID } from '@/constants/sections'
 import { MAIN_ID, SITE_JSON_LD_TYPE, TITLE_SEPARATOR } from '@/constants/site'
 import { SCHEMA_ORG_CONTEXT } from '@/constants/external'
 import { workPath } from '@/utils/routes'
 
 const { profile } = portfolioData
-const projects = selectProjects(portfolioData)
+const featured = selectFeaturedProjects(portfolioData)
+const otherProjects = selectOtherProjects(portfolioData)
 const moreProjects = selectMoreProjects(portfolioData)
+const githubUrl = (links: ProjectLink[]) => links.find((l) => l.kind === 'github')?.url
 const base = import.meta.env.BASE_URL
 const siteUrl = new URL(base, Astro.site).href
 const jsonLd = {
@@ -33,30 +41,47 @@ const jsonLd = {
 ---
 <BaseLayout title={profile.name + TITLE_SEPARATOR + profile.title} description={profile.tagline} path="" jsonLd={jsonLd}>
   <main id={MAIN_ID}>
-    <Hero />
+    <Intro />
     <ImpactStrip />
+    <Hero />
+    <StoreApps />
+    <PipelineAct />
     <section id={SECTION_ID.projects} class="section" aria-labelledby="projects-h">
       <div class="wrap">
         <h2 id="projects-h" class="section-h2">Projects</h2>
-        <ul class="project-grid">
-          {projects.map((p) => (
+        <ul class="project-grid is-featured">
+          {featured.map((p) => (
             <li>
               <ProjectCard
                 title={p.title}
-                description={p.description}
+                description={p.outcome ?? p.description}
                 tags={p.tech}
                 media={TRACK_LABEL[p.track]}
                 href={base + workPath(p.id)}
-                srName={p.title}
+                stores={selectStoreLinks(p)}
+                github={githubUrl(p.links)}
               />
             </li>
           ))}
         </ul>
         <h3 class="more-h">More projects</h3>
-        <ul class="project-grid">
+        <ul class="project-rows">
+          {otherProjects.map((p) => (
+            <li class="project-row">
+              <a class="row-title" href={base + workPath(p.id)}>{p.title} <span aria-hidden="true">↗</span></a>
+              <span class="row-tech">{p.tech.slice(0, ROW_TECH_COUNT).join(' · ')}</span>
+              {githubUrl(p.links) && (
+                <ul class="store-links">
+                  <li><a class="store-link" href={githubUrl(p.links)} rel="noopener" target="_blank">{GITHUB_LINK_LABEL}<span class="sr-only">: {p.title}</span></a></li>
+                </ul>
+              )}
+              <StoreLinks links={selectStoreLinks(p)} appName={p.title} />
+            </li>
+          ))}
           {moreProjects.map((m) => (
-            <li>
-              <ProjectCard title={m.name} description={m.description} tags={m.tech} />
+            <li class="project-row">
+              <span class="row-title">{m.name}</span>
+              <span class="row-tech">{m.tech.slice(0, ROW_TECH_COUNT).join(' · ')}</span>
             </li>
           ))}
         </ul>

@@ -1,0 +1,81 @@
+---
+import { flowFor } from '@/data/flows'
+import { portfolioData } from '@/data/portfolio'
+import { HERO_PROJECT_ID } from '@/constants/projects'
+import { PIPELINE_HEADING, PIPELINE_RESULT_LABEL, PIPELINE_SCROLL_VH_PER_STEP } from '@/constants/pipeline'
+const flow = flowFor(HERO_PROJECT_ID)
+if (!flow) throw new Error('pipeline: no flow for ' + HERO_PROJECT_ID)
+const trackStyle = { '--pipeline-vh': flow.stages.length * PIPELINE_SCROLL_VH_PER_STEP }
+---
+<section class="pipeline" aria-labelledby="pipeline-h" style={trackStyle}>
+  <div class="pipeline-stage">
+    <div class="wrap">
+      <h2 id="pipeline-h" class="section-h2">{PIPELINE_HEADING}</h2>
+      <p class="pipeline-note">{flow.note}</p>
+      <ol class="pipeline-steps">
+        {flow.stages.map((stage) => (
+          <li class="pipeline-step">
+            <h3>{stage.label}</h3>
+            <p>{stage.detail}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="pipeline-result">{PIPELINE_RESULT_LABEL}: {portfolioData.profile.ragFaithfulness}.</p>
+    </div>
+  </div>
+</section>
+<script>
+  import { scrollProgress } from '@/utils/scrub'
+  import { PIPELINE_ACTIVE_ATTR, PIPELINE_CAM_VAR, PIPELINE_LIVE_ATTR, PIPELINE_PIN_QUERY, PIPELINE_SELECTOR, PIPELINE_STEP_SELECTOR } from '@/constants/pipeline'
+
+  const section = document.querySelector<HTMLElement>(PIPELINE_SELECTOR)
+  if (section) {
+    const steps = Array.from(section.querySelectorAll<HTMLElement>(PIPELINE_STEP_SELECTOR))
+    const query = window.matchMedia(PIPELINE_PIN_QUERY)
+    let visible = false
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const rect = section.getBoundingClientRect()
+      const progress = scrollProgress(rect.top, rect.height, window.innerHeight)
+      const active = Math.min(steps.length - 1, Math.floor(progress * steps.length))
+      steps.forEach((step, i) => step.toggleAttribute(PIPELINE_ACTIVE_ATTR, i === active))
+      steps[active]?.setAttribute(PIPELINE_ACTIVE_ATTR, 'true')
+      // Continuous camera position under the active step, so CSS can glide the rail between cards.
+      section.style.setProperty(PIPELINE_CAM_VAR, String(progress * (steps.length - 1)))
+    }
+    // At most one update per frame, however many scroll/resize events arrive.
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    // Scroll work only while the section intersects the viewport.
+    const onScroll = () => {
+      if (visible) schedule()
+    }
+    // Also schedules one update when the section leaves, so the end state is correct.
+    const observer = new IntersectionObserver((entries) => {
+      visible = entries.some((entry) => entry.isIntersecting)
+      schedule()
+    })
+    const apply = () => {
+      section.toggleAttribute(PIPELINE_LIVE_ATTR, query.matches)
+      if (query.matches) {
+        window.addEventListener('scroll', onScroll, { passive: true })
+        window.addEventListener('resize', onScroll, { passive: true })
+        observer.observe(section)
+        schedule()
+      } else {
+        window.removeEventListener('scroll', onScroll)
+        window.removeEventListener('resize', onScroll)
+        observer.disconnect()
+        cancelAnimationFrame(frame)
+        frame = 0
+        visible = false
+        section.style.removeProperty(PIPELINE_CAM_VAR)
+        steps.forEach((step) => step.removeAttribute(PIPELINE_ACTIVE_ATTR))
+      }
+    }
+    query.addEventListener('change', apply)
+    apply()
+  }
+</script>

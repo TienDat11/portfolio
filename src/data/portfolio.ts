@@ -1,14 +1,23 @@
-import type { PortfolioData } from '@/domain/types'
+import type { PortfolioData, ProjectLink } from '@/domain/types'
+
+const RAG_FAITHFULNESS = '0.96 faithfulness (RAGAS, LLM-judged) on 86 evaluation questions'
+
+const storeLinks = (playPackage: string, appStoreId: string): ProjectLink[] => [
+  { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=' + playPackage, kind: 'store-play' },
+  { label: 'App Store', url: 'https://apps.apple.com/vn/app/id' + appStoreId, kind: 'store-appstore' },
+]
 
 export const portfolioData: PortfolioData = {
   profile: {
     name: 'Ngô Đức Phan Tiến Đạt',
     title: 'Applied AI, Full-Stack & Mobile Engineer',
     tagline:
-      '2.5+ years building production Multi-Agent RAG systems, FastAPI & Next.js enterprise platforms, and 4 Flutter apps.',
+      '2.5+ years building production Multi-Agent RAG systems, FastAPI & Next.js enterprise platforms, and 5 Flutter apps.',
+    ragFaithfulness: RAG_FAITHFULNESS,
+    storeApps: '5 apps live on App Store + Google Play',
     location: 'Đà Nẵng, Vietnam',
     openTo: 'Open to HCMC, Hà Nội, Huế and Đà Nẵng',
-    bio: 'Full-stack, Applied AI, and Mobile Engineer with 2.5 years of practical experience since starting at Rikkeisoft at the beginning of my 2nd year of university (Sep 2023). I take features from React, Next.js, TypeScript, and Flutter frontends through Python FastAPI / Django REST backends to PostgreSQL, pgvector, Redis, Docker, and Linux VPS deployments — with four Flutter apps I worked on and production Multi-Agent RAG systems.',
+    bio: 'Full-stack, Applied AI, and Mobile Engineer with 2.5 years of practical experience since starting at Rikkeisoft at the beginning of my 2nd year of university (Sep 2023). I take features from React, Next.js, TypeScript, and Flutter frontends through Python FastAPI / Django REST backends to PostgreSQL, pgvector, Redis, Docker, and Linux VPS deployments — with five Flutter apps I worked on and production Multi-Agent RAG systems.',
     email: 'ngothiendat258@gmail.com',
     github: 'TienDat11',
     githubUrl: 'https://github.com/TienDat11',
@@ -36,9 +45,9 @@ export const portfolioData: PortfolioData = {
     },
     {
       id: '03',
-      label: '4 Flutter Mobile Apps',
-      headline: 'Four Flutter mobile apps with BLoC state management.',
-      body: 'Family Health, Connect Car Booking, GPLX 600 and FamHub: Flutter apps I worked on during my roles at HiveFive and Crosstechedu.',
+      label: '5 Flutter Mobile Apps',
+      headline: 'Five Flutter mobile apps with BLoC state management.',
+      body: 'Connect Car Booking, Family Health, HappyCo (Kho Mộc), FamHub and GPLX 600: Flutter apps I worked on during my roles at HiveFive and Crosstechedu.',
       stats: ['Flutter', 'BLoC', 'Socket.IO'],
     },
   ],
@@ -64,7 +73,7 @@ export const portfolioData: PortfolioData = {
         'React',
         'TypeScript',
         'Flutter Web',
-        'Django REST',
+        'Django REST Framework',
         'PostgreSQL',
         'Google Sheets API',
         'RBAC',
@@ -104,6 +113,7 @@ export const portfolioData: PortfolioData = {
       track: 'ai',
       description:
         'Admissions chatbot for HUSC on a self-built RAG framework, with retrieval over LanceDB and GraphRAG.',
+      outcome: `Admissions RAG for HUSC: ${RAG_FAITHFULNESS}.`,
       metric: 'Self-built RAG framework',
       tech: ['Python', 'FastAPI', 'Custom RAG framework', 'LanceDB', 'GraphRAG', 'Docker'],
       highlights: [
@@ -126,6 +136,7 @@ export const portfolioData: PortfolioData = {
       track: 'fullstack',
       description:
         'Apartment-management CRM at Crosstechedu on Flutter Web, FastAPI and PostgreSQL, a system I worked on.',
+      outcome: 'Apartment CRM on Flutter Web, FastAPI and PostgreSQL, a company system I worked on.',
       metric: 'Company system',
       tech: ['Flutter Web', 'FastAPI', 'PostgreSQL', 'Google Sheets API', 'RBAC', 'Docker'],
       highlights: [
@@ -180,6 +191,7 @@ export const portfolioData: PortfolioData = {
       track: 'mobile',
       description:
         'Flutter marketplace app that connects customers with home health and beauty technicians, worked on at HiveFive.',
+      outcome: 'Home-services marketplace app with booking, vouchers and QR bank payments.',
       metric: 'Flutter · BLoC',
       tech: ['Flutter', 'BLoC', 'sqflite', 'Firebase', 'Geolocator'],
       highlights: [
@@ -187,7 +199,7 @@ export const portfolioData: PortfolioData = {
         'Booking flow with combos, vouchers and multi-method payment',
         'QR code bank payments and nearby technicians listed by distance',
       ],
-      links: [],
+      links: storeLinks('com.hifiveplus.familyhealth', '6738020362'),
       preview: { kind: 'store', app: 'Family Health' },
     },
     {
@@ -196,6 +208,7 @@ export const portfolioData: PortfolioData = {
       track: 'mobile',
       description:
         'Flutter ride-hailing apps for drivers and passengers, with MapLibre GL routes and Socket.IO trip updates.',
+      outcome: 'Driver and passenger ride-hailing apps with live MapLibre routes and Socket.IO trip updates.',
       metric: 'Driver & passenger apps',
       tech: ['Flutter', 'BLoC', 'GetIt', 'Firebase', 'Socket.IO', 'MapLibre GL'],
       highlights: [
@@ -203,7 +216,7 @@ export const portfolioData: PortfolioData = {
         'Socket.IO trip updates between driver and passenger',
         'BLoC state management with GetIt',
       ],
-      links: [],
+      links: storeLinks('com.hifiveplus.carbooking', '6755243271'),
       preview: { kind: 'store', app: 'Connect Car Booking' },
     },
     {
@@ -219,7 +232,7 @@ export const portfolioData: PortfolioData = {
         'Localized in English, Japanese and Vietnamese',
         'AdMob monetization and integration tests',
       ],
-      links: [],
+      links: storeLinks('com.crosstechedu.gplx', '6751185396'),
       preview: { kind: 'store', app: 'GPLX 600' },
     },
     {
@@ -235,7 +248,7 @@ export const portfolioData: PortfolioData = {
         'Geofenced safe-zone alerts',
         'Push notifications',
       ],
-      links: [],
+      links: storeLinks('com.crosstechedu.kidscare', '6828317767'),
       preview: { kind: 'store', app: 'FamHub' },
     },
     {
@@ -343,7 +356,7 @@ export const portfolioData: PortfolioData = {
       metric: 'Flutter · Clean Architecture',
       tech: ['Flutter', 'Dart', 'Clean Architecture'],
       highlights: ['Clean Architecture layering', 'Testing and deployment sections in the repository README'],
-      links: [{ label: 'GitHub', url: 'https://github.com/TienDat11/HappyCo', kind: 'github' }],
+      links: [{ label: 'GitHub', url: 'https://github.com/TienDat11/HappyCo', kind: 'github' }, ...storeLinks('com.happyco', '6762468077')],
       preview: { kind: 'diagram', nodes: ['Flutter UI', 'Domain layer', 'Data layer', 'Repositories'] },
     },
     {
@@ -368,12 +381,13 @@ export const portfolioData: PortfolioData = {
       track: 'ai',
       description:
         'RAG chatbot that helps real-estate brokers look up legal documents, planning records and price policy.',
+      outcome: 'RAG chatbot for brokers over legal documents, planning records and price policy, with citations and a three-tier confidence level.',
       metric: 'Builds and typechecks',
       tech: ['Python', 'Next.js', 'RAG', 'Eval harness'],
       highlights: [
         'Ingest, API and eval directories in one repository',
         'Next.js frontend that builds and typechecks',
-        'Designed with citations, a 3-tier confidence level and an output guard',
+        'Designed with citations, a three-tier confidence level and an output guard',
       ],
       links: [{ label: 'GitHub', url: 'https://github.com/TienDat11/rag-real-estate', kind: 'github' }],
       preview: { kind: 'diagram', nodes: ['Next.js frontend', 'Python API', 'Ingest pipeline', 'Eval harness'] },
@@ -410,6 +424,23 @@ export const portfolioData: PortfolioData = {
       links: [{ label: 'GitHub', url: 'https://github.com/TienDat11/maestro', kind: 'github' }],
       preview: { kind: 'diagram', nodes: ['Opus commander', 'Sonnet subagents', 'Haiku subagents', 'Node CLI'] },
     },
+    {
+      id: 'thailand-fintech-app',
+      title: 'Fintech app for the Thailand market',
+      track: 'mobile',
+      description:
+        'Confidential Thailand fintech product (not public yet): UI layer for top-up and payment screens, with Riverpod state.',
+      outcome: 'Confidential Thailand fintech product, not public yet; worked on the top-up and payment UI with Riverpod.',
+      metric: 'Confidential, not public yet',
+      tech: ['Flutter', 'Dart', 'Riverpod', 'go_router', 'Freezed', 'Melos'],
+      highlights: [
+        'UI layer for top-up and payment screens, from the team designs',
+        'Riverpod state handling in the Flutter app',
+        'Code reviews and release-sensitive debugging in a shared mobile/web codebase',
+      ],
+      links: [],
+      preview: { kind: 'diagram', nodes: ['Flutter', 'Dart', 'Riverpod', 'go_router', 'Freezed', 'Melos'] },
+    },
   ],
   moreProjects: [
     {
@@ -436,7 +467,7 @@ export const portfolioData: PortfolioData = {
     {
       company: 'Crosstechedu',
       role: 'Full-Stack & Mobile Developer',
-      period: 'Jan 2026 – Present',
+      period: '2026',
       highlights: [
         'Worked on the apartment management CRM (Flutter Web, FastAPI, PostgreSQL) with Kanban pipeline, RBAC and automatic Google Sheets API sync',
         'Contributed to the real-estate AI consultation platform (Next.js 15, FastAPI RAG) with cited source retrieval',

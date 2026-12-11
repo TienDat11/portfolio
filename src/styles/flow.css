@@ -40,6 +40,7 @@
 .flow-stage {
   position: relative;
   margin: 0 auto;
+  perspective: 900px;
 }
 
 .flow-svg {
@@ -47,6 +48,32 @@
   width: 100%;
   height: auto;
   overflow: visible;
+  transform-origin: 50% 50%;
+  translate: var(--flow-px, 0) var(--flow-py, 0);
+}
+
+/* Tilt settles from steeper to --flow-tilt as the figure scrolls into view. Reduced motion stays flat. */
+@media (prefers-reduced-motion: no-preference) {
+  .flow-svg {
+    transform: rotateX(var(--flow-tilt, 0deg));
+  }
+
+  @supports (animation-timeline: view()) {
+    .flow-svg {
+      animation: flow-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+
+@keyframes flow-settle {
+  from {
+    transform: rotateX(calc(var(--flow-tilt, 0deg) * 1.8));
+  }
+  to {
+    transform: rotateX(var(--flow-tilt, 0deg));
+  }
 }
 
 .flow-fallback {
@@ -60,8 +87,17 @@
   transition: stroke 0.3s, fill 0.3s;
 }
 
+.flow-box-side {
+  fill: #0c1440;
+}
+
 .flow-node {
   cursor: pointer;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.35));
+}
+
+.flow-node[data-active='true'] .flow-box-side {
+  fill: #1a2880;
 }
 
 .flow-node:focus {
@@ -106,6 +142,7 @@
 .flow-edge[data-live='true'] {
   stroke: #00e5ff;
   stroke-width: 2.25;
+  filter: drop-shadow(0 0 3px rgba(0, 229, 255, 0.7));
 }
 
 .flow-arrow {
@@ -114,7 +151,7 @@
 
 .flow-packet {
   opacity: 0;
-  filter: drop-shadow(0 0 4px rgba(0, 229, 255, 0.8));
+  filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.9));
 }
 
 .flow-tip {

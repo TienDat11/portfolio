@@ -12,7 +12,7 @@ export const kintaiCase: CaseStudy = {
     {
       heading: 'Access control and audit',
       paragraphs: [
-        'Role-based access roles are seeded by a Flyway migration. The backend also has an audit package for audit logging.',
+        'Access roles are seeded by a Flyway migration. The backend also has an audit package for audit logging.',
       ],
     },
     {

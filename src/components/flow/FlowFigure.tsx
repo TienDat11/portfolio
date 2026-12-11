@@ -1,9 +1,9 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
-import type { KeyboardEvent } from 'react'
+import type { CSSProperties, KeyboardEvent } from 'react'
 import type { FlowFigureSpec } from '@/domain/types'
-import { bezierAt, buildRoutes, layoutStages, loopPhase, segmentD } from '@/utils/flowLayout'
+import { bezierAt, boxSidesD, buildRoutes, layoutStages, loopPhase, segmentD } from '@/utils/flowLayout'
 import { usePrefersReducedMotion } from '@/utils/motion'
-import { FLOW_BOX_RADIUS_PX, FLOW_CAPTION_LABEL, FLOW_HINT_TEXT, FLOW_LABEL_Y_RATIO, FLOW_NARROW_MAX_WIDTH_PX, FLOW_PACKET_FILL, FLOW_PACKET_RADIUS_PX, FLOW_STEP_LABEL_OFFSET, FLOW_STEP_PAD_LENGTH, FLOW_TIP_ABOVE_RATIO, FLOW_TIP_EDGE_PX, FLOW_TIP_GAP_PX, PERCENT } from '@/constants/flow'
+import { FLOW_BOX_RADIUS_PX, FLOW_CAPTION_LABEL, FLOW_DEPTH_PX, FLOW_PARALLAX_PX, FLOW_TILT_DEG, FLOW_TILT_NARROW_DEG, FLOW_HINT_TEXT, FLOW_LABEL_Y_RATIO, FLOW_NARROW_MAX_WIDTH_PX, FLOW_PACKET_FILL, FLOW_PACKET_RADIUS_PX, FLOW_STEP_LABEL_OFFSET, FLOW_STEP_PAD_LENGTH, FLOW_TIP_ABOVE_RATIO, FLOW_TIP_EDGE_PX, FLOW_TIP_GAP_PX, PERCENT } from '@/constants/flow'
 import { EASE_CUBIC_POWER, EASE_IN_OUT_HALF, EASE_IN_OUT_OFFSET, EASE_IN_OUT_SCALE } from '@/constants/motion'
 import { FLOW_NARROW_PX } from '@/constants/breakpoints'
 import { FLOW_DWELL_MS, FLOW_PACKET_OFFSET_MS, FLOW_STEP_MS, FLOW_VISIBILITY_THRESHOLD } from '@/constants/timing'
@@ -47,6 +47,44 @@ export default function FlowFigure({ spec }: { spec: FlowFigureSpec }) {
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
+
+  // Mouse-only pointer parallax: sets CSS vars read by .flow-svg's translate; rAF-throttled.
+  useEffect(() => {
+    const el = wrapRef.current
+    if (reduced || !el) return
+    let raf = 0
+    let nx = 0
+    let ny = 0
+    const apply = () => {
+      raf = 0
+      el.style.setProperty('--flow-px', (nx * FLOW_PARALLAX_PX).toFixed(2) + 'px')
+      el.style.setProperty('--flow-py', (ny * FLOW_PARALLAX_PX).toFixed(2) + 'px')
+    }
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(apply)
+    }
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return
+      const r = el.getBoundingClientRect()
+      nx = ((e.clientX - r.left) / r.width) * 2 - 1
+      ny = ((e.clientY - r.top) / r.height) * 2 - 1
+      schedule()
+    }
+    const onLeave = () => {
+      nx = 0
+      ny = 0
+      schedule()
+    }
+    el.addEventListener('pointermove', onMove)
+    el.addEventListener('pointerleave', onLeave)
+    return () => {
+      el.removeEventListener('pointermove', onMove)
+      el.removeEventListener('pointerleave', onLeave)
+      cancelAnimationFrame(raf)
+      el.style.removeProperty('--flow-px')
+      el.style.removeProperty('--flow-py')
+    }
+  }, [reduced])
 
   useEffect(() => {
     const el = wrapRef.current
@@ -161,6 +199,7 @@ export default function FlowFigure({ spec }: { spec: FlowFigureSpec }) {
       >
         <svg
           className="flow-svg"
+          style={{ '--flow-tilt': (narrow ? FLOW_TILT_NARROW_DEG : FLOW_TILT_DEG) + 'deg' } as CSSProperties}
           viewBox={'0 0 ' + layout.width + ' ' + layout.height}
           role="group"
           aria-label={spec.title}
@@ -216,6 +255,7 @@ export default function FlowFigure({ spec }: { spec: FlowFigureSpec }) {
                 }}
               >
                 <desc id={uid + '-desc-' + s.id}>{s.detail}</desc>
+                <path className="flow-box-side" d={boxSidesD(b, FLOW_DEPTH_PX)} />
                 <rect className="flow-box" x={b.x} y={b.y} width={b.w} height={b.h} rx={FLOW_BOX_RADIUS_PX} />
                 <text className="flow-step" x={b.x + FLOW_STEP_LABEL_OFFSET.x} y={b.y + FLOW_STEP_LABEL_OFFSET.y}>
                   {String(order[s.id]).padStart(FLOW_STEP_PAD_LENGTH, '0')}

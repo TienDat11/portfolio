@@ -1,0 +1,15 @@
+---
+import type { ProjectLink } from '@/domain/types'
+interface Props {
+  links: ProjectLink[]
+  appName: string
+}
+const { links, appName } = Astro.props
+---
+{links.length > 0 && (
+  <ul class="store-links">
+    {links.map((l) => (
+      <li><a class="store-link" href={l.url} rel="noopener" target="_blank">{l.label}<span class="sr-only">: {appName}</span></a></li>
+    ))}
+  </ul>
+)}

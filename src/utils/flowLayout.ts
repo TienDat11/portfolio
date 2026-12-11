@@ -119,6 +119,16 @@ export function bezierAt(p: Cubic, t: number): Pt {
   }
 }
 
+// Right and bottom faces of a box extruded by depth px (down-right), drawn behind the front face.
+export function boxSidesD(b: NodeBox, depth: number): string {
+  const r = b.x + b.w
+  const btm = b.y + b.h
+  return (
+    'M' + r + ' ' + b.y + ' L' + (r + depth) + ' ' + (b.y + depth) + ' L' + (r + depth) + ' ' + (btm + depth) + ' L' + r + ' ' + btm + ' Z ' +
+    'M' + b.x + ' ' + btm + ' L' + (b.x + depth) + ' ' + (btm + depth) + ' L' + (r + depth) + ' ' + (btm + depth) + ' L' + r + ' ' + btm + ' Z'
+  )
+}
+
 export function segmentD(p: Cubic): string {
   return 'M' + p[0].x + ' ' + p[0].y + ' C' + p[1].x + ' ' + p[1].y + ' ' + p[2].x + ' ' + p[2].y + ' ' + p[3].x + ' ' + p[3].y
 }

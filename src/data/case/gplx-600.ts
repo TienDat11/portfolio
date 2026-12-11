@@ -30,7 +30,7 @@ export const gplx600Case: CaseStudy = {
     {
       heading: 'Stack',
       paragraphs: [
-        'The app is Flutter 2.0.0+10 and uses intl for formatting. Question data is stored as JSON assets across 19 files.',
+        'The Flutter app is at version 2.0.0+10 and uses intl for formatting. Question data is stored as JSON assets across 19 files.',
       ],
     },
   ],

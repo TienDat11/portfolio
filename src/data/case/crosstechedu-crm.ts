@@ -6,7 +6,7 @@ export const crosstechedCase: CaseStudy = {
   stack: ['Flutter Web', 'FastAPI', 'PostgreSQL', 'Google Sheets API', 'RBAC', 'Docker'],
   meta: [
     { label: 'Employer', value: 'Crosstechedu' },
-    { label: 'Period', value: 'Jan 2026 to present' },
+    { label: 'Period', value: '2026' },
     { label: 'Code', value: 'Company repository, no public link' },
   ],
   sections: [

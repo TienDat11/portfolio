@@ -1,0 +1,36 @@
+---
+import { portfolioData } from '@/data/portfolio'
+import { SECTION_ID } from '@/constants/sections'
+import { AVATAR_PATH, AVATAR_SIZE_PX, INTRO_STATUS_LABEL } from '@/constants/intro'
+const { profile } = portfolioData
+const base = import.meta.env.BASE_URL
+---
+<section class="intro" aria-labelledby="hero-name">
+  <div class="wrap intro-inner">
+    <div class="intro-figure">
+      <img class="intro-photo" src={base + AVATAR_PATH} alt={profile.name} width={AVATAR_SIZE_PX} height={AVATAR_SIZE_PX} fetchpriority="high" decoding="async" />
+    </div>
+    <div class="intro-copy">
+      <p class="intro-status">{INTRO_STATUS_LABEL}</p>
+      <h1 id="hero-name" class="hero-name">{profile.name}</h1>
+      <p class="hero-title">{profile.title}</p>
+      <p class="hero-tagline">{profile.tagline}</p>
+      <ul class="hero-meta">
+        <li>{profile.location}</li>
+        <li>{profile.openTo}</li>
+      </ul>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={'#' + SECTION_ID.projects}>View work</a>
+        <a class="btn btn-secondary" href={'#' + SECTION_ID.contact}>Contact</a>
+        <details class="cv-menu">
+          <summary class="btn btn-secondary">Download CV</summary>
+          <ul class="cv-list">
+            <li><a href={profile.cvs.fullstack} download>Full-stack developer CV (PDF)</a></li>
+            <li><a href={profile.cvs.ai} download>AI engineer CV (PDF)</a></li>
+            <li><a href={profile.cvs.mobile} download>Mobile developer CV (PDF)</a></li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>

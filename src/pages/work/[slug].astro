@@ -10,7 +10,7 @@ import { selectProjects } from '@/application/projects'
 import { caseStudies } from '@/data/case'
 import { flowFor } from '@/data/flows'
 import { portfolioData } from '@/data/portfolio'
-import { TRACK_LABEL } from '@/constants/labels'
+import { SOURCE_NOT_PUBLIC_LABEL, TRACK_LABEL, VIEW_CODE_LABEL } from '@/constants/labels'
 import { CASE_BREADCRUMB_LABEL, CASE_HIGHLIGHTS_LABEL, CASE_PROOF_MIN_COUNT } from '@/constants/case'
 import { DOM_CLASS } from '@/constants/dom'
 import { MAIN_ID, ROUTE_HOME_PATH, SITE_SHORT_NAME } from '@/constants/site'
@@ -66,6 +66,12 @@ const chips = cs ? cs.stack : project.tech
           ))}
         </dl>
       )}
+      <ul class="work-actions">
+        {project.links.map((l) => (
+          <li><a class="btn btn-primary" href={l.url} rel="noopener" target="_blank">{l.kind === 'github' ? VIEW_CODE_LABEL : l.label}</a></li>
+        ))}
+      </ul>
+      {!project.links.some((l) => l.kind === 'github') && <p class="work-source-note">{SOURCE_NOT_PUBLIC_LABEL}</p>}
     </header>
     {flow && (
       <div class="dark-panel case-figure">

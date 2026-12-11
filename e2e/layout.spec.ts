@@ -119,20 +119,17 @@ test.describe('home copy', () => {
 })
 
 test.describe('phone hero', () => {
-  test('all hero buttons are fully inside the viewport and the panel does not scroll at 320x568', async ({ page }) => {
+  test('all intro buttons are fully inside the viewport and below the header at 320x568', async ({ page }) => {
     await page.setViewportSize(PHONE_HERO)
     await page.goto('')
     await settle(page)
     const boxes = await page.evaluate(() => {
       const rect = (s: string) => document.querySelector(s)!.getBoundingClientRect().toJSON() as DOMRect
-      const panel = document.querySelector<HTMLElement>('.hero-panel')!
       return {
-        buttons: ['.hero-actions .btn-primary', '.hero-actions .btn-secondary', '.cv-menu summary'].map(rect),
+        buttons: ['.intro .btn-primary', '.intro .btn-secondary', '.intro .cv-menu summary'].map(rect),
         header: rect('.site-header').bottom,
-        panelScrolls: panel.scrollHeight > panel.clientHeight,
       }
     })
-    expect(boxes.panelScrolls, 'hero panel has an inner scroller').toBe(false)
     for (const b of boxes.buttons) {
       expect(b.left).toBeGreaterThanOrEqual(0)
       expect(b.right).toBeLessThanOrEqual(PHONE_HERO.width)

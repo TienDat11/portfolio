@@ -10,6 +10,12 @@ export const FLOW_MIN_CURVE_PX = 24
 export const FLOW_SKIP_BOX_RATIO = 2
 export const FLOW_LOOP_OUT_PX = 30
 export const FLOW_PACKET_RADIUS_PX = 6
+// Node block extrusion depth (px, down-right) and the plane tilt in degrees (flat when narrow: tilting a tall stacked chart overlaps the caption).
+export const FLOW_DEPTH_PX = 8
+export const FLOW_TILT_DEG = 22
+export const FLOW_TILT_NARROW_DEG = 0
+// Pointer parallax travel of the plane, in px at the edge of the figure.
+export const FLOW_PARALLAX_PX = 6
 export const FLOW_BOX_RADIUS_PX = 10
 export const FLOW_STEP_LABEL_OFFSET = { x: 12, y: 16 } as const
 export const FLOW_STEP_PAD_LENGTH = 2

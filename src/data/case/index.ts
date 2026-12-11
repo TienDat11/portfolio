@@ -18,6 +18,7 @@ import { connectCarBookingCase } from '@/data/case/connect-car-booking'
 import { famhubCase } from '@/data/case/famhub'
 import { gplx600Case } from '@/data/case/gplx-600'
 import { mailInfrastructureCase } from '@/data/case/mail-infrastructure'
+import { thailandFintechCase } from '@/data/case/thailand-fintech-app'
 
 // One case study per project in portfolio.ts. Each renders the long layout.
 export const caseStudies: CaseStudy[] = [
@@ -40,4 +41,5 @@ export const caseStudies: CaseStudy[] = [
   famhubCase,
   gplx600Case,
   mailInfrastructureCase,
+  thailandFintechCase,
 ]

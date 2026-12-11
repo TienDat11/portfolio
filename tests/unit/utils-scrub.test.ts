@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { HERO_FRAME_COUNT, HERO_INITIAL_FRAME_CAP, HERO_LOAD_STRIDES } from '@/constants/hero'
 import { backingStoreSize, buildLoadPasses, coverRect, frameFileName, frameIndexForProgress, nearestLoadedIndex, scrollProgress } from '@/utils/scrub'
+
+// The frame schedule the loading helpers were built for (old desk-sequence hero, kept in
+// scripts/gen-desk-sequence.mjs). Lives here now that the hero is a CSS-3D device scene.
+const FRAME_COUNTS = [192, 96]
+const LOAD_STRIDES = [8, 4, 2, 1]
+const INITIAL_FRAME_CAP = 26
 
 describe('scrollProgress', () => {
   it('is 0 before the track, fractional inside and 1 after', () => {
@@ -40,14 +45,14 @@ describe('frameFileName', () => {
 
 describe('buildLoadPasses', () => {
   it('covers every frame exactly once, in the stride order', () => {
-    for (const count of Object.values(HERO_FRAME_COUNT)) {
-      const passes = buildLoadPasses(count, HERO_LOAD_STRIDES)
+    for (const count of FRAME_COUNTS) {
+      const passes = buildLoadPasses(count, LOAD_STRIDES)
       const all = passes.flat()
       expect(all).toHaveLength(count)
       expect(new Set(all).size).toBe(count)
       expect(passes[0]?.[0]).toBe(0)
       expect(passes[0]).toContain(count - 1)
-      expect(passes[0]?.length).toBeLessThanOrEqual(HERO_INITIAL_FRAME_CAP)
+      expect(passes[0]?.length).toBeLessThanOrEqual(INITIAL_FRAME_CAP)
     }
   })
   it('does not duplicate the last frame when it already falls on the stride', () => {

@@ -217,3 +217,10 @@ describe('build output: provenance and 404 head', () => {
     for (const p of pages) p.$('script[type="application/ld+json"]').each((_i, el) => expect(p.$(el).html()).not.toContain('<'))
   })
 })
+
+describe('case page source links', () => {
+  it('links the omp-harness GitHub repository from its case page', () => {
+    const html = readFileSync(path.join(DIST, 'work', 'omp-harness', 'index.html'), 'utf8')
+    expect(html).toContain('https://github.com/TienDat11/omp-harness-plugin')
+  })
+})

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import * as flowsModule from '@/data/flows'
 import { portfolioData } from '@/data/portfolio'
 import { caseStudies } from '@/data/case'
-import { PROJECT_DESCRIPTION_MAX, PROJECT_DESCRIPTION_MIN } from '@/constants/projects'
+import { PROJECT_DESCRIPTION_MAX, PROJECT_DESCRIPTION_MIN, STORE_APPS } from '@/constants/projects'
 import { selectImpact } from '@/application/impact'
 import type { FlowSpec, PortfolioData, Project } from '@/domain/types'
 
@@ -23,8 +23,8 @@ const AUDIT_VOICE = /does not claim|not yet (?:verified|confirmed|reviewed|linke
 const textOf = (value: unknown): string => JSON.stringify(value)
 
 describe('project data', () => {
-  it('has 19 projects with unique ids', () => {
-    expect(projects).toHaveLength(19)
+  it('has 20 projects with unique ids', () => {
+    expect(projects).toHaveLength(20)
     expect(new Set(projects.map((p) => p.id)).size).toBe(projects.length)
   })
   it('uses slug-shaped ids', () => {
@@ -121,3 +121,23 @@ describe('wording rules', () => {
 })
 
 export const _typecheck: PortfolioData = portfolioData
+
+describe('employment dates', () => {
+  it('does not show Crosstechedu as a current job', () => {
+    expect(portfolioData.experience.find((j) => j.company === 'Crosstechedu')?.period).toBe('2026')
+  })
+})
+
+describe('Flutter app count', () => {
+  it('says five in the tagline, the bio and showcase act 03, as the store strip does', () => {
+    expect(profile.tagline).toContain('5 Flutter apps')
+    expect(profile.bio).toContain('five Flutter apps')
+    const act = portfolioData.showcase.find((s) => s.id === '03')
+    expect(act?.label).toBe('5 Flutter Mobile Apps')
+    expect(act?.headline).toContain('Five Flutter')
+    for (const name of ['Connect Car Booking', 'Family Health', 'HappyCo (Kho Mộc)', 'FamHub', 'GPLX 600']) expect(act?.body).toContain(name)
+  })
+  it('shows the HappyCo store card as HappyCo (Kho Mộc)', () => {
+    expect(STORE_APPS.map((a) => a.name)).toContain('HappyCo (Kho Mộc)')
+  })
+})

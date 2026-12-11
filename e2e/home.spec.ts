@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { FEATURED_PROJECT_IDS } from '@/constants/projects'
 import { PROJECT_IDS, THEMES, VIEWPORT_WIDTHS, WORK_BACK_LABEL, luminance, setStoredTheme } from './support'
 
 const MIN_FOCUS_STOPS = 8
@@ -21,6 +22,45 @@ test.describe('home journey', () => {
     await page.getByRole('link', { name: WORK_BACK_LABEL, exact: true }).click()
     await expect(page).toHaveURL(/\/portfolio\/(#projects)?$/)
   })
+})
+
+test('a deep link shows final figures and visible cards', async ({ page }) => {
+  await page.goto('#projects')
+  await page.locator('.metric-value').first().scrollIntoViewIfNeeded()
+  await expect(page.locator('.metric-value').first()).toHaveText('2.5+ years')
+  for (const card of await page.locator('.project-card').all()) {
+    await card.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    await expect(card).toHaveCSS('opacity', '1')
+  }
+})
+
+test('the three impact cards sit in one row inside the first screen at 390x844', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('')
+  const cards = page.locator('.metric-card')
+  await expect(cards).toHaveCount(3)
+  const boxes = await cards.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON()))
+  expect(new Set(boxes.map((b) => Math.round(b.top))).size).toBe(1)
+  for (const box of boxes) {
+    expect(box.top).toBeGreaterThanOrEqual(0)
+    expect(box.bottom).toBeLessThanOrEqual(844)
+  }
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+  expect(overflow).toBeLessThanOrEqual(0)
+})
+
+test('the impact cards do not overflow horizontally at 320px wide', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.goto('')
+  const cards = page.locator('.metric-card')
+  await expect(cards).toHaveCount(3)
+  const boxes = await cards.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON()))
+  expect(new Set(boxes.map((b) => Math.round(b.top))).size).toBe(1)
+  for (const box of boxes) {
+    expect(box.right).toBeLessThanOrEqual(320)
+  }
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+  expect(overflow).toBeLessThanOrEqual(0)
 })
 
 test.describe('keyboard', () => {
@@ -131,9 +171,8 @@ test.describe('no JavaScript', () => {
   test('home is readable and every card links to its case page', async ({ page }) => {
     await page.goto('')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-    const grid = page.locator('.project-grid').first()
-    await expect(grid.locator('.project-card')).toHaveCount(PROJECT_IDS.length)
-    await expect(grid.locator('a.read-link')).toHaveCount(PROJECT_IDS.length)
+    await expect(page.locator('.project-grid.is-featured .project-card')).toHaveCount(FEATURED_PROJECT_IDS.length)
+    for (const id of PROJECT_IDS) await expect(page.locator('#projects a[href$="work/' + id + '/"]')).toBeVisible()
   })
   test('a case page is readable without JavaScript', async ({ page }) => {
     await page.goto('work/' + PROJECT_IDS[0] + '/')
@@ -170,4 +209,28 @@ test.describe('layout', () => {
       })
     }
   }
+})
+
+test.describe('scroll animations', () => {
+  test.skip(({ browserName }) => browserName !== 'chromium', 'view timelines are asserted in Chromium only')
+
+  test('progress bar and reveals run, and a card fades in as it enters', async ({ page }) => {
+    await page.goto('#projects')
+    const card = page.locator('.project-card').first()
+    const opacityOf = (el: Element) => Number(getComputedStyle(el).opacity)
+    await expect(card).toHaveCSS('animation-name', 'reveal')
+    expect(await page.evaluate(() => getComputedStyle(document.body, '::before').animationName)).toBe('progress')
+
+    // Just entering: the card's top edge sits 20% of its height above the bottom of the viewport.
+    await card.evaluate((el) => {
+      const r = el.getBoundingClientRect()
+      window.scrollTo({ top: window.scrollY + r.top - (window.innerHeight - 0.2 * r.height), behavior: 'instant' })
+    })
+    await expect.poll(() => card.evaluate(opacityOf)).toBeGreaterThan(0)
+    expect(await card.evaluate(opacityOf)).toBeLessThan(1)
+
+    // Centred: fully visible.
+    await card.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    await expect.poll(() => card.evaluate(opacityOf)).toBe(1)
+  })
 })

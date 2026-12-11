@@ -16,3 +16,27 @@ const impact = selectImpact(portfolioData)
     </ul>
   </div>
 </section>
+<script>
+  import { countUpText } from '@/utils/countUp'
+  import { COUNT_UP_MS } from '@/constants/motion'
+
+  // Server HTML holds the final text; the figures count up once when first seen.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        observer.unobserve(entry.target)
+        const el = entry.target as HTMLElement
+        const final = el.textContent ?? ''
+        const start = performance.now()
+        const tick = (now: number) => {
+          const t = Math.min(1, Math.max(0, (now - start) / COUNT_UP_MS))
+          el.textContent = t < 1 ? countUpText(final, t) : final
+          if (t < 1) requestAnimationFrame(tick)
+        }
+        requestAnimationFrame(tick)
+      }
+    })
+    document.querySelectorAll('.metric-value').forEach((el) => observer.observe(el))
+  }
+</script>

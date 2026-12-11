@@ -1,0 +1,29 @@
+---
+import { portfolioData } from '@/data/portfolio'
+import StoreLinks from '@/components/StoreLinks.astro'
+import { selectProjects, selectStoreLinks } from '@/application/projects'
+import { STORE_APP_ALT_SUFFIX, STORE_APPS_HEADING } from '@/constants/labels'
+import { STORE_APP_IMAGE_DIR, STORE_APP_WIDTH_PX, STORE_APPS } from '@/constants/projects'
+
+const base = import.meta.env.BASE_URL
+const projects = selectProjects(portfolioData)
+const apps = STORE_APPS.map((app) => {
+  const project = projects.find((p) => p.id === app.projectId)
+  if (!project) throw new Error('store apps: unknown project id ' + app.projectId)
+  return { ...app, links: selectStoreLinks(project) }
+})
+---
+<section class="section store-apps" aria-labelledby="store-apps-h">
+  <div class="wrap">
+    <h2 id="store-apps-h" class="section-h2">{STORE_APPS_HEADING}</h2>
+    <ul class="store-app-list">
+      {apps.map((app) => (
+        <li class="store-app">
+          <img class="store-app-shot" src={base + STORE_APP_IMAGE_DIR + app.file} alt={app.name + STORE_APP_ALT_SUFFIX} width={STORE_APP_WIDTH_PX} height={app.heightPx} loading="lazy" decoding="async" />
+          <h3 class="store-app-name">{app.name}</h3>
+          <StoreLinks links={app.links} appName={app.name} />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

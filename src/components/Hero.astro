@@ -1,39 +1,111 @@
 ---
+import { DEVICE_SCENE_CLASS, HERO_SCREENS, HERO_SCROLL_VH, HERO_SECTION_LABEL, HERO_SR_DESCRIPTION } from '@/constants/hero'
+import { STORE_APP_IMAGE_DIR, STORE_APPS } from '@/constants/projects'
+import { selectStoreLinks } from '@/application/projects'
 import { portfolioData } from '@/data/portfolio'
-import ScrollStage from '@/components/hero/ScrollStage'
-import { SECTION_ID } from '@/constants/sections'
-import { HERO_POSTER_HEIGHT_PX, HERO_POSTER_PATH, HERO_POSTER_WIDTH_PX, HERO_SCROLL_VH, HERO_SR_DESCRIPTION } from '@/constants/hero'
-const { profile } = portfolioData
+
 const base = import.meta.env.BASE_URL
 const trackStyle = { '--hero-scroll-desktop': HERO_SCROLL_VH.desktop, '--hero-scroll-mobile': HERO_SCROLL_VH.mobile }
+const shotSrc = (file: string) => base + STORE_APP_IMAGE_DIR + file
+
+// Each screen with its display name (from STORE_APPS) and store platforms (from the project's store links).
+const screens = HERO_SCREENS.map((screen) => {
+  const app = STORE_APPS.find((a) => a.projectId === screen.projectId)!
+  const project = portfolioData.projects.find((p) => p.id === screen.projectId)!
+  return { ...screen, name: app.name, platforms: selectStoreLinks(project).map((l) => l.label).join(' · ') }
+})
 ---
-<section class="hero" aria-labelledby="hero-name" style={trackStyle}>
+
+<section class="hero" aria-label={HERO_SECTION_LABEL} style={trackStyle}>
   <div class="hero-stage">
-    <img class="hero-poster" src={base + HERO_POSTER_PATH} alt="" width={HERO_POSTER_WIDTH_PX} height={HERO_POSTER_HEIGHT_PX} fetchpriority="high" decoding="async" />
-    <ScrollStage client:only="react" />
-    <p class="sr-only">{HERO_SR_DESCRIPTION}</p>
-    <div class="wrap hero-copy">
-    <div class="hero-panel">
-      <h1 id="hero-name" class="hero-name">{profile.name}</h1>
-      <p class="hero-title">{profile.title}</p>
-      <p class="hero-tagline">{profile.tagline}</p>
-      <ul class="hero-meta">
-        <li>{profile.location}</li>
-        <li>{profile.openTo}</li>
-      </ul>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href={'#' + SECTION_ID.projects}>View work</a>
-        <a class="btn btn-secondary" href={'#' + SECTION_ID.contact}>Contact</a>
-        <details class="cv-menu">
-          <summary class="btn btn-secondary">Download CV</summary>
-          <ul class="cv-list">
-            <li><a href={profile.cvs.fullstack} download>Full-stack developer CV (PDF)</a></li>
-            <li><a href={profile.cvs.ai} download>AI engineer CV (PDF)</a></li>
-            <li><a href={profile.cvs.mobile} download>Mobile developer CV (PDF)</a></li>
-          </ul>
-        </details>
+    <div class={DEVICE_SCENE_CLASS} data-screen="0" aria-hidden="true">
+      <div class="hero-display">
+        {screens.map((s, i) => (
+          <div class="hero-display-slide" data-slide={i}>
+            <p class="hero-display-name" data-hero-title>{s.name}</p>
+            <p class="hero-display-platforms" data-hero-platforms>{s.platforms}</p>
+          </div>
+        ))}
       </div>
+      <div class="device-glow"></div>
+      <div class="device">
+        <div class="device-body">
+          <div class="device-screen">
+            {screens.map((s, i) => (
+              <img class="device-shot" data-shot={i} src={shotSrc(s.file)} alt="" width={s.width} height={s.height} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+            ))}
+            <div class="device-glare"></div>
+            <div class="device-notch"></div>
+          </div>
+        </div>
+        <span class="device-button device-button-power"></span>
+        <span class="device-button device-button-vol"></span>
+      </div>
+      <div class="device-shadow"></div>
     </div>
-    </div>
+    <p class="sr-only">{HERO_SR_DESCRIPTION}</p>
   </div>
 </section>
+
+<script>
+  import { scrollProgress } from '@/utils/scrub'
+  import { DEVICE_MOTION_QUERY, DEVICE_PROGRESS_VAR, DEVICE_SCENE_CLASS, DEVICE_SCREEN_ATTR, DEVICE_SHOT_COUNT, HERO_TRACK_SELECTOR } from '@/constants/hero'
+
+  const track = document.querySelector<HTMLElement>(HERO_TRACK_SELECTOR)
+  const scene = track?.querySelector<HTMLElement>('.' + DEVICE_SCENE_CLASS)
+  const motion = window.matchMedia(DEVICE_MOTION_QUERY)
+  let shot = -1
+  let visible = false
+  let frame = 0
+
+  const update = () => {
+    frame = 0
+    if (!track || !scene) return
+    const rect = track.getBoundingClientRect()
+    const progress = scrollProgress(rect.top, rect.height, window.innerHeight)
+    scene.style.setProperty(DEVICE_PROGRESS_VAR, String(progress))
+    const next = Math.min(DEVICE_SHOT_COUNT - 1, Math.floor(progress * DEVICE_SHOT_COUNT))
+    if (next !== shot) {
+      shot = next
+      scene.setAttribute(DEVICE_SCREEN_ATTR, String(next))
+    }
+  }
+
+  // At most one update per frame, however many scroll/resize events arrive.
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(update)
+  }
+  // Scroll work only while the track intersects the viewport.
+  const onScroll = () => {
+    if (visible) schedule()
+  }
+  // Also schedules one update when the track leaves, so the end state is correct.
+  const observer = new IntersectionObserver((entries) => {
+    visible = entries.some((entry) => entry.isIntersecting)
+    schedule()
+  })
+
+  // Same attach/detach pattern as the pipeline act: listeners exist only while motion is allowed.
+  const apply = () => {
+    if (!track || !scene) return
+    if (motion.matches) {
+      window.addEventListener('scroll', onScroll, { passive: true })
+      window.addEventListener('resize', onScroll, { passive: true })
+      observer.observe(track)
+      schedule()
+    } else {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+      frame = 0
+      visible = false
+      scene.removeAttribute(DEVICE_SCREEN_ATTR)
+      scene.style.removeProperty(DEVICE_PROGRESS_VAR)
+      shot = -1
+    }
+  }
+
+  motion.addEventListener('change', apply)
+  apply()
+</script>

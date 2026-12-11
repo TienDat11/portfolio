@@ -103,13 +103,25 @@ test.describe('navigation and errors', () => {
 })
 
 test.describe('screenshot baselines', () => {
+  // Full-page captures of the 3D hero and pipeline are slow; run them one at a time so parallel workers do not
+  // starve the capture past expect's 5s timeout.
+  test.describe.configure({ mode: 'serial' })
   for (const width of BASELINE_WIDTHS) {
     for (const theme of THEMES as Theme[]) {
       test('home ' + width + 'px ' + theme, async ({ page }, testInfo) => {
         test.skip(testInfo.project.name !== 'chromium', 'baselines are recorded in chromium only')
         await setStoredTheme(page, theme)
         await page.setViewportSize({ width, height: 900 })
+        await page.emulateMedia({ reducedMotion: 'reduce' })
         await page.goto('')
+        // Full-page capture resizes the viewport, which triggers lazy images at different moments. Load them all
+        // up front and wait for each to decode so every capture sees the same pixels.
+        await page.evaluate(async () => {
+          document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((img) => (img.loading = 'eager'))
+          // decoding="async" images can still paint blank in a full-page capture; paint them synchronously.
+          ;Array.from(document.images).forEach((img) => (img.decoding = 'sync'))
+          await Promise.all(Array.from(document.images).map((img) => img.decode().catch(() => undefined)))
+        })
         await expect(page).toHaveScreenshot('home-' + width + '-' + theme + '.png', { fullPage: true, animations: 'disabled' })
       })
     }

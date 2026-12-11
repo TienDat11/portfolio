@@ -24,7 +24,7 @@ export const realestateLegalRagCase: CaseStudy = {
     {
       heading: 'Storage',
       paragraphs: [
-        'The Postgres schema and docker-compose file include pgvector.',
+        'The PostgreSQL schema and docker-compose file include pgvector.',
       ],
     },
     {
@@ -36,7 +36,7 @@ export const realestateLegalRagCase: CaseStudy = {
     {
       heading: 'Stack',
       paragraphs: [
-        'The Python API sits beside a Next.js workspace and a Postgres schema. The README records a successful build and typecheck.',
+        'The Python API sits beside a Next.js workspace and a PostgreSQL schema. The README records a successful build and typecheck.',
       ],
     },
   ],

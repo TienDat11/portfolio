@@ -12,6 +12,8 @@ export interface Profile {
   openTo: string
   bio: string
   email: string
+  ragFaithfulness: string
+  storeApps: string
   github: string
   githubUrl: string
   cvs: CvLinks
@@ -41,6 +43,7 @@ export interface Project {
   track: ProjectTrack
   description: string
   metric: string
+  outcome?: string
   tech: string[]
   highlights: string[]
   links: ProjectLink[]

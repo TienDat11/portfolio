@@ -2,14 +2,26 @@ import { describe, expect, it } from 'vitest'
 import { FLOW_LOOP_OUT_PX, FLOW_METRICS, FLOW_MIN_CURVE_PX } from '@/constants/flow'
 import { BEZIER_CUBIC_COEFF } from '@/constants/motion'
 import type { FlowStage } from '@/domain/types'
-import { bezierAt, buildRoutes, layoutStages, segmentD, segmentPoints, type NodeBox, loopPhase } from '@/utils/flowLayout'
+import { bezierAt, boxSidesD, buildRoutes, layoutStages, segmentD, segmentPoints, type NodeBox, loopPhase } from '@/utils/flowLayout'
 
 const stage = (id: string, col: number, row: number): FlowStage => ({ id, label: id, detail: id + ' detail', col, row })
 const H = FLOW_METRICS.horizontal
 const V = FLOW_METRICS.vertical
 const box = (id: string, x: number, y: number, w = 100, h = 50): NodeBox => ({ id, x, y, w, h })
 
+describe('boxSidesD', () => {
+  it('draws the right and bottom extrusion faces offset by depth', () => {
+    expect(boxSidesD(box('a', 0, 0, 100, 50), 8)).toBe('M100 0 L108 8 L108 58 L100 50 Z M0 50 L8 58 L108 58 L100 50 Z')
+  })
+})
+
 describe('layoutStages', () => {
+  it('places a third grid row below the second and grows the height to fit', () => {
+    const out = layoutStages([stage('a', 0, 0), stage('b', 0, 1), stage('c', 1, 2)], 'horizontal')
+    expect(out.boxes.c.y).toBe(H.pad + 2 * (H.h + H.gapY))
+    expect(out.height).toBe(H.pad * 2 + 3 * H.h + 2 * H.gapY)
+  })
+
   it('places grid cells left to right and top to bottom in horizontal mode', () => {
     const flow = layoutStages([stage('a', 0, 0), stage('b', 1, 0), stage('c', 1, 1)], 'horizontal')
     expect(flow.boxes.a.x).toBe(H.pad)

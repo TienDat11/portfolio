@@ -1,40 +1,33 @@
-// Scroll-scrub hero: asset paths (relative to the site base), frame counts, caps and schedule numbers.
+// Hero: a pinned CSS-3D device stage. An inline script maps scroll progress to one custom
+// property (--hero-t) on the scene and to a data-screen index that cross-fades the real store
+// screenshots on the device screen. The device is DOM plus transforms: no canvas, no frame
+// sequence, no library. No-JS and reduced motion render the settled static pose with shot 0.
+
 export type HeroVariant = 'desktop' | 'mobile'
 
-export const HERO_POSTER_PATH = 'hero-poster.webp'
-export const HERO_POSTER_WIDTH_PX = 1920
-export const HERO_POSTER_HEIGHT_PX = 1080
-export const HERO_POSTER_MAX_BYTES = 153600
-
-export const HERO_SEQ_DIR: Record<HeroVariant, string> = { desktop: 'seq/desktop/', mobile: 'seq/mobile/' }
-export const HERO_FRAME_COUNT: Record<HeroVariant, number> = { desktop: 192, mobile: 96 }
-export const HERO_SEQ_MAX_BYTES: Record<HeroVariant, number> = { desktop: 8388608, mobile: 3145728 }
-export const HERO_FRAME_PREFIX = 'f'
-export const HERO_FRAME_DIGITS = 4
-export const HERO_FRAME_EXT = '.webp'
-export const HERO_SEQ_URL_FRAGMENT = '/seq/'
-
-// Viewports at or below this width use the 96-frame mobile set (one below the tablet breakpoint).
-export const HERO_MOBILE_QUERY = '(max-width: 767px)'
-
 // Scroll length of the tall section, in viewport heights. CSS reads these as custom properties.
-export const HERO_SCROLL_VH: Record<HeroVariant, number> = { desktop: 350, mobile: 300 }
+export const HERO_SCROLL_VH: Record<HeroVariant, number> = { desktop: 260, mobile: 220 }
 
-// Progressive loading: every 8th frame, then 4th, 2nd, then the rest. The first pass is the initial load.
-const HERO_STRIDE_COARSE = 8
-const HERO_STRIDE_MEDIUM = 4
-export const HERO_LOAD_STRIDES = [HERO_STRIDE_COARSE, HERO_STRIDE_MEDIUM, 2, 1]
-export const HERO_LOAD_CONCURRENCY = 4
-// Frames requested before the first scroll: the first pass plus the final frame. Desktop 25, mobile 13.
-export const HERO_INITIAL_FRAME_CAP = 26
-
-// Backing store is the viewport size times min(devicePixelRatio, this).
-export const HERO_MAX_DPR = 2
-
-// Data attributes the island writes on the canvas. The e2e suite reads them.
-export const HERO_CANVAS_READY_ATTR = 'data-ready'
-export const HERO_CANVAS_FRAME_ATTR = 'data-frame'
+// Selectors, attributes and variable names the inline script reads or writes. The e2e suite reads them too.
 export const HERO_TRACK_SELECTOR = '.hero'
+export const DEVICE_SCENE_CLASS = 'device-scene'
+export const DEVICE_SCREEN_ATTR = 'data-screen'
+export const DEVICE_PROGRESS_VAR = '--hero-t'
+export const DEVICE_MOTION_QUERY = '(prefers-reduced-motion: no-preference)'
+
+// Screens on the device, in cross-fade order. projectId is a STORE_APPS entry (its name and store links
+// feed the display title). file is in public/apps; width and height are the file's pixel size.
+// Phone-in-phone store images are cropped to the inner screen; family-health is left out (tilted phones).
+export const HERO_SCREENS = [
+  { projectId: 'connect-car-booking', file: 'hero-connect-car.webp', width: 336, height: 726 },
+  { projectId: 'happyco', file: 'hero-happyco.webp', width: 344, height: 764 },
+  { projectId: 'gplx-600', file: 'hero-gplx.webp', width: 360, height: 760 },
+  { projectId: 'famhub', file: 'famhub.webp', width: 480, height: 1044 },
+] as const
+
+// Number of screen cross-fade rules in global.css; keep in sync with HERO_SCREENS.
+export const DEVICE_SHOT_COUNT = 4
 
 export const HERO_SR_DESCRIPTION =
-  'Decorative animation of three-dimensional app icons that turn as you scroll. All hero content is in the text below.'
+  'A three-dimensional phone rotates as you scroll while real app screenshots cross-fade on its screen. All page content is in text above and below it.'
+export const HERO_SECTION_LABEL = 'Apps in 3D'

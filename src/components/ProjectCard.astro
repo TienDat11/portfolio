@@ -1,30 +1,37 @@
 ---
-// One card for every project. Equal height per row comes from the parent grid (items stretch) and
-// the card's flex column; the footer is pinned with margin-top: auto. Compact cards (no track label, no href)
-// are used for the moreProjects entries.
+// Featured project card. Equal height per row comes from the parent grid (items stretch) and
+// the card's flex column; the footer is pinned with margin-top: auto.
 import { READ_LINK_LABEL } from '@/constants/site'
 import { TECHNOLOGIES_LABEL } from '@/constants/sections'
+import { GITHUB_LINK_LABEL } from '@/constants/labels'
+import StoreLinks from '@/components/StoreLinks.astro'
+import type { ProjectLink } from '@/domain/types'
 
 interface Props {
   title: string
   description: string
   tags: string[]
-  media?: string
-  href?: string
-  srName?: string
+  media: string
+  href: string
+  stores: ProjectLink[]
+  github?: string
 }
-const { title, description, tags, media, href, srName } = Astro.props
+const { title, description, tags, media, href, stores, github } = Astro.props
 ---
-<article class:list={['project-card', href && 'is-linked', !media && 'is-compact']}>
-  {media && <p class="project-track">{media}</p>}
+<article class="project-card is-linked reveal">
+  <p class="project-track">{media}</p>
   <h3 class="project-title">{title}</h3>
   <p class="project-excerpt">{description}</p>
   <div class="project-foot">
     <ul class="chips" aria-label={TECHNOLOGIES_LABEL}>
       {tags.map((t) => <li class="chip">{t}</li>)}
     </ul>
-    {href && (
-      <a class="read-link" href={href}>{READ_LINK_LABEL}<span class="sr-only">: {srName ?? title}</span></a>
+    {github && (
+      <ul class="store-links">
+        <li><a class="store-link" href={github} rel="noopener" target="_blank">{GITHUB_LINK_LABEL}<span class="sr-only">: {title}</span></a></li>
+      </ul>
     )}
+    <StoreLinks links={stores} appName={title} />
+    <a class="read-link" href={href}>{READ_LINK_LABEL}<span class="sr-only">: {title}</span></a>
   </div>
 </article>
