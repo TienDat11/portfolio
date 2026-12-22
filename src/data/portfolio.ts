@@ -131,6 +131,32 @@ export const portfolioData: PortfolioData = {
       },
     },
     {
+      id: 'ticketflow-edu',
+      title: 'TicketFlow Edu — AI-Assisted Coursework Platform',
+      track: 'ai',
+      description:
+        'University assignment platform: group task split with cross-confirmed evidence, two-pass AI draft grading with instructor approval per item, and an anonymized archive searchable per department.',
+      outcome:
+        'Hybrid BM25 + vector + RRF search: recall@5 1.0000 / MRR@10 0.9844 (p95 1.34 ms) on a 32-question eval set, 0 cross-department leaks on 24 probes; k6 load test at 378.88 req/s with 0.01% errors, p95 latency targets not yet met (documented).',
+      metric: 'recall@5 1.0000 · MRR@10 0.9844',
+      tech: ['Python', 'FastAPI', 'NestJS', 'Next.js', 'PostgreSQL', 'BM25 + Vector + RRF', 'k6', 'Docker'],
+      highlights: [
+        'Monorepo: NestJS API, Next.js web, FastAPI AI service, PostgreSQL 18, Docker Compose',
+        'Two-pass AI draft grading with deterministic confidence rules; instructors approve each item',
+        'Append-only audit log enforced by a DB trigger; If-Match concurrency; content-hash duplicate blocking',
+        'AI grading provider is a stub by default (optional local Ollama); dev-login auth; runs locally only',
+      ],
+      links: [{ label: 'GitHub', url: 'https://github.com/TienDat11/ticket-edu', kind: 'github' }],
+      preview: {
+        kind: 'terminal',
+        lines: [
+          '$ eval --suite archive-search',
+          'hybrid  recall@5 1.0000  MRR@10 0.9844',
+          'leak_count 0 on 24 probes',
+        ],
+      },
+    },
+    {
       id: 'crosstechedu-crm',
       title: 'Crosstechedu Apartment CRM',
       track: 'fullstack',
