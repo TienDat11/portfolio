@@ -10,6 +10,7 @@ export const PROJECT_DESCRIPTION_MAX = 125
 export const FEATURED_PROJECT_IDS = ['uniguide-ai-v2', 'realestate-legal-rag', 'thailand-fintech-app', 'connect-car-booking'] as const
 // "More projects" rows, in home page order: AI, then mobile, then the rest.
 export const OTHER_PROJECT_IDS = [
+  'ticketflow-edu',
   'huec-it-chatbot',
   'facefind',
   'tennis-analytics',
