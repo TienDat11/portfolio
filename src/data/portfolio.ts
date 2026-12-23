@@ -176,6 +176,26 @@ export const portfolioData: PortfolioData = {
       preview: { kind: 'diagram', nodes: ['Webhook', 'Agent loop', 'MCP tools', 'Policy', 'Outbox'] },
     },
     {
+      id: 'docqueue',
+      title: 'DocQueue: Document Inbox with a Hand-Written Redis Queue',
+      track: 'fullstack',
+      description:
+        'Document inbox for accounting offices: phone uploads by link, and a hand-written Redis queue extracts invoice data.',
+      outcome:
+        'One host run of the eval with the stub extractor: 0 duplicate extractions, 0 stuck and 0 dead jobs. Docker Compose, CI and load tests are not verified.',
+      metric: '0 duplicate extractions, stub extractor',
+      tech: ['Python 3.13', 'FastAPI', 'PostgreSQL 18', 'Redis 8', 'Next.js 16', 'Docker Compose'],
+      highlights: [
+        'Redis reliable queue written by hand: claim, ack, fail, promote and reap run as Lua scripts',
+        'Leases with a TTL and a reaper; a job is requeued only after two missed scans',
+        'Backoff with jitter, and a dead-letter queue after five attempts',
+        'Result recorded once in Postgres; the extractor call itself can still run twice',
+        'Runs on the host with a stub extractor; Docker Compose, CI and load tests are not verified',
+      ],
+      links: [],
+      preview: { kind: 'diagram', nodes: ['Upload', 'API', 'Redis queue', 'Worker', 'Postgres'] },
+    },
+    {
       id: 'crosstechedu-crm',
       title: 'Crosstechedu Apartment CRM',
       track: 'fullstack',

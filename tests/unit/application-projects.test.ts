@@ -25,6 +25,7 @@ describe('home page project order', () => {
       'gplx-600',
       'famhub',
       'bstories',
+      'docqueue',
       'crosstechedu-crm',
       'mail-infrastructure',
       'room-rental',

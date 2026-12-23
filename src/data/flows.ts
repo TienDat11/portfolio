@@ -95,6 +95,21 @@ export const flows: FlowSpec[] = [
     sources: ['app/web/api/webhooks.py:47', 'app/channels/sql.py:19', 'app/orchestrator.py:73', 'app/agent/loop.py:95', 'mcp_tools/server.py:101', 'app/policy/rules.py:74', 'app/queries/sql.py:54', 'app/orchestrator.py:241'],
   },
   {
+    projectId: 'docqueue',
+    title: 'DocQueue document pipeline',
+    note: 'Upload to a Redis queue, then a worker that records the result once and retries or dead-letters failures.',
+    stages: [
+      { id: 'upload', label: 'Upload', sub: 'Link, no account', detail: 'The customer opens a link on a phone and uploads PDFs without creating an account.', col: 0, row: 0 },
+      { id: 'api', label: 'API', sub: 'Store, then enqueue', detail: 'The API stores the document and its job in Postgres, then pushes the job onto Redis with LPUSH.', col: 1, row: 0 },
+      { id: 'claim', label: 'Claim', sub: 'Lua LMOVE + lease', detail: 'A worker moves the job to a processing list in one Lua script and takes a lease key with a TTL.', col: 2, row: 0 },
+      { id: 'process', label: 'Process', sub: 'Record once', detail: 'The worker extracts the invoice data and records the result in Postgres with a conditional insert.', col: 2, row: 1 },
+      { id: 'ack', label: 'Ack or retry', sub: 'Backoff, 5 attempts', detail: 'Success acks the job; a failure is retried with backoff, and after five attempts it moves to q:dlq and is marked dead.', col: 1, row: 1 },
+      { id: 'reap', label: 'Reaper', sub: 'Lost leases', detail: 'A job goes back to the queue only after its lease is missing on two consecutive scans.', col: 0, row: 1 },
+    ],
+    paths: [['upload', 'api', 'claim', 'process', 'ack'], ['reap', 'claim']],
+    sources: ['app/infra/redis_queue.py', 'app/infra/queue_keys.py', 'app/inbox/sql.py', 'app/domain/backoff.py', 'app/worker/main.py'],
+  },
+  {
     projectId: 'omp-harness',
     title: 'omp adaptive harness',
     note: 'An omp extension that hooks agent events to inject context, block risky calls and check work.',

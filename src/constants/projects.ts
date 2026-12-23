@@ -22,6 +22,7 @@ export const OTHER_PROJECT_IDS = [
   'gplx-600',
   'famhub',
   'bstories',
+  'docqueue',
   'crosstechedu-crm',
   'mail-infrastructure',
   'room-rental',
