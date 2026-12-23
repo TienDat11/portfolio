@@ -123,6 +123,14 @@ export interface CaseProof {
   source: string
 }
 
+export interface CaseShot {
+  src: string
+  alt: string
+  caption: string
+  width: number
+  height: number
+}
+
 export interface CaseStudy {
   projectId: string
   lead: string
@@ -130,6 +138,7 @@ export interface CaseStudy {
   meta: CaseMeta[]
   sections: CaseSection[]
   proof: CaseProof[]
+  shots?: CaseShot[]
 }
 
 export interface ImpactItem {

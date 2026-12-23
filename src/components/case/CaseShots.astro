@@ -1,0 +1,19 @@
+---
+import type { CaseShot } from '@/domain/types'
+import { CASE_SHOTS_LABEL } from '@/constants/case'
+
+interface Props {
+  shots: CaseShot[]
+}
+
+const { shots } = Astro.props
+const base = import.meta.env.BASE_URL
+---
+<figure class="case-shots" aria-label={CASE_SHOTS_LABEL}>
+  {shots.map((shot, i) => (
+    <figure class="case-shot">
+      <img class="case-shot-img" src={base + shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+      <figcaption class="case-shot-caption">{shot.caption}</figcaption>
+    </figure>
+  ))}
+</figure>

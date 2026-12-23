@@ -79,6 +79,22 @@ export const flows: FlowSpec[] = [
     sources: ['main.py:19', 'trackers/player_tracker.py:41', 'trackers/ball_tracker.py:10', 'court_line_detector/court_line_detector.py:19', 'trackers/player_tracker.py:12', 'mini_court/mini_court.py:189', 'main.py:70', 'main.py:127'],
   },
   {
+    projectId: 'channelpilot',
+    title: 'ChannelPilot message pipeline',
+    note: 'Signed webhook to a locked agent run, with plain code deciding whether the reply may carry an affiliate link.',
+    stages: [
+      { id: 'hook', label: 'Webhook', sub: 'Verify, dedupe', detail: 'The POST handler checks the HMAC signature before reading the body; a duplicate external event id inserts no row.', col: 0, row: 0 },
+      { id: 'lock', label: 'Conversation lock', sub: 'Redis, 5s wait', detail: 'One conversation is processed at a time: the run takes a Redis lock and waits up to five seconds for it.', col: 1, row: 0 },
+      { id: 'loop', label: 'Agent loop', sub: 'Up to 6 steps', detail: 'The loop sends the question to the LLM and executes the tool calls it asks for, up to a step limit.', col: 2, row: 0 },
+      { id: 'tools', label: 'MCP tools', sub: '4 tools', detail: 'A separate MCP server exposes transcript search, video lookup, product match and handoff over HTTP.', col: 2, row: 1 },
+      { id: 'policy', label: 'Policy', sub: 'Strip + label', detail: 'Code removes any URL the model wrote, checks the platform window and product rules, then appends the labelled link.', col: 1, row: 1 },
+      { id: 'outbox', label: 'Outbox', sub: 'Unique idem key', detail: 'The reply is written to an outbox row guarded by a unique idempotency key, so a rerun cannot add a second one.', col: 0, row: 1 },
+      { id: 'send', label: 'Send + mark', sub: 'One transaction', detail: 'The sender delivers the row, then a transaction marks it sent and updates the conversation counter.', col: 0, row: 2 },
+    ],
+    paths: [['hook', 'lock', 'loop', 'tools', 'policy', 'outbox', 'send']],
+    sources: ['app/web/api/webhooks.py:47', 'app/channels/sql.py:19', 'app/orchestrator.py:73', 'app/agent/loop.py:95', 'mcp_tools/server.py:101', 'app/policy/rules.py:74', 'app/queries/sql.py:54', 'app/orchestrator.py:241'],
+  },
+  {
     projectId: 'omp-harness',
     title: 'omp adaptive harness',
     note: 'An omp extension that hooks agent events to inject context, block risky calls and check work.',

@@ -11,6 +11,11 @@
 
 .case-figure { margin-top: 40px; }
 
+/* Screenshots on case pages: fixed width/height attributes plus aspect-ratio keep the box stable before load. */
+.case-shots { display: grid; gap: 24px; max-width: 68ch; margin: 40px 0 0; }
+.case-shot { margin: 0; }
+.case-shot-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.case-shot-caption { margin-top: 8px; color: var(--fg-3); font-size: 0.875rem; line-height: 1.5; }
 .case-section { max-width: 68ch; margin-top: 56px; }
 .case-section p { margin: 0 0 16px; color: var(--fg-2); font-size: 1.0625rem; line-height: 1.65; }
 .case-list { margin: 0; padding-left: 20px; color: var(--fg-2); }

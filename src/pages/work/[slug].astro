@@ -5,6 +5,7 @@ import CaseBody from '@/components/case/CaseBody.astro'
 import CaseCta from '@/components/case/CaseCta.astro'
 import CasePager from '@/components/case/CasePager.astro'
 import CaseProof from '@/components/case/CaseProof.astro'
+import CaseShots from '@/components/case/CaseShots.astro'
 import { selectAdjacentProjects, selectCaseStudy } from '@/application/caseStudy'
 import { selectProjects } from '@/application/projects'
 import { caseStudies } from '@/data/case'
@@ -78,6 +79,7 @@ const chips = cs ? cs.stack : project.tech
         <FlowFigure client:visible spec={flow} />
       </div>
     )}
+    {cs?.shots && cs.shots.length > 0 && <CaseShots shots={cs.shots} />}
     {cs && <CaseBody sections={cs.sections} />}
     {cs && cs.proof.length >= CASE_PROOF_MIN_COUNT && <CaseProof proof={cs.proof} />}
     {!cs && project.highlights.length > 0 && (

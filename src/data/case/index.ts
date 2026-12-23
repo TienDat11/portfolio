@@ -12,6 +12,7 @@ import { happycoCase } from '@/data/case/happyco'
 import { huecItChatbotCase } from '@/data/case/huec-it-chatbot'
 import { realestateLegalRagCase } from '@/data/case/realestate-legal-rag'
 import { ompHarnessCase } from '@/data/case/omp-harness'
+import { channelpilotCase } from '@/data/case/channelpilot'
 import { maestroCase } from '@/data/case/maestro'
 import { familyHealthCase } from '@/data/case/family-health'
 import { connectCarBookingCase } from '@/data/case/connect-car-booking'
@@ -35,6 +36,7 @@ export const caseStudies: CaseStudy[] = [
   huecItChatbotCase,
   realestateLegalRagCase,
   ompHarnessCase,
+  channelpilotCase,
   maestroCase,
   familyHealthCase,
   connectCarBookingCase,

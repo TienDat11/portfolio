@@ -157,6 +157,25 @@ export const portfolioData: PortfolioData = {
       },
     },
     {
+      id: 'channelpilot',
+      title: 'ChannelPilot: Customer-Reply Agent for Video Channels',
+      track: 'ai',
+      description:
+        'Agent that answers viewer messages from video transcripts, calls tools over MCP, and adds only labelled, verified links.',
+      outcome:
+        'On a 30-case local eval with a stub LLM and hash embedder: 0 wrong links, 0 unlabelled links, 0 sends outside the platform window. Local k6 read-path smoke test: p95 4.87 ms at 245 req/s, 1 worker.',
+      metric: '0 wrong links on 30 stub-LLM cases',
+      tech: ['Python', 'FastAPI', 'PostgreSQL 18', 'pgvector', 'Redis 8', 'MCP', 'Next.js 16', 'Docker'],
+      highlights: [
+        'Signed webhooks with dedupe, per-conversation Redis lock, and an outbox with a unique idempotency key',
+        'Hybrid Full-Text + pgvector retrieval merged with RRF, served by a separate MCP tools server',
+        'Policy code, not the LLM, strips model-written URLs and attaches the labelled affiliate link',
+        'Runs locally with simulated webhooks; not connected to real Facebook or TikTok accounts, not in production',
+      ],
+      links: [],
+      preview: { kind: 'diagram', nodes: ['Webhook', 'Agent loop', 'MCP tools', 'Policy', 'Outbox'] },
+    },
+    {
       id: 'crosstechedu-crm',
       title: 'Crosstechedu Apartment CRM',
       track: 'fullstack',

@@ -13,6 +13,8 @@ describe('home page project order', () => {
   it('pins the More projects rows to the explicit order', () => {
     expect(selectOtherProjects(portfolioData).map((p) => p.id)).toEqual([...OTHER_PROJECT_IDS])
     expect(OTHER_PROJECT_IDS).toEqual([
+      'channelpilot',
+      'ticketflow-edu',
       'huec-it-chatbot',
       'facefind',
       'tennis-analytics',
