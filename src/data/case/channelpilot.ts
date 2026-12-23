@@ -14,7 +14,7 @@ export const channelpilotCase: CaseStudy = {
       paragraphs: [
         'A message enters through a POST webhook for Messenger or TikTok. The handler verifies the HMAC signature on the raw body before it parses any JSON, so a bad signature is answered with 401 and nothing is written.',
         'Storing the event is one transaction of three statements: make sure the conversation exists, insert the inbound event with ON CONFLICT DO NOTHING on the channel and external event id, and touch the conversation only when the event was new. A retry from the platform therefore collapses into a duplicate and never resets the per-conversation counter.',
-        'Before any model work, the run takes a Redis lock keyed to the conversation and waits up to five seconds for it. The reply cycle, agent call, policy decision and outbox insert, happens under that lock, so two messages from one viewer cannot interleave.',
+        'Before any model work, the run takes a Redis lock keyed to the conversation and waits up to five seconds for it. The reply cycle, agent call, policy decision and outbox insert, happens under that lock, which keeps two messages from one viewer from being processed side by side.',
       ],
     },
     {
@@ -51,7 +51,7 @@ export const channelpilotCase: CaseStudy = {
       paragraphs: [
         'The eval ran with a stub LLM, so it proves the link policy and state machine behave; it says nothing about answer quality.',
         "Line coverage was 53.94%, below the project's own 85% gate in pyproject.toml, and the CI workflow has never run on GitHub because the repository has no remote.",
-        "Recovery has gaps: an event still in 'received' when the API restarts is not retried, and an outbox row that was never sent has no retry worker; the sender runs inline in the background task that handles the event.",
+        "Recovery has gaps: the lock expires after 60 seconds and is not extended during a long run, an event that cannot get the lock within five seconds is marked failed and not retried, an event still in 'received' when the API restarts is not retried, and an outbox row that was never sent has no retry worker; the sender runs inline in the background task that handles the event.",
         'Everything was exercised on a small local dataset with simulated webhooks, never on real Facebook or TikTok accounts.',
       ],
     },
