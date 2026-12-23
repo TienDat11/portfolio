@@ -20,7 +20,7 @@ export const docqueueCase: CaseStudy = {
       heading: 'A Redis queue written by hand',
       paragraphs: [
         'There is no Celery, RQ or arq. Claim, ack, fail, promote and reap are Lua scripts, so each state move happens in one Redis command. A job goes back to the queue only after its lease is missing on two consecutive scans, and each worker runs promote and reap in its own housekeeping loop, with no separate service.',
-        'A failed attempt is retried after 2 * 2^(attempt-1) seconds, capped at 300 seconds, with plus or minus 20% jitter applied in Redis. After five attempts the job moves to q:dlq and is marked dead, and the office can retry it by hand.',
+        'A failed attempt is retried after 2 * 2^(attempt-1) seconds, capped at 300 seconds, with plus or minus 20% jitter computed in Python; the resulting due time is the delayed-queue score in Redis. After five attempts the job moves to q:dlq and is marked dead, and the office can retry it by hand.',
       ],
     },
     {
