@@ -23,8 +23,8 @@ const AUDIT_VOICE = /does not claim|not yet (?:verified|confirmed|reviewed|linke
 const textOf = (value: unknown): string => JSON.stringify(value)
 
 describe('project data', () => {
-  it('has 23 projects with unique ids', () => {
-    expect(projects).toHaveLength(23)
+  it('has 24 projects with unique ids', () => {
+    expect(projects).toHaveLength(24)
     expect(new Set(projects.map((p) => p.id)).size).toBe(projects.length)
   })
   it('uses slug-shaped ids', () => {

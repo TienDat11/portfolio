@@ -95,6 +95,21 @@ export const flows: FlowSpec[] = [
     sources: ['app/web/api/webhooks.py:47', 'app/channels/sql.py:19', 'app/orchestrator.py:73', 'app/agent/loop.py:95', 'mcp_tools/server.py:101', 'app/policy/rules.py:74', 'app/queries/sql.py:54', 'app/orchestrator.py:241'],
   },
   {
+    projectId: 'orderpilot',
+    title: 'OrderPilot confirmation pipeline',
+    note: 'A customer link or chat proposal, a guarded tool layer, then one confirm that writes the order once.',
+    stages: [
+      { id: 'link', label: 'Private link', sub: 'No login', detail: 'The shop creates a link for a pending order; the customer opens it without logging in.', col: 0, row: 0 },
+      { id: 'chat', label: 'Chat assistant', sub: 'Agent loop', detail: 'The customer asks the assistant, which runs its own agent loop and calls the tools the server allows.', col: 1, row: 0 },
+      { id: 'guard', label: 'Tool guard', sub: 'Sets customer_id', detail: 'customer_id is removed from the tool schemas and any value the model supplies is overwritten with the session customer.', col: 2, row: 0 },
+      { id: 'propose', label: 'Propose', sub: 'Pending, TTL', detail: 'A proposed change is stored in Redis with a TTL and in pending_actions; the order row does not change yet.', col: 2, row: 1 },
+      { id: 'confirm', label: 'Confirm', sub: 'GETDEL, claim row', detail: 'The customer confirms; the pending key is taken with GETDEL and a write_operations row claims the action.', col: 1, row: 1 },
+      { id: 'order', label: 'Order write', sub: 'Lock, version, one commit', detail: 'The order row is locked with FOR UPDATE, checked against its version, and changed in the same transaction that stores the result.', col: 0, row: 1 },
+    ],
+    paths: [['chat', 'guard', 'propose', 'confirm', 'order'], ['link', 'confirm']],
+    sources: ['app/agent/tool_guard.py', 'app/orders/confirm.py', 'app/orders/sql.py', 'web/app/c/[token]/page.tsx'],
+  },
+  {
     projectId: 'docqueue',
     title: 'DocQueue document pipeline',
     note: 'Upload to a Redis queue, then a worker that records the result once and retries or dead-letters failures.',

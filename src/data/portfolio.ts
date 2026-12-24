@@ -176,6 +176,26 @@ export const portfolioData: PortfolioData = {
       preview: { kind: 'diagram', nodes: ['Webhook', 'Agent loop', 'MCP tools', 'Policy', 'Outbox'] },
     },
     {
+      id: 'orderpilot',
+      title: 'OrderPilot: Cash-on-Delivery Order Confirmation',
+      track: 'ai',
+      description:
+        'Cash-on-delivery order confirmation by private link or chat, with exactly-once order writes and risk scores.',
+      outcome:
+        '20 of 20 evaluation scenarios passed with a deterministic stub LLM: 0 data leaks, 0 double applies, 0 writes without confirmation. Nothing is deployed.',
+      metric: '20 / 20 eval scenarios, stub LLM',
+      tech: ['Python 3.13', 'FastAPI', 'PostgreSQL 18', 'Redis 8', 'MCP', 'Next.js 16', 'Docker Compose'],
+      highlights: [
+        'Customers confirm, cancel or change the delivery time by private link or chat; the shop sees risk scores with reasons',
+        'Exactly-once order writes: Redis GETDEL, a database claim row, a row lock with a version check, and one transaction',
+        'The server sets customer_id and the model never sees it; the assistant proposes, and the customer confirms before any order change',
+        '186 unit and integration tests and 49 web tests pass in CI; the eval uses a stub LLM, so it measures the pipeline',
+        'Nothing is deployed and the repository is private; there are no browser or load tests',
+      ],
+      links: [],
+      preview: { kind: 'diagram', nodes: ['Customer link', 'Chat agent', 'Redis GETDEL', 'Postgres', 'Shop console'] },
+    },
+    {
       id: 'docqueue',
       title: 'DocQueue: Document Inbox with a Hand-Written Redis Queue',
       track: 'fullstack',

@@ -14,6 +14,7 @@ describe('home page project order', () => {
     expect(selectOtherProjects(portfolioData).map((p) => p.id)).toEqual([...OTHER_PROJECT_IDS])
     expect(OTHER_PROJECT_IDS).toEqual([
       'channelpilot',
+      'orderpilot',
       'ticketflow-edu',
       'huec-it-chatbot',
       'facefind',

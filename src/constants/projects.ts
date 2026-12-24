@@ -11,6 +11,7 @@ export const FEATURED_PROJECT_IDS = ['uniguide-ai-v2', 'realestate-legal-rag', '
 // "More projects" rows, in home page order: AI, then mobile, then the rest.
 export const OTHER_PROJECT_IDS = [
   'channelpilot',
+  'orderpilot',
   'ticketflow-edu',
   'huec-it-chatbot',
   'facefind',

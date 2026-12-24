@@ -13,6 +13,7 @@ import { huecItChatbotCase } from '@/data/case/huec-it-chatbot'
 import { realestateLegalRagCase } from '@/data/case/realestate-legal-rag'
 import { ompHarnessCase } from '@/data/case/omp-harness'
 import { channelpilotCase } from '@/data/case/channelpilot'
+import { orderpilotCase } from '@/data/case/orderpilot'
 import { docqueueCase } from '@/data/case/docqueue'
 import { maestroCase } from '@/data/case/maestro'
 import { familyHealthCase } from '@/data/case/family-health'
@@ -38,6 +39,7 @@ export const caseStudies: CaseStudy[] = [
   realestateLegalRagCase,
   ompHarnessCase,
   channelpilotCase,
+  orderpilotCase,
   docqueueCase,
   maestroCase,
   familyHealthCase,
